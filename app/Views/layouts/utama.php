@@ -1,23 +1,23 @@
+<?php
+$menu ??= '';
+$contoh = isset($contohCari) ? ', misalnya ' . $contohCari : '';
+?>
 <!doctype html>
 <html lang="id">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= e($judul) ?> | Atlas Kerawanan Sorong</title>
-    <link rel="stylesheet" href="/assets/css/tokens.css">
-    <link rel="stylesheet" href="/assets/css/app.css">
-    <link rel="stylesheet" href="/assets/css/components.css">
-    <script type="module" src="/assets/js/komponen.js"></script>
-</head>
+<?= render('layouts/kepala', compact('judul')) ?>
 <body>
     <header class="header">
-        <a class="merek" href="/">
-            <span class="merek-ikon"><?= ikon('pin') ?></span>
-            <span class="merek-teks">
-                <span class="merek-nama">Atlas Kerawanan Sorong</span>
-                <span class="merek-sub">Pemetaan CURAS per kelurahan</span>
-            </span>
-        </a>
+        <?= render('components/merek', ['sub' => true]) ?>
+        <form class="header-cari" action="/" method="get" role="search">
+            <label class="cari">
+                <?= ikon('cari') ?>
+                <input type="search" name="q" value="<?= e($q ?? '') ?>" placeholder="Cari kelurahan<?= e($contoh) ?>" aria-label="Cari kelurahan" autocomplete="off">
+            </label>
+        </form>
+        <nav class="header-nav" aria-label="Utama">
+            <a class="header-tautan" href="/tentang"<?= $menu === '/tentang' ? ' aria-current="page"' : '' ?>>Tentang</a>
+            <a class="tombol tombol-sekunder header-masuk" href="/admin/login">Masuk Admin</a>
+        </nav>
     </header>
     <main class="konten">
         <?= $isi ?>

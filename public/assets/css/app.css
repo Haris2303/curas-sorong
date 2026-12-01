@@ -24,45 +24,6 @@ a {
     outline-offset: 2px;
 }
 
-.header {
-    display: flex;
-    align-items: center;
-    min-height: 64px;
-    padding: 10px var(--space-5);
-    border-bottom: 1px solid var(--border);
-}
-
-.merek {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.merek-ikon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: var(--radius-logo);
-    background: var(--primary);
-    color: var(--on-primary);
-}
-
-.merek-teks {
-    display: flex;
-    flex-direction: column;
-}
-
-.merek-nama {
-    font: var(--type-brand);
-}
-
-.merek-sub {
-    font: var(--type-meta);
-    color: var(--text-secondary);
-}
-
 .konten {
     flex: 1;
     display: flex;

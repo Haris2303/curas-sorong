@@ -41,11 +41,11 @@ function ikonJenis(string $jenis): string
     return ['info' => 'info', 'sukses' => 'centang', 'peringatan' => 'peringatan', 'galat' => 'peringatan'][$jenis];
 }
 
-function halaman(string $view, array $data, int $status = 200): Response
+function halaman(string $view, array $data, int $status = 200, string $layout = 'utama'): Response
 {
     $data['isi'] = render($view, $data);
 
-    return new Response(render('layouts/utama', $data), $status);
+    return new Response(render("layouts/$layout", $data), $status);
 }
 
 function halamanGalat(int $kode): Response
