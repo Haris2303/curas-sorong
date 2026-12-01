@@ -41,6 +41,12 @@ function rapikan(string $teks): string
     return trim(preg_replace('/\s+/u', ' ', mb_scrub($teks, 'UTF-8')));
 }
 
+// nomor halaman di luar jangkauan dibawa ke halaman pertama atau terakhir
+function batasHalaman(int $hal, int $total, int $perHal): int
+{
+    return max(1, min($hal, (int) ceil($total / $perHal)));
+}
+
 function simpanToast(string $judul, string $pesan): void
 {
     $_SESSION['toast'] = ['jenis' => 'sukses', 'judul' => $judul, 'pesan' => $pesan];

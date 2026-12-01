@@ -153,7 +153,7 @@ class WilayahController
         $ditolak = $form || ($laporan['jenis'] ?? '') === 'galat';
         $cari = rapikan($cari);
         $total = Kelurahan::hitung($cari);
-        $hal = max(1, min($hal, (int) ceil($total / self::PER_HALAMAN)));
+        $hal = batasHalaman($hal, $total, self::PER_HALAMAN);
         $ringkasan = Kelurahan::ringkasan();
 
         return halaman('admin/wilayah', [

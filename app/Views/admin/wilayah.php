@@ -28,10 +28,7 @@ $idUbah = ($form['dialog'] ?? '') === 'ubah' ? $form['data']['id'] : '';
 <div class="dua-kolom">
 <section class="kartu kartu-tabel">
     <div class="kartu-kepala">
-        <form class="cari" action="/admin/wilayah" role="search">
-            <?= ikon('cari') ?>
-            <input type="search" name="q" value="<?= e($cari) ?>" maxlength="100" placeholder="Cari kelurahan" aria-label="Cari kelurahan">
-        </form>
+        <?= render('components/cari-tabel', ['aksi' => '/admin/wilayah', 'cari' => $cari]) ?>
     </div>
     <?php if ($baris): ?>
         <div class="tabel-gulir">
@@ -61,8 +58,7 @@ $idUbah = ($form['dialog'] ?? '') === 'ubah' ? $form['data']['id'] : '';
             'satuan' => 'kelurahan', 'dasar' => '/admin/wilayah', 'kueri' => array_filter(['q' => $cari], 'strlen'),
         ]) ?>
     <?php elseif ($cari !== ''): ?>
-        <?= render('components/empty-state', ['ikon' => 'cari', 'judul' => 'Tidak ada hasil', 'pesan' => 'Coba kata kunci lain atau hapus filter.',
-            'aksi' => ['label' => 'Atur ulang filter', 'href' => '/admin/wilayah']]) ?>
+        <?= render('components/tanpa-hasil', ['href' => '/admin/wilayah']) ?>
     <?php else: ?>
         <?= render('components/empty-state', ['ikon' => 'lapisan', 'judul' => 'Belum ada data wilayah', 'pesan' => 'Tambahkan kelurahan pertama lewat tombol Tambah wilayah.']) ?>
     <?php endif ?>
