@@ -31,7 +31,7 @@ Centang `[x]` hanya jika kriteria "Selesai bila" terpenuhi. Detail teknis: `docs
 - [x] Tabel rekap dengan pencarian, filter tahun, pager.
 - [x] Panel tambah/ubah dengan validasi inline (nilai negatif ditolak seperti desain), perkiraan X4 langsung terlihat.
 - [x] Hapus dengan dialog konfirmasi dan toast sukses.
-- [ ] Impor CSV rekap (kolom kode_kelurahan, tahun, jumlah_kasus, bulan_data) dengan pratinjau galat per baris.
+- [x] Impor CSV rekap (kolom kode_kelurahan, tahun, jumlah_kasus, bulan_data) dengan pratinjau galat per baris.
 - [ ] **Selesai bila**: skenario Black Box 5 dan 6 lulus dan total per tahun di dashboard sama dengan data.
 
 ### Fase 5. Mesin K-Means

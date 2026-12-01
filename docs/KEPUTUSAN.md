@@ -56,3 +56,7 @@
 - 4.2: Aturan validasi ditulis di `ValidasiRekap.php` (penentu) dan di `rekap.js` (galat langsung) dengan pesan yang sama.
 - 4.3: Yang dihapus selalu satu tahun milik satu kelurahan; saat tabel tidak disaring, tahunnya dipilih di dalam dialog (tahun terbaru terpilih).
 - 4.3: Tombol hapus dinonaktifkan bila baris tidak punya data pada tahun yang tampil.
+- 4.4: Impor CSV ada di halaman sendiri (`/admin/kasus/impor`) karena tidak ada artboardnya; polanya unggah, pratinjau, lalu simpan.
+- 4.4: Baris dengan kelurahan dan tahun yang sudah ada mengganti data lama dan ditandai di pratinjau; baris kembar dalam satu berkas hanya yang pertama dipakai.
+- 4.4: Pratinjau disimpan di sesi (hanya empat kolom), diperiksa ulang saat disimpan, dan hanya bisa disimpan sekali.
+- 4.4: Batas berkas 1 MB dan 2000 baris; data disimpan dengan satu perintah `REPLACE` agar semua baris masuk sekaligus.
