@@ -51,6 +51,12 @@ Lalu simpan hasilnya lewat phpMyAdmin atau klien MySQL:
 UPDATE admin SET password_hash = 'HASIL_HASH' WHERE username = 'admin';
 ```
 
+Setelah 5 kali gagal login, akun dikunci 15 menit. Untuk membuka kunci lebih cepat:
+
+```sql
+UPDATE admin SET failed_attempts = 0, locked_until = NULL WHERE username = 'admin';
+```
+
 ## Pengujian
 
 ```

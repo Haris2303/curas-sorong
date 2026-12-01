@@ -43,11 +43,13 @@ class Auth
     public static function login(string $username, string $sandi): bool
     {
         $admin = Admin::cariUsername($username);
+        $boleh = $admin && Admin::catatPercobaan($admin['id']);
         $cocok = password_verify($sandi, $admin['password_hash'] ?? self::HASH_TIRUAN);
-        if (!$admin || !$cocok) {
+        if (!$boleh || !$cocok) {
             return false;
         }
 
+        Admin::hapusPercobaan($admin['id']);
         session_regenerate_id(true);
         $_SESSION = ['admin_id' => $admin['id']];
 

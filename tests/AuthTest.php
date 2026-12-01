@@ -31,7 +31,29 @@ class AuthTest extends TestCase
 
     protected function setUp(): void
     {
+        $this->db()->exec('UPDATE admin SET failed_attempts = 0, locked_until = NULL');
         $this->url = $this->jalankanServer(['DB_NAME' => self::$cfg['DB_NAME']]);
+    }
+
+    private function db(): PDO
+    {
+        return Database::buka(self::$cfg);
+    }
+
+    private function dataAdmin(): array
+    {
+        return $this->db()->query(
+            'SELECT failed_attempts AS gagal, locked_until AS kunci,
+                    TIMESTAMPDIFF(SECOND, NOW(), locked_until) AS sisa
+             FROM admin'
+        )->fetch();
+    }
+
+    private function salahMasuk(int $kali): void
+    {
+        for ($i = 0; $i < $kali; $i++) {
+            $this->masuk('admin', 'salah');
+        }
     }
 
     private function ambil(string $path, ?string $cookie = null): array
@@ -267,5 +289,73 @@ class AuthTest extends TestCase
 
         $this->assertSame(404, $this->ambil('/admin/logout', $sesi)[0]);
         $this->assertSame(200, $this->ambil('/admin', $sesi)[0]);
+    }
+
+    public function testLimaKaliGagalMengunciLimaBelasMenit(): void
+    {
+        $this->salahMasuk(4);
+        $this->assertNull($this->dataAdmin()['kunci']);
+
+        $this->salahMasuk(1);
+        $sisa = $this->dataAdmin()['sisa'];
+
+        $this->assertGreaterThan(890, $sisa);
+        $this->assertLessThanOrEqual(900, $sisa);
+    }
+
+    public function testAkunTerkunciMenolakSandiBenarDenganPesanSama(): void
+    {
+        $this->salahMasuk(5);
+
+        [$status, $isi, $header, $cookie] = $this->masuk();
+
+        $this->assertSame(200, $status);
+        $this->assertSame('Username atau kata sandi salah', $this->teks($this->parse($isi), "//div[@role='alert']//b"));
+        $this->assertDialihkan('/admin/login', $this->ambil('/admin', $this->cookie($header) ?? $cookie));
+    }
+
+    public function testPercobaanSaatTerkunciTidakMemperpanjangKunci(): void
+    {
+        $this->salahMasuk(5);
+        $this->db()->exec('UPDATE admin SET locked_until = NOW() + INTERVAL 1 MINUTE');
+        $sebelum = $this->dataAdmin()['kunci'];
+
+        $this->salahMasuk(6);
+
+        $this->assertSame($sebelum, $this->dataAdmin()['kunci']);
+    }
+
+    public function testBisaMasukSetelahKunciLewat(): void
+    {
+        $this->salahMasuk(5);
+        $this->db()->exec('UPDATE admin SET locked_until = NOW() - INTERVAL 1 SECOND');
+
+        $this->assertDialihkan('/admin', $this->masuk());
+        $this->assertSame(['gagal' => 0, 'kunci' => null, 'sisa' => null], $this->dataAdmin());
+    }
+
+    public function testHitunganMulaiLagiSetelahKunciLewat(): void
+    {
+        $this->salahMasuk(5);
+        $this->db()->exec('UPDATE admin SET locked_until = NOW() - INTERVAL 1 SECOND');
+
+        $this->salahMasuk(1);
+
+        $this->assertSame(['gagal' => 1, 'kunci' => null, 'sisa' => null], $this->dataAdmin());
+    }
+
+    public function testLoginBerhasilMenghapusHitunganGagal(): void
+    {
+        $this->salahMasuk(4);
+
+        $this->assertDialihkan('/admin', $this->masuk());
+        $this->assertSame(0, $this->dataAdmin()['gagal']);
+    }
+
+    public function testUsernameLainTidakMenambahHitungan(): void
+    {
+        $this->masuk('tamu', 'salah');
+
+        $this->assertSame(0, $this->dataAdmin()['gagal']);
     }
 }
