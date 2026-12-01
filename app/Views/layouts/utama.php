@@ -6,7 +6,7 @@ $contoh = isset($contohCari) ? ', misalnya ' . $contohCari : '';
 <html lang="id">
 <?= render('layouts/kepala', compact('judul')) ?>
 <body>
-    <header class="header">
+    <header class="kaca header">
         <?= render('components/merek', ['sub' => true]) ?>
         <form class="header-cari" action="/" method="get" role="search">
             <label class="cari">
@@ -16,7 +16,7 @@ $contoh = isset($contohCari) ? ', misalnya ' . $contohCari : '';
         </form>
         <nav class="header-nav" aria-label="Utama">
             <a class="header-tautan" href="/tentang"<?= $menu === '/tentang' ? ' aria-current="page"' : '' ?>>Tentang</a>
-            <a class="tombol tombol-sekunder header-masuk" href="/admin/login">Masuk Admin</a>
+            <a class="tombol tombol-gelap header-masuk" href="/admin/login">Masuk Admin</a>
         </nav>
     </header>
     <main class="konten">

@@ -9,7 +9,8 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background: var(--background);
+    background: var(--bg-app);
+    background-attachment: fixed;
     color: var(--text-primary);
     font: var(--type-body);
 }
@@ -31,19 +32,17 @@ a {
 }
 
 .galat {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: center;
     gap: var(--space-2);
-    padding: var(--space-7) var(--space-4);
+    width: calc(100% - 32px);
+    max-width: 480px;
+    margin: auto;
+    padding: var(--space-7) var(--space-5);
     text-align: center;
 }
 
 .galat-kode {
     font: var(--type-label);
-    letter-spacing: var(--tracking-label);
     color: var(--text-secondary);
 }
 

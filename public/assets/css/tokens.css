@@ -35,23 +35,52 @@
     /* warna dasar */
     --primary: #1747B8;
     --primary-hover: #0F3694;
-    --primary-tint: #E8EEFB;
+    --primary-tint: rgba(23, 71, 184, 0.1);
     --on-primary: #FFFFFF;
-    --on-primary-muted: rgba(255, 255, 255, 0.9);
     --secondary: #0B7285;
-    --neutral: #5B6475;
     --background: #FFFFFF;
-    --surface: #F3F5F9;
-    --text-primary: #101828;
-    --text-secondary: #5B6475;
+    --surface: rgba(12, 23, 38, 0.06);
+    --text-primary: #0C1726;
+    --text-secondary: #46536A;
     --text-disabled: #8A93A5;
-    --border: #E3E7EE;
-    --border-strong: #B8C2D6;
-    --row-hover: #F8F9FC;
-    --overlay: rgba(16, 24, 40, 0.5);
+    --border: rgba(12, 23, 38, 0.1);
+    --border-strong: rgba(12, 23, 38, 0.18);
+    --row-hover: rgba(255, 255, 255, 0.7);
+    --overlay: rgba(8, 23, 37, 0.45);
+
+    /* permukaan kaca */
+    --glass: rgba(255, 255, 255, 0.72);
+    --glass-strong: rgba(255, 255, 255, 0.86);
+    --glass-dialog: rgba(255, 255, 255, 0.92);
+    --glass-border: rgba(255, 255, 255, 0.75);
+    --field: rgba(255, 255, 255, 0.85);
+    --glass-blur: blur(22px) saturate(1.5);
+
+    /* latar aplikasi */
+    --app-base: #EAF0F4;
+    --app-deep: #C3DCE8;
+    --app-blue: #CBD8F4;
+    --bg-app: radial-gradient(60% 50% at 0% 0%, var(--app-deep) 0%, transparent 70%),
+        radial-gradient(55% 60% at 100% 100%, var(--app-blue) 0%, transparent 70%),
+        var(--app-base);
+
+    /* laut */
+    --sea-deep: #081725;
+    --sea: #0B2236;
+    --sea-mid: #14405C;
+    --sea-1: #4FA3B8;
+    --sea-2: #6CC0CF;
+    --sea-3: #A8E0E6;
+    --veil: rgba(8, 23, 37, 0.82);
+    --veil-soft: rgba(8, 23, 37, 0.25);
+    --veil-clear: rgba(8, 23, 37, 0.05);
+    --on-sea-muted: #C5D8E5;
+    --on-sea-faint: #A9C1D2;
+    --on-sea-line: rgba(255, 255, 255, 0.18);
+    --bg-sea: radial-gradient(120% 100% at 20% 0%, var(--sea-mid) 0%, var(--sea) 55%, var(--sea-deep) 100%);
+    --bg-veil: linear-gradient(90deg, var(--veil), var(--veil-soft) 55%, var(--veil-clear));
 
     /* peta dan grafik */
-    --map-background: #EAF0F7;
     --map-no-data: #D9DEE7;
     --map-outline: #FFFFFF;
     --chart-bar-muted: #8FA9E6;
@@ -77,37 +106,40 @@
     /* kategori kerawanan, hanya untuk peta, legenda, dan badge */
     --rendah: #5BBE8A;
     --rendah-text: #0B3D26;
+    --rendah-tint: rgba(91, 190, 138, 0.22);
     --sedang: #F6B73C;
     --sedang-text: #5A3A00;
+    --sedang-tint: rgba(246, 183, 60, 0.22);
     --tinggi: #C8333A;
-    --tinggi-text: #FFFFFF;
+    --tinggi-text: #8C1C22;
+    --tinggi-tint: rgba(200, 51, 58, 0.12);
 
     /* tipografi */
     --font-ui: 'Roboto', Arial, sans-serif;
     --font-mono: 'Roboto Mono', monospace;
-    --type-artboard-base: 400 16px/normal var(--font-ui);
+    --type-hero: 700 48px/56px var(--font-ui);
     --type-display: 700 32px/40px var(--font-ui);
-    --type-page-title: 700 24px/32px var(--font-ui);
-    --type-section-title: 500 18px/26px var(--font-ui);
-    --type-panel-title: 700 20px/28px var(--font-ui);
-    --type-kpi: 700 28px/36px var(--font-ui);
-    --type-brand: 700 16px/20px var(--font-ui);
+    --type-page-title: 700 28px/34px var(--font-ui);
+    --type-heading: 700 24px/32px var(--font-ui);
+    --type-panel-title: 700 21px/28px var(--font-ui);
+    --type-dialog-title: 700 18px/26px var(--font-ui);
+    --type-kpi: 700 36px/42px var(--font-ui);
+    --type-stat: 700 28px/36px var(--font-ui);
+    --type-title-small: 700 16px/24px var(--font-ui);
+    --type-title-medium: 500 16px/24px var(--font-ui);
+    --type-brand: 700 15px/20px var(--font-ui);
     --type-body: 400 14px/20px var(--font-ui);
-    --type-body-large: 400 16px/24px var(--font-ui);
-    --type-body-small: 400 12px/18px var(--font-ui);
-    --type-meta: 400 12px/16px var(--font-ui);
-    --type-label: 500 12px/16px var(--font-ui);
+    --type-body-large: 400 16px/26px var(--font-ui);
+    --type-body-strong: 700 14px/20px var(--font-ui);
     --type-button: 500 14px/20px var(--font-ui);
     --type-input-label: 500 14px/20px var(--font-ui);
     --type-table: 400 13px/20px var(--font-ui);
-    --type-code: 400 13px/20px var(--font-mono);
-    --type-body-strong: 700 14px/20px var(--font-ui);
-    --type-title-small: 700 16px/24px var(--font-ui);
-    --type-title-medium: 500 16px/24px var(--font-ui);
-    --type-dialog-title: 700 18px/26px var(--font-ui);
     --type-toast-text: 400 13px/20px var(--font-ui);
+    --type-meta: 400 12px/16px var(--font-ui);
+    --type-label: 500 12px/16px var(--font-ui);
+    --type-code: 400 13px/20px var(--font-mono);
     --type-close: 400 20px/1 var(--font-ui);
-    --tracking-label: 0.02em;
+    --tracking-title: -0.02em;
 
     /* spasi */
     --space-1: 4px;
@@ -120,18 +152,35 @@
     --space-8: 64px;
 
     /* radius */
-    --radius-sm: 4px;
-    --radius-md: 8px;
-    --radius-logo: 10px;
-    --radius-lg: 12px;
-    --radius-xl: 16px;
-    --radius-pill: 9999px;
+    --radius-sm: 3px;
+    --radius-md: 9px;
+    --radius-control: 11px;
+    --radius-lg: 14px;
+    --radius-panel: 18px;
 
-    /* elevasi */
-    --elevation-0: none;
-    --elevation-1: 0 1px 2px rgba(16, 24, 40, 0.08);
-    --elevation-2: 0 4px 24px rgba(16, 24, 40, 0.12);
-    --elevation-3: 0 8px 40px rgba(16, 24, 40, 0.2);
-    --shadow-dialog: 0 8px 24px rgba(16, 24, 40, 0.18);
-    --shadow-toast: 0 4px 16px rgba(16, 24, 40, 0.16);
+    /* bayangan */
+    --shadow-panel: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 18px 40px -18px rgba(6, 24, 44, 0.35);
+    --shadow-raised: 0 6px 16px -10px rgba(6, 24, 44, 0.4);
+    --shadow-primary: 0 10px 22px -10px rgba(23, 71, 184, 0.75);
+    --shadow-dialog: 0 30px 70px -20px rgba(6, 24, 44, 0.5);
+}
+
+/* tanpa efek tembus pandang bila diminta pengguna atau tidak didukung browser */
+@media (prefers-reduced-transparency: reduce) {
+    :root,
+    ::backdrop {
+        --glass: #FFFFFF;
+        --glass-strong: #FFFFFF;
+        --glass-dialog: #FFFFFF;
+        --glass-blur: none;
+    }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root,
+    ::backdrop {
+        --glass: #FFFFFF;
+        --glass-strong: #FFFFFF;
+        --glass-dialog: #FFFFFF;
+    }
 }

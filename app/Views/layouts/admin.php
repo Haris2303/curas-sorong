@@ -13,7 +13,7 @@ $daftarMenu = [
 <?= render('layouts/kepala', compact('judul')) ?>
 <body>
     <div class="admin">
-        <aside class="sidebar" id="sidebar">
+        <aside class="kaca sidebar" id="sidebar">
             <?= render('components/merek') ?>
             <nav class="menu" aria-label="Menu admin">
                 <?php foreach ($daftarMenu as $path => [$label, $ikon]): ?>
@@ -24,7 +24,7 @@ $daftarMenu = [
         </aside>
         <div class="tirai" data-menu-tutup></div>
         <div class="admin-utama">
-            <div class="bar-admin">
+            <div class="kaca bar-admin">
                 <button type="button" class="tombol-ikon" data-menu-buka aria-controls="sidebar" aria-expanded="false" aria-label="Buka menu"><?= ikon('menu') ?></button>
                 <?= render('components/merek') ?>
             </div>

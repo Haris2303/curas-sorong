@@ -31,6 +31,7 @@ class AuthController
             'css' => ['login'],
             'username' => $username,
             'gagal' => $gagal,
+            'ringkasan' => Rekap::ringkasan(),
         ], 200, 'polos');
     }
 }

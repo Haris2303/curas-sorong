@@ -36,7 +36,7 @@ $badge = [
     <section class="contoh-bagian">
         <div>
             <h2>Dialog konfirmasi</h2>
-            <span>Satu aksi utama per dialog. Aksi merusak memakai tombol merah.</span>
+            <p>Satu aksi utama per dialog. Aksi merusak memakai tombol merah.</p>
         </div>
         <div class="contoh-baris" inert>
             <?php foreach ($dialog as $data): ?>
@@ -48,7 +48,7 @@ $badge = [
     <section class="contoh-bagian">
         <div>
             <h2>Peringatan inline</h2>
-            <span>Muncul di dalam halaman, dekat konteksnya.</span>
+            <p>Muncul di dalam halaman, dekat konteksnya.</p>
         </div>
         <div class="contoh-tumpuk">
             <?php foreach ($alert as $data): ?>
@@ -60,7 +60,7 @@ $badge = [
     <section class="contoh-bagian">
         <div>
             <h2>Toast</h2>
-            <span>Umpan balik singkat setelah aksi, tampil di kanan bawah.</span>
+            <p>Umpan balik singkat setelah aksi, tampil di kanan bawah.</p>
         </div>
         <div class="contoh-baris">
             <?php foreach ($toast as $data): ?>
@@ -72,7 +72,7 @@ $badge = [
     <section class="contoh-bagian">
         <div>
             <h2>Keadaan kosong dan memuat</h2>
-            <span>Selalu beri arahan langkah berikutnya.</span>
+            <p>Selalu beri arahan langkah berikutnya.</p>
         </div>
         <div class="contoh-baris">
             <section class="kartu contoh-kolom">
@@ -92,7 +92,7 @@ $badge = [
     <section class="contoh-bagian">
         <div>
             <h2>Tombol, lencana, dan status</h2>
-            <span>Warna merah, kuning, hijau dicadangkan untuk kategori dan status.</span>
+            <p>Warna merah, kuning, hijau dicadangkan untuk kategori dan status.</p>
         </div>
         <div class="contoh-baris">
             <button type="button" class="tombol tombol-primer">Utama</button>
@@ -108,7 +108,7 @@ $badge = [
     <section class="contoh-bagian">
         <div>
             <h2>Komponen lain</h2>
-            <span>Dipakai di halaman lain, tidak ada di artboard Komponen.</span>
+            <p>Dipakai di halaman lain, tidak ada di artboard Komponen.</p>
         </div>
         <div class="contoh-baris">
             <button type="button" class="tombol tombol-sekunder tombol-kecil">Tombol kecil</button>

@@ -105,6 +105,17 @@ class AuthTest extends TestCase
         $this->assertSame(0, $this->jumlah($dom, "//*[@role='alert']"));
     }
 
+    public function testHalamanLoginMenampilkanRingkasanDariDatabase(): void
+    {
+        $dom = $this->parse($this->ambil('/admin/login')[1]);
+        $angka = [];
+        foreach ($dom->query("//dl[@class='login-angka']//dd") as $nilai) {
+            $angka[] = trim($nilai->textContent);
+        }
+
+        $this->assertSame(['41', '10', '129'], $angka);
+    }
+
     public function testCookieSesiHttpOnlyDanSameSiteLax(): void
     {
         [, , $header] = $this->ambil('/admin/login');

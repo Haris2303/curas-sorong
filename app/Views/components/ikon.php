@@ -10,6 +10,7 @@ $bentuk = [
     'keluar' => '<path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M16 8l4 4-4 4M20 12H9"/>',
     'lapisan' => '<path d="m12 3 9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/>',
     'menu' => '<path d="M4 6h16M4 12h16M4 18h16"/>',
+    'panah' => '<path d="M5 12h14M13 6l6 6-6 6"/>',
     'peringatan' => '<path d="M12 3 2.5 20h19L12 3zM12 10v4M12 17.5v.5"/>',
     'peta' => '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',
     'pin' => '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
