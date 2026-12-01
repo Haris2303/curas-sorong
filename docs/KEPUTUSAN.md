@@ -18,3 +18,5 @@
 - 1.3: Header ponsel mengikuti artboard `Mobile`: tautan Tentang disembunyikan, sehingga `/tentang` tidak punya tautan di ponsel.
 - 1.3: Pil "Data ilustrasi" di artboard tidak dibuat karena aplikasi menampilkan data dari database.
 - 1.3: Tombol Keluar mengirim POST ke `/admin/logout`; token CSRF ditambahkan saat autentikasi dibuat.
+- 1.4: `/_komponen` memuat isi artboard `Komponen` lalu bagian tambahan "Komponen lain" (chip, input, KPI, tabel, pager) yang tidak ada di artboard.
+- 1.4: Contoh dialog di `/_komponen` tampil di alur halaman dan dibuat `inert`; perilaku modal dicoba lewat tombol Keluar di shell admin.

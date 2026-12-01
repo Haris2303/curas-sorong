@@ -2,7 +2,7 @@
 
 Pemetaan tingkat kerawanan begal (CURAS) per kelurahan di Kota Sorong dengan algoritma K-Means Clustering. Dibuat dengan PHP tanpa framework, MySQL/MariaDB, dan Leaflet.
 
-> Status: fondasi selesai. Database, router, halaman galat, dan aset lokal sudah ada, halaman aplikasi belum, sehingga halaman utama masih menampilkan 404. Progres ada di `TODO.md`.
+> Status: fondasi dan komponen antarmuka selesai. Database, router, aset lokal, komponen, dan layout sudah ada, halaman aplikasi belum, sehingga halaman utama masih menampilkan 404. Progres ada di `TODO.md`.
 
 ## Kebutuhan
 
@@ -94,6 +94,10 @@ Jika perintah `php` tidak dikenal, pakai `C:\xampp\php\php.exe` atau tambahkan `
 4. Buka <http://localhost:8080/health>, harus menjawab `OK`.
 
 Jika proyek disimpan di folder lain, ganti kedua path di atas. `FallbackResource` meneruskan semua alamat seperti `/admin/login` ke `index.php`.
+
+## Halaman komponen (mode dev)
+
+Isi `APP_ENV=dev` di `.env`, jalankan aplikasi, lalu buka <http://localhost:8000/_komponen> untuk melihat semua komponen antarmuka. Selain mode `dev` alamat ini menghasilkan 404.
 
 ## Aset lokal
 
