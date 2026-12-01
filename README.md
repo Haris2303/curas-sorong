@@ -2,13 +2,14 @@
 
 Pemetaan tingkat kerawanan begal (CURAS) per kelurahan di Kota Sorong dengan algoritma K-Means Clustering. Dibuat dengan PHP tanpa framework, MySQL/MariaDB, dan Leaflet.
 
-> Status: tahap fondasi (Fase 0). Struktur folder sudah ada, halaman aplikasi dan database belum. Progres ada di `TODO.md`.
+> Status: tahap fondasi (Fase 0). Struktur folder dan database sudah ada, halaman aplikasi belum. Progres ada di `TODO.md`.
 
 ## Kebutuhan
 
 - PHP 8.1 atau lebih baru, dengan ekstensi `pdo_mysql` dan `mbstring`
 - MySQL atau MariaDB
-- XAMPP sudah mencakup keduanya
+- XAMPP atau Laragon sudah mencakup keduanya
+- Composer, hanya untuk menjalankan pengujian
 
 ## Persiapan
 
@@ -20,9 +21,42 @@ Pemetaan tingkat kerawanan begal (CURAS) per kelurahan di Kota Sorong dengan alg
 
    Nilai bawaan cocok untuk XAMPP (user `root`, kata sandi kosong).
 
-2. Jalankan MySQL (lewat XAMPP Control Panel atau layanan MySQL sendiri).
+2. Jalankan MySQL (lewat XAMPP Control Panel, Laragon, atau layanan MySQL sendiri).
 
-Skrip pembuatan database (`database/reset.php`) dan akun admin ditambahkan pada task 0.2.
+3. Buat database beserta data contoh:
+
+   ```
+   php database/reset.php
+   ```
+
+   Perintah ini **menghapus** database `DB_NAME` lalu membuatnya ulang, jadi jangan dijalankan setelah data asli dimasukkan. Hasilnya 1 admin, 41 kelurahan di 10 distrik, dan rekap contoh dengan total kasus 40 (2023), 37 (2024), 31 (2025), dan 21 (2026, 10 bulan). Nama kelurahan dan sebaran kasus adalah data ilustrasi.
+
+## Akun admin
+
+| Username | Kata sandi sementara |
+|---|---|
+| `admin` | `Sementara#2026` |
+
+Kata sandi ini wajib diganti sebelum aplikasi dipakai. Buat hash baru:
+
+```
+php -r "echo password_hash('SandiBaru', PASSWORD_DEFAULT);"
+```
+
+Lalu simpan hasilnya lewat phpMyAdmin atau klien MySQL:
+
+```sql
+UPDATE admin SET password_hash = 'HASIL_HASH' WHERE username = 'admin';
+```
+
+## Pengujian
+
+```
+composer install
+composer test
+```
+
+Tes database memakai database terpisah (`DB_NAME` ditambah `_test`) yang dihapus setelah tes selesai.
 
 ## Cara menjalankan
 
