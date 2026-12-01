@@ -14,3 +14,7 @@
 - 1.2: Dialog memakai elemen `<dialog>` bawaan ditambah jebakan Tab; klik latar tidak menutup dialog.
 - 1.2: Radius dialog 16px dan bayangannya mengikuti artboard, bukan 12px dan elevasi 3 dari `DESIGN.md`.
 - 1.2: Toast sukses dan info tertutup sendiri setelah 6 detik (ditunda bila disorot atau difokus); peringatan dan galat menunggu ditutup.
+- 1.3: Sidebar tidak bisa dilipat ke 72px karena tombolnya tidak ada di artboard; di bawah 640px sidebar menjadi menu geser sesuai `DESIGN.md`.
+- 1.3: Header ponsel mengikuti artboard `Mobile`: tautan Tentang disembunyikan, sehingga `/tentang` tidak punya tautan di ponsel.
+- 1.3: Pil "Data ilustrasi" di artboard tidak dibuat karena aplikasi menampilkan data dari database.
+- 1.3: Tombol Keluar mengirim POST ke `/admin/logout`; token CSRF ditambahkan saat autentikasi dibuat.
