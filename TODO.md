@@ -22,9 +22,9 @@ Centang `[x]` hanya jika kriteria "Selesai bila" terpenuhi. Detail teknis: `docs
 - [x] **Selesai bila**: skenario Black Box 1 dan 2 (bagian 9) lulus.
 
 ### Fase 3. Data wilayah
-- [ ] Daftar kelurahan, tambah/ubah/hapus, pencarian, pager.
+- [x] Daftar kelurahan, tambah/ubah/hapus, pencarian, pager.
 - [ ] Impor GeoJSON dengan validasi bagian 7, pencocokan nama, laporan "n berhasil, m tidak cocok".
-- [ ] Badge status geometri dan alert jumlah tanpa batas.
+- [x] Badge status geometri dan alert jumlah tanpa batas.
 - [ ] **Selesai bila**: setelah impor, 41 kelurahan berstatus Lengkap dan poligon tampil di peta.
 
 ### Fase 4. Data kasus CURAS

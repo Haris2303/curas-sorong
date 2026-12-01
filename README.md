@@ -2,7 +2,7 @@
 
 Pemetaan tingkat kerawanan begal (CURAS) per kelurahan di Kota Sorong dengan algoritma K-Means Clustering. Dibuat dengan PHP tanpa framework, MySQL/MariaDB, dan Leaflet.
 
-> Status: fondasi, komponen antarmuka, dan login admin sudah ada. Halaman data, proses, dan peta belum dibuat, sehingga halaman utama masih menampilkan 404. Progres ada di `TODO.md`.
+> Status: login admin dan halaman Data Wilayah sudah ada. Impor batas wilayah, data kasus, proses K-Means, dan peta publik belum dibuat, sehingga halaman utama masih menampilkan 404. Progres ada di `TODO.md`.
 
 ## Kebutuhan
 

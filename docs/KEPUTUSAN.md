@@ -35,3 +35,8 @@
 - 2.3: Percobaan dicatat lewat satu UPDATE sebelum sandi diperiksa agar permintaan serentak tidak melewati batas.
 - 2.4: Tidak aktif berarti tidak ada halaman yang dibuka, ketikan, atau klik selama 30 menit; ketikan dan klik dilaporkan ke server paling sering sekali per menit.
 - 2.4: Halaman admin yang dibuka setelah sesi habis dialihkan ke login dengan dialog Sesi berakhir.
+- 3.1: Panel impor GeoJSON dari artboard belum ditampilkan sampai fitur impor dibuat; teks peringatan tetap sesuai artboard.
+- 3.1: Dialog tambah dan ubah berisi nama, distrik, dan kode wilayah; unggah batas dilakukan nanti lewat impor.
+- 3.1: Pencarian hanya pada nama kelurahan dan dijalankan dengan Enter; 8 baris per halaman seperti artboard.
+- 3.1: Menghapus kelurahan ikut menghapus rekap kasus dan hasil pengelompokannya sesuai skema, dan dialog menyebutkannya.
+- 3.1: Keterangan "data ilustrasi" di artboard tidak ditampilkan karena isi tabel dibaca dari basis data.
