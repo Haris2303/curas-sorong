@@ -7,7 +7,7 @@
     justify-content: space-between;
     gap: var(--space-6);
     overflow: hidden;
-    padding: 52px 88px 52px 56px;
+    padding: 52px max(88px, 40vw - 374px) 52px 56px;
     background: var(--bg-sea);
     color: var(--on-primary);
 }
