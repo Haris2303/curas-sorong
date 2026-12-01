@@ -22,7 +22,7 @@ class HalamanKomponenTest extends TestCase
 
     public static function modeSelainDev(): array
     {
-        return [['production'], ['']];
+        return [['production'], ['staging']];
     }
 
     #[DataProvider('modeSelainDev')]
