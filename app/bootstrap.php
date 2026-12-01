@@ -2,6 +2,9 @@
 
 require_once __DIR__ . '/config.php';
 
+// tahun berjalan mengikuti waktu Sorong (WIT)
+date_default_timezone_set('Asia/Jayapura');
+
 spl_autoload_register(function (string $kelas): void {
     foreach (['', 'Controllers/', 'Models/', 'Services/'] as $folder) {
         $file = __DIR__ . "/$folder$kelas.php";
@@ -45,6 +48,14 @@ function rapikan(string $teks): string
 function batasHalaman(int $hal, int $total, int $perHal): int
 {
     return max(1, min($hal, (int) ceil($total / $perHal)));
+}
+
+// menyusun alamat dengan parameter yang terisi saja
+function alamat(string $dasar, array $kueri): string
+{
+    $kueri = array_filter($kueri, fn ($nilai) => (string) $nilai !== '');
+
+    return $dasar . ($kueri ? '?' . http_build_query($kueri) : '');
 }
 
 function simpanToast(string $judul, string $pesan): void

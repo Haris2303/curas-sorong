@@ -60,7 +60,7 @@ class Kelurahan
 
     public static function semua(): array
     {
-        return Database::koneksi()->query('SELECT id, nama, distrik FROM kelurahan')->fetchAll();
+        return Database::koneksi()->query('SELECT id, nama, distrik FROM kelurahan ORDER BY nama, distrik')->fetchAll();
     }
 
     // dikirim per baris agar berkas besar tidak melewati batas ukuran satu paket MySQL

@@ -14,6 +14,8 @@ $router->post('/admin/logout', [new AuthController(), 'logout']);
 $router->get('/admin/sesi', [new AuthController(), 'sesi']);
 $router->post('/admin/sesi', [new AuthController(), 'sesi']);
 $router->get('/admin/kasus', [new KasusController(), 'index']);
+$router->post('/admin/kasus', [new KasusController(), 'tambah']);
+$router->post('/admin/kasus/ubah', [new KasusController(), 'ubah']);
 $router->get('/admin/wilayah',[new WilayahController(), 'index']);
 $router->post('/admin/wilayah', [new WilayahController(), 'tambah']);
 $router->post('/admin/wilayah/ubah', [new WilayahController(), 'ubah']);

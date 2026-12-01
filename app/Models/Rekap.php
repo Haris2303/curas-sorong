@@ -10,6 +10,27 @@ class Rekap
         )->fetchAll(PDO::FETCH_KEY_PAIR);
     }
 
+    public static function ada(int $kelurahanId, int $tahun): bool
+    {
+        $query = Database::koneksi()->prepare('SELECT 1 FROM rekap_curas WHERE kelurahan_id = ? AND tahun = ?');
+        $query->execute([$kelurahanId, $tahun]);
+
+        return (bool) $query->fetchColumn();
+    }
+
+    // menambah rekap, atau mengganti isinya bila kelurahan dan tahun itu sudah ada
+    public static function simpan(int $kelurahanId, array $data): void
+    {
+        $query = Database::koneksi()->prepare(
+            'INSERT INTO rekap_curas (kelurahan_id, tahun, jumlah_kasus, bulan_data) VALUES (?, ?, ?, ?)
+             ON DUPLICATE KEY UPDATE jumlah_kasus = ?, bulan_data = ?'
+        );
+        $query->execute([
+            $kelurahanId, $data['tahun'], $data['jumlah_kasus'], $data['bulan_data'],
+            $data['jumlah_kasus'], $data['bulan_data'],
+        ]);
+    }
+
     // hasil: [kelurahan_id][tahun] => baris rekap
     public static function untukKelurahan(array $id): array
     {

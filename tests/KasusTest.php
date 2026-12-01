@@ -38,7 +38,7 @@ class KasusTest extends TestCase
 
     private function baris(DOMXPath $dom, string $nama): array
     {
-        return $this->semuaTeks($dom, "//table//tbody/tr[td[1]='$nama']/td");
+        return $this->semuaTeks($dom, "//table//tbody/tr[td[1]='$nama']/td[not(button)]");
     }
 
     public function testHalamanSesuaiDesain(): void
@@ -49,7 +49,7 @@ class KasusTest extends TestCase
         $this->assertSame('Rekap jumlah kasus per kelurahan dan tahun, sumber Polresta Sorong Kota', $this->teks($dom, "//div[@class='kepala-teks']/p"));
         $this->assertSame('/admin/kasus', $dom->query("//aside//a[@aria-current='page']")->item(0)->getAttribute('href'));
         $this->assertSame(1, $this->jumlah($dom, "//input[@name='q'][@placeholder='Cari kelurahan']"));
-        $this->assertSame(['Kelurahan', 'Distrik', '2023', '2024', '2025', '2026 (bulan data)'], $this->kepala($dom));
+        $this->assertSame(['Kelurahan', 'Distrik', '2023', '2024', '2025', '2026 (bulan data)', 'Aksi'], $this->kepala($dom));
         $this->assertSame(['Semua tahun', '2023', '2024', '2025', '2026'], $this->semuaTeks($dom, "//nav[@aria-label='Filter tahun']/a"));
         $this->assertSame('Semua tahun', $this->teks($dom, "//a[@class='chip'][@aria-current='true']"));
     }
@@ -86,7 +86,7 @@ class KasusTest extends TestCase
     {
         $dom = $this->daftar(['tahun' => 2024]);
 
-        $this->assertSame(['Kelurahan', 'Distrik', '2024'], $this->kepala($dom));
+        $this->assertSame(['Kelurahan', 'Distrik', '2024', 'Aksi'], $this->kepala($dom));
         $this->assertSame(['Kelurahan Contoh 08', 'Distrik Contoh B', '4'], $this->baris($dom, 'Kelurahan Contoh 08'));
         $this->assertSame('2024', $this->teks($dom, "//a[@class='chip'][@aria-current='true']"));
         $this->assertSame('/admin/kasus?tahun=2024&hal=2', $dom->query("//nav[@class='pager-daftar']/a[2]")->item(0)->getAttribute('href'));
@@ -96,7 +96,7 @@ class KasusTest extends TestCase
     {
         $dom = $this->daftar(['tahun' => 2026]);
 
-        $this->assertSame(['Kelurahan', 'Distrik', '2026 (bulan data)'], $this->kepala($dom));
+        $this->assertSame(['Kelurahan', 'Distrik', '2026 (bulan data)', 'Aksi'], $this->kepala($dom));
         $this->assertSame('4 (10 bln)', $this->baris($dom, 'Kelurahan Contoh 08')[2]);
     }
 
@@ -117,7 +117,7 @@ class KasusTest extends TestCase
     #[DataProvider('tahunTidakDikenal')]
     public function testTahunTidakDikenalMenampilkanSemua(string|array $tahun): void
     {
-        $this->assertCount(6, $this->kepala($this->daftar(['tahun' => $tahun])));
+        $this->assertCount(7, $this->kepala($this->daftar(['tahun' => $tahun])));
     }
 
     public function testPencarianBertahanSaatFilterDanPindahHalaman(): void
@@ -147,7 +147,7 @@ class KasusTest extends TestCase
         $this->db()->exec('INSERT INTO rekap_curas (kelurahan_id, tahun, jumlah_kasus, bulan_data) VALUES (1, 2027, 2, 1)');
         $dom = $this->daftar(['tahun' => 2027]);
 
-        $this->assertSame(['Kelurahan', 'Distrik', '2027 (bulan data)'], $this->kepala($dom));
+        $this->assertSame(['Kelurahan', 'Distrik', '2027 (bulan data)', 'Aksi'], $this->kepala($dom));
         $this->assertSame('2 (1 bln)', $this->baris($dom, 'Kelurahan Contoh 01')[2]);
     }
 

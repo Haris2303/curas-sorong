@@ -15,6 +15,11 @@ body {
     font: var(--type-body);
 }
 
+/* atribut hidden tetap berlaku pada elemen yang diberi display */
+[hidden] {
+    display: none !important;
+}
+
 a {
     color: inherit;
     text-decoration: none;

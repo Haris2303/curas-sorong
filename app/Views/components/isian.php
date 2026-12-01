@@ -7,8 +7,8 @@ $pesan ??= '';
         <?= empty($contoh) ? '' : 'placeholder="' . e($contoh) . '"' ?>
         <?= empty($daftar) ? '' : 'list="' . e($daftar) . '"' ?>
         <?= empty($fokus) ? '' : 'autofocus' ?>
+        <?= empty($angka) ? '' : 'inputmode="numeric"' ?>
         <?= $pesan ? 'aria-invalid="true" aria-describedby="' . e($id) . '"' : '' ?>>
-    <?php if ($pesan): ?>
-        <span class="pesan-galat" id="<?= e($id) ?>"><?= ikon('peringatan', 14) ?><?= e($pesan) ?></span>
-    <?php endif ?>
+    <?= $pesan ? render('components/pesan-galat', compact('id', 'pesan')) : '' ?>
+    <?= empty($bantuan) ? '' : '<span class="bantuan">' . e($bantuan) . '</span>' ?>
 </label>

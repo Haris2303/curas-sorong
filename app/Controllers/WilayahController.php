@@ -140,12 +140,11 @@ class WilayahController
     private function selesai(string $judul, string $pesan): Response
     {
         simpanToast($judul, $pesan);
-        $kueri = array_filter(['q' => rapikan(input('q'))], 'strlen');
-        if ((int) input('hal') > 1) {
-            $kueri['hal'] = (int) input('hal');
-        }
 
-        return Response::alihkan('/admin/wilayah' . ($kueri ? '?' . http_build_query($kueri) : ''));
+        return Response::alihkan(alamat('/admin/wilayah', [
+            'q' => rapikan(input('q')),
+            'hal' => (int) input('hal') > 1 ? (int) input('hal') : '',
+        ]));
     }
 
     private function halamanDaftar(string $cari, int $hal, array $form = [], ?array $laporan = null): Response
