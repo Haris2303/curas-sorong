@@ -30,5 +30,13 @@ function config(): array
         'DB_PASS' => '',
     ];
 
-    return array_merge($bawaan, bacaEnv(__DIR__ . '/../.env'));
+    $cfg = array_merge($bawaan, bacaEnv(__DIR__ . '/../.env'));
+    foreach (array_keys($bawaan) as $kunci) {
+        $nilai = getenv($kunci);
+        if ($nilai !== false) {
+            $cfg[$kunci] = $nilai;
+        }
+    }
+
+    return $cfg;
 }
