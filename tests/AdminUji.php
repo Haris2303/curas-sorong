@@ -25,9 +25,9 @@ trait AdminUji
         Database::buka(self::$cfg)->exec('DROP DATABASE `' . self::$cfg['DB_NAME'] . '`');
     }
 
-    private function jalankanAplikasi(): void
+    private function jalankanAplikasi(array $ini = []): void
     {
-        $this->url = $this->jalankanServer(['DB_NAME' => self::$cfg['DB_NAME']]);
+        $this->url = $this->jalankanServer(['DB_NAME' => self::$cfg['DB_NAME']], $ini);
     }
 
     private function db(): PDO

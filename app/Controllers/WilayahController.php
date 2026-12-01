@@ -3,6 +3,7 @@
 class WilayahController
 {
     private const PER_HALAMAN = 8;
+    private const MAKS_NAMA_LAPORAN = 10;
     private const ISIAN = [
         'nama' => ['Nama kelurahan', 100],
         'distrik' => ['Distrik', 100],
@@ -11,7 +12,42 @@ class WilayahController
 
     public function index(): Response
     {
-        return $this->halamanDaftar(kueri('q'), (int) kueri('hal'));
+        $laporan = $_SESSION['laporan'] ?? null;
+        unset($_SESSION['laporan']);
+
+        return $this->halamanDaftar(kueri('q'), (int) kueri('hal'), laporan: $laporan);
+    }
+
+    public function impor(): Response
+    {
+        // berkas 10 MB bisa memakan ratusan MB saat diurai
+        ini_set('memory_limit', '512M');
+        try {
+            $fitur = ImporGeoJson::baca(ImporGeoJson::bacaUnggahan($_FILES['geojson'] ?? null));
+            ['geometri' => $geometri, 'tidakCocok' => $tidakCocok] = ImporGeoJson::cocokkan($fitur, Kelurahan::semua());
+            if (!$geometri) {
+                throw new InvalidArgumentException('Tidak ada nama kelurahan di berkas yang cocok dengan data wilayah.');
+            }
+        } catch (InvalidArgumentException $galat) {
+            return $this->halamanDaftar('', 1, laporan: ['jenis' => 'galat', 'judul' => 'Impor ditolak', 'pesan' => $galat->getMessage()]);
+        }
+        Kelurahan::simpanBatas($geometri);
+        $_SESSION['laporan'] = $this->laporanImpor(count($geometri), $tidakCocok);
+
+        return Response::alihkan('/admin/wilayah');
+    }
+
+    private function laporanImpor(int $berhasil, array $tidakCocok): array
+    {
+        $jumlah = count($tidakCocok);
+        $pesan = 'Batas wilayah sudah disimpan.';
+        if ($jumlah) {
+            $pesan = 'Tidak cocok: ' . implode(', ', array_slice($tidakCocok, 0, self::MAKS_NAMA_LAPORAN));
+            $sisa = $jumlah - self::MAKS_NAMA_LAPORAN;
+            $pesan .= $sisa > 0 ? ", dan $sisa lainnya" : '';
+        }
+
+        return ['jenis' => $jumlah ? 'peringatan' : 'sukses', 'judul' => "$berhasil berhasil, $jumlah tidak cocok", 'pesan' => $pesan];
     }
 
     public function tambah(): Response
@@ -112,8 +148,9 @@ class WilayahController
         return Response::alihkan('/admin/wilayah' . ($kueri ? '?' . http_build_query($kueri) : ''));
     }
 
-    private function halamanDaftar(string $cari, int $hal, array $form = []): Response
+    private function halamanDaftar(string $cari, int $hal, array $form = [], ?array $laporan = null): Response
     {
+        $ditolak = $form || ($laporan['jenis'] ?? '') === 'galat';
         $cari = rapikan($cari);
         $total = Kelurahan::hitung($cari);
         $hal = max(1, min($hal, (int) ceil($total / self::PER_HALAMAN)));
@@ -132,6 +169,7 @@ class WilayahController
             'total' => $total,
             'perHal' => self::PER_HALAMAN,
             'form' => $form,
-        ], $form ? 422 : 200, 'admin');
+            'laporan' => $laporan,
+        ], $ditolak ? 422 : 200, 'admin');
     }
 }

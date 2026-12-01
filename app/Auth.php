@@ -39,11 +39,21 @@ class Auth
                 return $ditolak;
             }
         }
+        if ($metode === 'POST' && self::kirimanTerpotong()) {
+            return halamanGalat(413);
+        }
         if ($metode === 'POST' && !self::tokenSah($_POST['_token'] ?? null)) {
             return halamanGalat(403);
         }
 
         return null;
+    }
+
+    // PHP mengosongkan seluruh isian bila unggahan melewati post_max_size
+    private static function kirimanTerpotong(): bool
+    {
+        return !$_POST && !$_FILES && ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0
+            && str_starts_with($_SERVER['CONTENT_TYPE'] ?? '', 'multipart/form-data');
     }
 
     private static function periksaSesi(string $metode, string $path): ?Response

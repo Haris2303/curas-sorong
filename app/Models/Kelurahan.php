@@ -58,6 +58,23 @@ class Kelurahan
         return $query->fetch();
     }
 
+    public static function semua(): array
+    {
+        return Database::koneksi()->query('SELECT id, nama, distrik FROM kelurahan')->fetchAll();
+    }
+
+    // dikirim per baris agar berkas besar tidak melewati batas ukuran satu paket MySQL
+    public static function simpanBatas(array $geometri): void
+    {
+        $pdo = Database::koneksi();
+        $query = $pdo->prepare('UPDATE kelurahan SET geometry_json = ? WHERE id = ?');
+        $pdo->beginTransaction();
+        foreach ($geometri as $id => $json) {
+            $query->execute([$json, $id]);
+        }
+        $pdo->commit();
+    }
+
     public static function tambah(array $data): void
     {
         $query = Database::koneksi()->prepare('INSERT INTO kelurahan (kode, nama, distrik) VALUES (?, ?, ?)');

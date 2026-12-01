@@ -20,10 +20,12 @@ $bidang = function (string $dialog) use ($form): string {
 $posisi = ['q' => $cari, 'hal' => $hal];
 $idUbah = ($form['dialog'] ?? '') === 'ubah' ? $form['data']['id'] : '';
 ?>
+<?= $laporan ? render('components/alert', $laporan) : '' ?>
 <?php if ($tanpaBatas): ?>
     <?= render('components/alert', ['jenis' => 'peringatan', 'judul' => "$tanpaBatas kelurahan belum memiliki batas wilayah",
         'pesan' => 'Kelurahan ini tampil abu-abu di peta publik dan tidak ikut diwarnai. Unggah GeoJSON untuk melengkapinya.']) ?>
 <?php endif ?>
+<div class="dua-kolom">
 <section class="kartu kartu-tabel">
     <div class="kartu-kepala">
         <form class="cari" action="/admin/wilayah" role="search">
@@ -65,6 +67,19 @@ $idUbah = ($form['dialog'] ?? '') === 'ubah' ? $form['data']['id'] : '';
         <?= render('components/empty-state', ['ikon' => 'lapisan', 'judul' => 'Belum ada data wilayah', 'pesan' => 'Tambahkan kelurahan pertama lewat tombol Tambah wilayah.']) ?>
     <?php endif ?>
 </section>
+<aside class="kartu">
+    <div class="kartu-judul">
+        <h2>Impor batas wilayah</h2>
+        <p>Perbarui geometri kelurahan dari sumber BPS</p>
+    </div>
+    <form method="post" action="/admin/wilayah/impor" enctype="multipart/form-data" data-impor data-maks="<?= ImporGeoJson::UKURAN_MAKS ?>">
+        <?= csrfInput() ?>
+        <?= render('components/unggah', ['judul' => 'Seret berkas GeoJSON ke sini', 'keterangan' => 'Format .geojson, maksimal 10 MB',
+            'nama' => 'geojson', 'terima' => '.geojson,.json']) ?>
+    </form>
+    <p class="bantuan">Nama kelurahan pada berkas harus sama dengan data wilayah.</p>
+</aside>
+</div>
 <datalist id="daftar-distrik">
     <?php foreach ($distrik as $nama): ?>
         <option value="<?= e($nama) ?>"></option>

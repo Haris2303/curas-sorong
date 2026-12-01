@@ -96,6 +96,7 @@ function halamanGalat(int $kode): Response
     $teks = [
         403 => ['Permintaan ditolak', 'Formulir sudah tidak berlaku. Muat ulang halaman sebelumnya lalu coba lagi.'],
         404 => ['Halaman tidak ditemukan', 'Alamat yang dibuka tidak ada atau sudah dipindahkan.'],
+        413 => ['Berkas terlalu besar', 'Ukuran kiriman melebihi batas server. Berkas maksimal 10 MB.'],
         500 => ['Terjadi kesalahan', 'Server tidak dapat memproses permintaan. Coba lagi beberapa saat lagi.'],
     ];
     [$judul, $pesan] = $teks[$kode];

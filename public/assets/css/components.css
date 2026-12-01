@@ -764,6 +764,59 @@
     text-align: center;
 }
 
+.unggah.disorot {
+    border-color: var(--primary);
+    background: var(--primary-tint);
+}
+
+.unggah .tombol:focus-within {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* isian berkas disembunyikan tetapi tetap bisa difokus */
+.unggah input[type="file"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.kartu-judul h2 {
+    margin: 0;
+    font: var(--type-title-medium);
+}
+
+.kartu-judul p,
+.kartu > p {
+    margin: 0;
+    color: var(--text-secondary);
+    font: var(--type-meta);
+}
+
+/* kolom utama dengan panel samping */
+.dua-kolom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-4);
+}
+
+.dua-kolom > section {
+    flex: 999 1 560px;
+}
+
+.dua-kolom > aside {
+    flex: 1 1 300px;
+    max-width: 380px;
+}
+
+@media (max-width: 639px) {
+    .dua-kolom > aside {
+        max-width: none;
+    }
+}
+
 .unggah b {
     font: var(--type-input-label);
     color: var(--text-primary);
