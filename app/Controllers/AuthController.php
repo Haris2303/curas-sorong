@@ -4,7 +4,11 @@ class AuthController
 {
     public function formLogin(): Response
     {
-        return Auth::sudahLogin() ? Response::alihkan('/admin') : $this->halamanLogin();
+        if (Auth::sudahLogin()) {
+            return Response::alihkan('/admin');
+        }
+
+        return $this->halamanLogin(sesiHabis: ($_GET['sesi'] ?? '') === 'habis');
     }
 
     public function login(): Response
@@ -24,13 +28,19 @@ class AuthController
         return Response::alihkan('/admin/login');
     }
 
-    private function halamanLogin(string $username = '', bool $gagal = false): Response
+    public function sesi(): Response
+    {
+        return Response::json(['sisa' => Auth::sisaSesi()]);
+    }
+
+    private function halamanLogin(string $username = '', bool $gagal = false, bool $sesiHabis = false): Response
     {
         return halaman('admin/login', [
             'judul' => 'Login Admin',
             'css' => ['login'],
             'username' => $username,
             'gagal' => $gagal,
+            'sesiHabis' => $sesiHabis,
             'ringkasan' => Rekap::ringkasan(),
         ], 200, 'polos');
     }

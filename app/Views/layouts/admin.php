@@ -12,7 +12,7 @@ $daftarMenu = [
 <html lang="id">
 <?= render('layouts/kepala', compact('judul')) ?>
 <body>
-    <div class="admin">
+    <div class="admin" data-sesi="<?= Auth::BATAS_SESI ?>">
         <aside class="kaca sidebar" id="sidebar">
             <?= render('components/merek') ?>
             <nav class="menu" aria-label="Menu admin">
@@ -42,6 +42,7 @@ $daftarMenu = [
         'label' => 'Keluar',
         'aksi' => '/admin/logout',
     ]) ?>
+    <?= render('components/dialog-sesi') ?>
     <script type="module" src="/assets/js/shell.js"></script>
 </body>
 </html>

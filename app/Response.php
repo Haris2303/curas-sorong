@@ -15,6 +15,11 @@ class Response
         return new self('', 303, header: ['Location' => $tujuan]);
     }
 
+    public static function json(array $data, int $status = 200): self
+    {
+        return new self(json_encode($data), $status, 'application/json');
+    }
+
     public function kirim(): void
     {
         http_response_code($this->status);

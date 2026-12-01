@@ -56,6 +56,36 @@ class AuthTest extends TestCase
         }
     }
 
+    // memundurkan waktu aktivitas terakhir langsung di berkas sesi
+    private function diamkan(string $sesi, int $detik): void
+    {
+        $file = (session_save_path() ?: sys_get_temp_dir()) . '/sess_' . explode('=', $sesi)[1];
+        $waktu = 'aktif|i:' . (time() - $detik) . ';';
+        $isi = preg_replace('/aktif\|i:\d+;/', $waktu, file_get_contents($file), -1, $jumlah);
+        $this->assertSame(1, $jumlah, 'sesi tidak mencatat waktu aktivitas');
+        file_put_contents($file, $isi);
+    }
+
+    private function sisaSesi(string $sesi): int
+    {
+        [$status, $isi, $header] = $this->ambil('/admin/sesi', $sesi);
+        $this->assertSame(200, $status);
+        $this->assertStringContainsStringIgnoringCase('Content-Type: application/json', $header);
+
+        return json_decode($isi, true)['sisa'];
+    }
+
+    private function assertDialogSesi(DOMXPath $dom): void
+    {
+        $dialog = "//dialog[@id='sesi-habis']";
+
+        $this->assertSame('Sesi Anda berakhir', $this->teks($dom, "$dialog//h2"));
+        $this->assertSame('Demi keamanan, Anda otomatis keluar setelah 30 menit tidak aktif. Masuk kembali untuk melanjutkan.', $this->teks($dom, "$dialog//p"));
+        $this->assertSame('Masuk lagi', $this->teks($dom, "$dialog//a[@href='/admin/login']"));
+        $this->assertSame(0, $this->jumlah($dom, "$dialog//button"));
+        $this->assertSame(1, $this->jumlah($dom, "//script[@src='/assets/js/sesi.js']"));
+    }
+
     private function ambil(string $path, ?string $cookie = null): array
     {
         return $this->minta($this->url . $path, cookie: $cookie);
@@ -357,5 +387,81 @@ class AuthTest extends TestCase
         $this->masuk('tamu', 'salah');
 
         $this->assertSame(0, $this->dataAdmin()['gagal']);
+    }
+
+    public function testSesiDiamLebihTigaPuluhMenitDiakhiri(): void
+    {
+        $sesi = $this->sesiMasuk();
+        $this->diamkan($sesi, 1801);
+
+        $this->assertDialihkan('/admin/login?sesi=habis', $this->ambil('/admin', $sesi));
+        $this->assertDialihkan('/admin/login', $this->ambil('/admin', $sesi));
+    }
+
+    public function testPostSetelahSesiHabisTidakDijalankan(): void
+    {
+        $sesi = $this->sesiMasuk();
+        $token = $this->token($this->ambil('/admin', $sesi)[1]);
+        $this->diamkan($sesi, 1801);
+
+        $this->assertDialihkan('/admin/login?sesi=habis', $this->kirim('/admin/logout', ['_token' => $token], $sesi));
+    }
+
+    public function testAktivitasMemperbaruiBatasSesi(): void
+    {
+        $sesi = $this->sesiMasuk();
+        $this->diamkan($sesi, 1790);
+
+        $this->assertSame(200, $this->ambil('/admin', $sesi)[0]);
+        $this->assertGreaterThan(1790, $this->sisaSesi($sesi));
+    }
+
+    public function testMelihatSisaSesiTidakMemperpanjang(): void
+    {
+        $sesi = $this->sesiMasuk();
+        $this->diamkan($sesi, 600);
+
+        $this->assertLessThanOrEqual(1200, $this->sisaSesi($sesi));
+        $this->assertLessThanOrEqual(1200, $this->sisaSesi($sesi));
+    }
+
+    public function testLaporanAktivitasMemperpanjangSesi(): void
+    {
+        $sesi = $this->sesiMasuk();
+        $token = $this->token($this->ambil('/admin', $sesi)[1]);
+        $this->diamkan($sesi, 600);
+
+        $this->assertSame(403, $this->kirim('/admin/sesi', ['x' => '1'], $sesi)[0]);
+        [$status, $isi] = $this->kirim('/admin/sesi', ['_token' => $token], $sesi);
+
+        $this->assertSame(200, $status);
+        $this->assertSame(1800, json_decode($isi, true)['sisa']);
+    }
+
+    public function testSisaSesiMenjawab401BilaSesiTidakAda(): void
+    {
+        $this->assertSame(401, $this->ambil('/admin/sesi')[0]);
+
+        $sesi = $this->sesiMasuk();
+        $this->diamkan($sesi, 1801);
+
+        $this->assertSame(401, $this->ambil('/admin/sesi', $sesi)[0]);
+    }
+
+    public function testDialogSesiBerakhirDiDashboard(): void
+    {
+        $dom = $this->parse($this->ambil('/admin', $this->sesiMasuk())[1]);
+
+        $this->assertDialogSesi($dom);
+        $this->assertSame(1, $this->jumlah($dom, "//*[@data-sesi='1800']"));
+    }
+
+    public function testDialogSesiBerakhirDiHalamanLogin(): void
+    {
+        $dom = $this->parse($this->ambil('/admin/login?sesi=habis')[1]);
+
+        $this->assertDialogSesi($dom);
+        $this->assertSame(0, $this->jumlah($dom, '//*[@data-sesi]'));
+        $this->assertSame(0, $this->jumlah($this->parse($this->ambil('/admin/login')[1]), "//dialog[@id='sesi-habis']"));
     }
 }

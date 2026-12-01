@@ -45,3 +45,4 @@ $angka = ['Kelurahan' => $ringkasan['kelurahan'], 'Distrik' => $ringkasan['distr
         <a class="login-kembali" href="/">Kembali ke peta</a>
     </form>
 </div>
+<?= empty($sesiHabis) ? '' : render('components/dialog-sesi') ?>

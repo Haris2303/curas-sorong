@@ -11,6 +11,8 @@ $router->get('/admin', [new DashboardController(), 'index']);
 $router->get('/admin/login', [new AuthController(), 'formLogin']);
 $router->post('/admin/login', [new AuthController(), 'login']);
 $router->post('/admin/logout', [new AuthController(), 'logout']);
+$router->get('/admin/sesi', [new AuthController(), 'sesi']);
+$router->post('/admin/sesi', [new AuthController(), 'sesi']);
 if (config()['APP_ENV'] === 'dev') {
     $router->get('/_komponen', fn () => halaman('public/komponen', ['judul' => 'Komponen', 'css' => ['dev']], 200, 'polos'));
 }

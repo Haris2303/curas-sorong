@@ -2,6 +2,8 @@
 
 class Auth
 {
+    public const BATAS_SESI = 1800;
+
     // hash tiruan agar waktu respons sama walaupun username tidak ada
     private const HASH_TIRUAN = '$2y$10$5OWVIkwixgyZ.6VnzCqvX.jpILK3oTepBywRKd50nuY.dC.cVL3x.';
 
@@ -18,7 +20,8 @@ class Auth
             'samesite' => 'Lax',
             'secure' => !empty($_SERVER['HTTPS']),
         ]);
-        session_start(['use_strict_mode' => 1, 'use_only_cookies' => 1]);
+        // berkas sesi disimpan lebih lama dari batasnya agar sesi yang habis masih dikenali
+        session_start(['use_strict_mode' => 1, 'use_only_cookies' => 1, 'gc_maxlifetime' => self::BATAS_SESI * 2]);
     }
 
     // dipanggil router sebelum setiap rute; null berarti permintaan diteruskan
@@ -30,11 +33,35 @@ class Auth
         }
 
         self::mulaiSesi();
-        if ($areaAdmin && $path !== '/admin/login' && !self::sudahLogin()) {
-            return Response::alihkan('/admin/login');
+        if ($areaAdmin && $path !== '/admin/login') {
+            $ditolak = self::periksaSesi($metode, $path);
+            if ($ditolak) {
+                return $ditolak;
+            }
         }
         if ($metode === 'POST' && !self::tokenSah($_POST['_token'] ?? null)) {
             return halamanGalat(403);
+        }
+
+        return null;
+    }
+
+    private static function periksaSesi(string $metode, string $path): ?Response
+    {
+        $habis = self::sudahLogin() && self::sisaSesi() <= 0;
+        if ($habis) {
+            self::logout();
+        }
+        if (!self::sudahLogin()) {
+            if ($path === '/admin/sesi') {
+                return Response::json(['sisa' => 0], 401);
+            }
+            return Response::alihkan($habis ? '/admin/login?sesi=habis' : '/admin/login');
+        }
+
+        // pengecekan otomatis dari browser tidak dihitung sebagai aktivitas
+        if ($path !== '/admin/sesi' || $metode === 'POST') {
+            $_SESSION['aktif'] = time();
         }
 
         return null;
@@ -51,9 +78,14 @@ class Auth
 
         Admin::hapusPercobaan($admin['id']);
         session_regenerate_id(true);
-        $_SESSION = ['admin_id' => $admin['id']];
+        $_SESSION = ['admin_id' => $admin['id'], 'aktif' => time()];
 
         return true;
+    }
+
+    public static function sisaSesi(): int
+    {
+        return self::BATAS_SESI - (time() - ($_SESSION['aktif'] ?? 0));
     }
 
     public static function sudahLogin(): bool
