@@ -5,5 +5,7 @@
             <p><?= e($keterangan) ?></p>
         <?php endif ?>
     </div>
-    <?= $aksi ? render('components/aksi', $aksi) : '' ?>
+    <?php foreach (isset($aksi['label']) ? [$aksi] : ($aksi ?? []) as $satu): ?>
+        <?= render('components/aksi', $satu) ?>
+    <?php endforeach ?>
 </div>

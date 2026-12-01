@@ -31,6 +31,20 @@ class Rekap
         ]);
     }
 
+    // satu perintah untuk semua baris; baris dengan kelurahan dan tahun yang sama diganti
+    public static function gantiBanyak(array $daftar): void
+    {
+        $tanda = implode(', ', array_fill(0, count($daftar), '(?, ?, ?, ?)'));
+        $isian = [];
+        foreach ($daftar as $data) {
+            array_push($isian, $data['kelurahan_id'], $data['tahun'], $data['jumlah_kasus'], $data['bulan_data']);
+        }
+        $query = Database::koneksi()->prepare(
+            "REPLACE INTO rekap_curas (kelurahan_id, tahun, jumlah_kasus, bulan_data) VALUES $tanda"
+        );
+        $query->execute($isian);
+    }
+
     // false bila rekapnya memang tidak ada
     public static function hapus(int $kelurahanId, int $tahun): bool
     {

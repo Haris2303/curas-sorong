@@ -50,6 +50,11 @@ function batasHalaman(int $hal, int $total, int $perHal): int
     return max(1, min($hal, (int) ceil($total / $perHal)));
 }
 
+function tahunKini(): int
+{
+    return (int) date('Y');
+}
+
 // menyusun alamat dengan parameter yang terisi saja
 function alamat(string $dasar, array $kueri): string
 {

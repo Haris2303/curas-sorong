@@ -13,7 +13,7 @@ class KasusController
     {
         $data = $this->bacaIsian();
         $wilayah = $this->wilayahDipilih();
-        $galat = ValidasiRekap::periksa($data, $this->tahunKini());
+        $galat = ValidasiRekap::periksa($data, tahunKini());
         if (!$wilayah) {
             $galat['kelurahan_id'] = 'Pilih kelurahan';
         }
@@ -34,7 +34,7 @@ class KasusController
             return halamanGalat(404);
         }
         $data = $this->bacaIsian();
-        $galat = ValidasiRekap::periksa($data, $this->tahunKini());
+        $galat = ValidasiRekap::periksa($data, tahunKini());
         if ($galat) {
             return $this->tolak('ubah', $wilayah, $data, $galat);
         }
@@ -68,11 +68,6 @@ class KasusController
             'jumlah_kasus' => trim(input('jumlah_kasus')),
             'bulan_data' => trim(input('bulan_data')),
         ];
-    }
-
-    private function tahunKini(): int
-    {
-        return (int) date('Y');
     }
 
     private function simpan(array $wilayah, array $data, string $aksi): Response
@@ -115,12 +110,15 @@ class KasusController
             'judul' => 'Data Kasus CURAS',
             'keterangan' => 'Rekap jumlah kasus per kelurahan dan tahun, sumber Polresta Sorong Kota',
             'menu' => '/admin/kasus',
-            'aksi' => ['label' => 'Tambah data', 'panel' => 'tambah', 'gaya' => 'primer', 'ikon' => 'tambah'],
+            'aksi' => [
+                ['label' => 'Impor CSV', 'href' => '/admin/kasus/impor', 'ikon' => 'database'],
+                ['label' => 'Tambah data', 'panel' => 'tambah', 'gaya' => 'primer', 'ikon' => 'tambah'],
+            ],
             'baris' => $baris,
             'rekap' => Rekap::untukKelurahan(array_column($baris, 'id')),
             'daftarTahun' => $daftarTahun,
             'tahun' => $tahun,
-            'tahunKini' => $this->tahunKini(),
+            'tahunKini' => tahunKini(),
             'pilihan' => Kelurahan::semua(),
             'cari' => $cari,
             'hal' => $hal,
