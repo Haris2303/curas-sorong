@@ -85,6 +85,8 @@
     /* tipografi */
     --font-ui: 'Roboto', Arial, sans-serif;
     --font-mono: 'Roboto Mono', monospace;
+    --type-artboard-base: 400 16px/normal var(--font-ui);
+    --type-display: 700 32px/40px var(--font-ui);
     --type-page-title: 700 24px/32px var(--font-ui);
     --type-section-title: 500 18px/26px var(--font-ui);
     --type-panel-title: 700 20px/28px var(--font-ui);

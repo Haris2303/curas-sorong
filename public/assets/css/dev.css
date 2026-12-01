@@ -1,0 +1,96 @@
+/* tata letak halaman /_komponen, hanya dipakai di mode dev */
+.contoh {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 40px var(--space-6);
+}
+
+.contoh-kepala {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.contoh-kepala h1 {
+    flex: 1;
+    margin: 0;
+    font: var(--type-display);
+}
+
+.contoh-pil {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    color: var(--text-secondary);
+    font: var(--type-label);
+}
+
+.contoh-bagian {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.contoh-bagian > div:first-child > h2 {
+    margin: 0;
+    font: var(--type-panel-title);
+}
+
+/* tinggi baris judul bagian disamakan dengan artboard */
+.contoh-bagian > div:first-child {
+    font: var(--type-artboard-base);
+}
+
+.contoh-bagian > div:first-child > span {
+    font: var(--type-body);
+    color: var(--text-secondary);
+}
+
+.contoh-baris {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.contoh-bagian > .contoh-baris:has(> .contoh-panggung, > .toast, > .contoh-kolom) {
+    align-items: stretch;
+    gap: var(--space-4);
+}
+
+.contoh-panggung {
+    display: flex;
+    flex: 1 1 440px;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+}
+
+/* dialog contoh ditaruh di alur halaman, bukan melayang */
+.contoh-panggung .dialog {
+    position: static;
+    width: 100%;
+    margin: 0;
+}
+
+.contoh-tumpuk {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.contoh-kolom {
+    flex: 1 1 300px;
+}
+
+.contoh-isian {
+    align-items: flex-start;
+}

@@ -543,6 +543,10 @@
     box-shadow: var(--shadow-dialog);
 }
 
+.dialog-lebar {
+    max-width: 520px;
+}
+
 .dialog::backdrop {
     background: var(--overlay);
 }
@@ -685,4 +689,26 @@
 
 .skeleton-isi span:nth-child(4n) {
     width: 55%;
+}
+
+/* area unggah berkas */
+.unggah {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 20px;
+    border: 2px dashed var(--border-strong);
+    border-radius: var(--radius-lg);
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.unggah b {
+    font: var(--type-input-label);
+    color: var(--text-primary);
+}
+
+.unggah span {
+    font: var(--type-meta);
 }

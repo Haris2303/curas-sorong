@@ -1,8 +1,9 @@
 <?php
 $gaya ??= 'primer';
 $aksi ??= null;
+$tampil ??= false;
 ?>
-<dialog class="dialog" id="<?= e($id) ?>" role="dialog" aria-modal="true" aria-labelledby="<?= e($id) ?>-judul" aria-describedby="<?= e($id) ?>-pesan">
+<dialog class="dialog<?= empty($lebar) ? '' : ' dialog-lebar' ?>" id="<?= e($id) ?>" role="dialog" <?= $tampil ? 'open' : 'aria-modal="true"' ?> aria-labelledby="<?= e($id) ?>-judul" aria-describedby="<?= e($id) ?>-pesan">
     <form class="dialog-isi" method="<?= $aksi ? 'post' : 'dialog' ?>"<?= $aksi ? ' action="' . e($aksi) . '"' : '' ?>>
         <?php foreach ($isian ?? [] as $nama => $nilai): ?>
             <input type="hidden" name="<?= e($nama) ?>" value="<?= e((string) $nilai) ?>">
@@ -14,9 +15,10 @@ $aksi ??= null;
                 <p id="<?= e($id) ?>-pesan"><?= e($pesan) ?></p>
             </div>
         </div>
+        <?= $badan ?? '' ?>
         <div class="dialog-tombol">
             <?php if ($batal ?? true): ?>
-                <button type="button" class="tombol tombol-sekunder" data-dialog-tutup autofocus>Batal</button>
+                <button type="button" class="tombol tombol-sekunder" data-dialog-tutup<?= $tampil ? '' : ' autofocus' ?>>Batal</button>
             <?php endif ?>
             <?php if (isset($href)): ?>
                 <?= render('components/aksi', compact('label', 'href', 'gaya')) ?>

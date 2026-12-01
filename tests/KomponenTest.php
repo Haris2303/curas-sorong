@@ -84,6 +84,36 @@ class KomponenTest extends TestCase
         $this->assertSame(0, $this->jumlah($dom, '//button'));
     }
 
+    public function testDialogTampilDiHalamanTidakModal(): void
+    {
+        $dom = $this->dialog(['tampil' => true]);
+
+        $this->assertSame(1, $this->jumlah($dom, "//dialog[@open][@role='dialog'][not(@aria-modal)]"));
+        $this->assertSame(0, $this->jumlah($dom, '//*[@autofocus]'));
+    }
+
+    public function testDialogLebarDenganIsiTambahan(): void
+    {
+        $dom = $this->dialog(['lebar' => true, 'badan' => '<input name="nama">']);
+
+        $this->assertSame(1, $this->jumlah($dom, "//dialog[@class='dialog dialog-lebar']//input[@name='nama']"));
+    }
+
+    public function testToastTetapTidakTertutupSendiri(): void
+    {
+        $dom = $this->dom('toast', ['jenis' => 'sukses', 'judul' => 'J', 'pesan' => 'P', 'tetap' => true]);
+
+        $this->assertSame(0, $this->jumlah($dom, '//div[@data-otomatis]'));
+    }
+
+    public function testAreaUnggah(): void
+    {
+        $dom = $this->dom('unggah', ['judul' => 'Seret berkas ke sini', 'keterangan' => '<b>10 MB</b>']);
+
+        $this->assertSame('Seret berkas ke sini', $this->teks($dom, "//div[@class='unggah']/b"));
+        $this->assertSame('<b>10 MB</b>', $this->teks($dom, "//div[@class='unggah']/span"));
+    }
+
     public static function jenisToast(): array
     {
         return [['sukses', 'status', 1], ['info', 'status', 1], ['peringatan', 'status', 0], ['galat', 'alert', 0]];
