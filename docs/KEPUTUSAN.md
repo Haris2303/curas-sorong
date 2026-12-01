@@ -9,3 +9,5 @@
 - 0.4: Bayangan mengikuti `DESIGN.md`; artboard memakai nilai sedikit berbeda, diputuskan saat komponennya dibuat.
 - 0.4: Font hanya subset latin; karakter di luar itu (misalnya panah kiri) memakai font cadangan.
 - 0.4: CSS bawaan Leaflet dikecualikan dari larangan warna literal karena berkas pihak ketiga tidak diubah.
+- 1.1: Bila artboard berbeda dari `DESIGN.md`, dipakai artboard: input 44px (bukan 40), baris tabel 52px (48px hanya di dashboard), titik chip 10px (bukan 8).
+- 1.1: Hover chip dan tombol bahaya tidak ada di desain, dibuat satu tingkat lebih gelap dari warna dasarnya.

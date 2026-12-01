@@ -11,7 +11,7 @@ Centang `[x]` hanya jika kriteria "Selesai bila" terpenuhi. Detail teknis: `docs
 - [x] Aset: Leaflet lokal, font lokal, `tokens.css` dari `DESIGN.md`. **Selesai bila**: semua warna dan font hanya lewat variabel CSS.
 
 ### Fase 1. Komponen UI
-- [ ] CSS komponen: tombol (primer, sekunder, bahaya, nonaktif), chip, badge kategori dan status, input + keadaan galat, kartu, tabel, pager.
+- [x] CSS komponen: tombol (primer, sekunder, bahaya, nonaktif), chip, badge kategori dan status, input + keadaan galat, kartu, tabel, pager.
 - [ ] Partial: `alert`, `dialog`, `toast`, `empty-state`, `skeleton`. Dialog punya fokus terjebak, tutup dengan Esc, `role="dialog"` dan `aria-modal`.
 - [ ] Shell admin (sidebar aktif, header halaman) dan header publik.
 - [ ] **Selesai bila**: halaman `/_komponen` (hanya mode dev) terlihat sama dengan artboard `Komponen`.
