@@ -62,7 +62,7 @@ class ImporWilayahTest extends TestCase
 
     public function testBerkasContohMelengkapiSemuaWilayah(): void
     {
-        $respons = $this->unggah(file_get_contents(__DIR__ . '/../database/contoh-batas-wilayah.geojson'));
+        $respons = $this->unggah(file_get_contents(__DIR__ . '/../database/contoh-kelurahan.geojson'));
 
         $this->assertDialihkan('/admin/wilayah', $respons);
         $this->assertSame(41, $this->jumlahBerbatas());

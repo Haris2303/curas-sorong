@@ -67,7 +67,7 @@ Buka menu Data Wilayah, lalu seret atau pilih berkas pada panel "Impor batas wil
 - Properti `distrik`, `WADMKC`, `nmkec`, atau `kecamatan` hanya dipakai bila ada nama kelurahan yang kembar.
 - Pengaturan PHP `upload_max_filesize` dan `post_max_size` harus minimal 12M.
 
-Untuk mencoba, unggah `database/contoh-batas-wilayah.geojson`. Isinya 41 poligon ilustrasi yang cocok dengan data contoh, **bukan** batas wilayah asli dari BPS.
+Untuk mencoba, unggah `database/contoh-kelurahan.geojson`. Isinya 41 poligon ilustrasi yang cocok dengan data contoh, **bukan** batas wilayah asli dari BPS.
 
 ## Pengujian
 
