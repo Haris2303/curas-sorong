@@ -1,0 +1,18 @@
+# Kredensial
+.env
+
+# Dependensi Composer (public/assets/vendor tetap di-commit)
+/vendor/
+
+# Cache dan log
+.phpunit.cache/
+.phpunit.result.cache
+*.log
+
+# Editor dan sistem operasi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*
+.claude/settings.local.json
