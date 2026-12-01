@@ -68,6 +68,7 @@ class RouterTest extends TestCase
         $this->assertSame(404, $respons->status);
         $this->assertStringContainsString('Halaman tidak ditemukan', $respons->isi);
         $this->assertStringContainsString('/assets/css/tokens.css', $respons->isi);
+        $this->assertStringContainsString('/assets/css/components.css', $respons->isi);
     }
 
     public function testExceptionMenghasilkan500TanpaMembocorkanRincian(): void

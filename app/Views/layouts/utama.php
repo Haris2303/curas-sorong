@@ -6,6 +6,7 @@
     <title><?= e($judul) ?> | Atlas Kerawanan Sorong</title>
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/app.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
 </head>
 <body>
     <header class="header">
