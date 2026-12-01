@@ -49,3 +49,8 @@
 - 4.1: Filter tahun hanya menampilkan kolom tahun terpilih; daftar tahun dibaca dari data rekap.
 - 4.1: Tahun yang bulan datanya kurang dari 12 diberi keterangan bulan; kelurahan tanpa rekap ditandai tanda pisah, bukan angka 0.
 - 4.1: Tombol tambah, ubah, hapus, dan panel isian dari artboard belum ditampilkan sampai fiturnya dibuat.
+- 4.2: Panel isian tersembunyi sampai tombol Tambah data atau Ubah ditekan; ubah dimulai dari tahun yang disaring, atau tahun berjalan.
+- 4.2: Tambah menolak kelurahan dan tahun yang sudah ada; Ubah mengisi atau mengganti rekap pada tahun yang dipilih di panel.
+- 4.2: Jumlah kasus dibatasi 100000 per kelurahan per tahun untuk menangkap salah ketik.
+- 4.2: Perkiraan X4 hanya dihitung untuk tahun berjalan; tahun berjalan mengikuti zona waktu Asia/Jayapura.
+- 4.2: Aturan validasi ditulis di `ValidasiRekap.php` (penentu) dan di `rekap.js` (galat langsung) dengan pesan yang sama.
