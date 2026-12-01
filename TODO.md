@@ -28,7 +28,7 @@ Centang `[x]` hanya jika kriteria "Selesai bila" terpenuhi. Detail teknis: `docs
 - [ ] **Selesai bila**: setelah impor, 41 kelurahan berstatus Lengkap dan poligon tampil di peta.
 
 ### Fase 4. Data kasus CURAS
-- [ ] Tabel rekap dengan pencarian, filter tahun, pager.
+- [x] Tabel rekap dengan pencarian, filter tahun, pager.
 - [ ] Panel tambah/ubah dengan validasi inline (nilai negatif ditolak seperti desain), perkiraan X4 langsung terlihat.
 - [ ] Hapus dengan dialog konfirmasi dan toast sukses.
 - [ ] Impor CSV rekap (kolom kode_kelurahan, tahun, jumlah_kasus, bulan_data) dengan pratinjau galat per baris.

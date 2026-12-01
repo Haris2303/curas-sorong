@@ -45,3 +45,7 @@
 - 3.2: Beberapa fitur untuk kelurahan yang sama digabung menjadi satu MultiPolygon; impor ulang mengganti batas lama.
 - 3.2: Batas disimpan hanya di `geometry_json`; berkas `public/geojson/kelurahan.geojson` belum dibuat karena peta publik belum ada.
 - 3.2: Berkas dikirim otomatis begitu dipilih atau diseret, tanpa tombol unggah terpisah, sesuai artboard.
+- 4.1: Satu baris tabel adalah satu kelurahan dengan kolom per tahun, diurutkan menurut nama; 8 baris per halaman.
+- 4.1: Filter tahun hanya menampilkan kolom tahun terpilih; daftar tahun dibaca dari data rekap.
+- 4.1: Tahun yang bulan datanya kurang dari 12 diberi keterangan bulan; kelurahan tanpa rekap ditandai tanda pisah, bukan angka 0.
+- 4.1: Tombol tambah, ubah, hapus, dan panel isian dari artboard belum ditampilkan sampai fiturnya dibuat.
