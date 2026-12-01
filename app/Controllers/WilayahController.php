@@ -23,7 +23,8 @@ class WilayahController
         // berkas 10 MB bisa memakan ratusan MB saat diurai
         ini_set('memory_limit', '512M');
         try {
-            $fitur = ImporGeoJson::baca(ImporGeoJson::bacaUnggahan($_FILES['geojson'] ?? null));
+            $isi = Unggahan::baca($_FILES['geojson'] ?? null, ImporGeoJson::UKURAN_MAKS, 'GeoJSON', ImporGeoJson::EKSTENSI, ImporGeoJson::TIPE_BERKAS);
+            $fitur = ImporGeoJson::baca($isi);
             ['geometri' => $geometri, 'tidakCocok' => $tidakCocok] = ImporGeoJson::cocokkan($fitur, Kelurahan::semua());
             if (!$geometri) {
                 throw new InvalidArgumentException('Tidak ada nama kelurahan di berkas yang cocok dengan data wilayah.');

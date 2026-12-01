@@ -3,33 +3,12 @@
 class ImporGeoJson
 {
     public const UKURAN_MAKS = 10 * 1024 * 1024;
+    public const EKSTENSI = ['geojson', 'json'];
+    public const TIPE_BERKAS = ['application/json', 'application/geo+json', 'text/plain'];
 
     // nama properti yang lazim pada berkas BPS, BIG, dan hasil konversi QGIS
     private const KUNCI_NAMA = ['wadmkd', 'nmdesa', 'kelurahan', 'nama_kelurahan', 'desa', 'nama', 'name', 'namobj'];
     private const KUNCI_DISTRIK = ['distrik', 'wadmkc', 'nmkec', 'kecamatan'];
-    private const TIPE_BERKAS = ['application/json', 'application/geo+json', 'text/plain'];
-
-    public static function bacaUnggahan(mixed $berkas): string
-    {
-        $galat = is_array($berkas) && is_int($berkas['error']) ? $berkas['error'] : UPLOAD_ERR_NO_FILE;
-        if ($galat === UPLOAD_ERR_NO_FILE) {
-            throw new InvalidArgumentException('Pilih berkas GeoJSON terlebih dahulu.');
-        }
-        if ($galat === UPLOAD_ERR_INI_SIZE || $galat === UPLOAD_ERR_FORM_SIZE || $berkas['size'] > self::UKURAN_MAKS) {
-            throw new InvalidArgumentException('Ukuran berkas melebihi 10 MB.');
-        }
-        if ($galat !== UPLOAD_ERR_OK || !is_uploaded_file($berkas['tmp_name'])) {
-            throw new InvalidArgumentException('Berkas gagal diunggah. Coba lagi.');
-        }
-        if (!in_array(strtolower(pathinfo($berkas['name'], PATHINFO_EXTENSION)), ['geojson', 'json'], true)) {
-            throw new InvalidArgumentException('Berkas harus berekstensi .geojson atau .json.');
-        }
-        if (!in_array(mime_content_type($berkas['tmp_name']), self::TIPE_BERKAS, true)) {
-            throw new InvalidArgumentException('Isi berkas bukan teks GeoJSON.');
-        }
-
-        return file_get_contents($berkas['tmp_name']);
-    }
 
     // hasil: daftar nama, distrik, dan polygon tiap fitur; satu fitur salah menolak seluruh berkas
     public static function baca(string $isi): array

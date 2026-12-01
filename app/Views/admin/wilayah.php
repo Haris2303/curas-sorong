@@ -68,7 +68,7 @@ $idUbah = ($form['dialog'] ?? '') === 'ubah' ? $form['data']['id'] : '';
         <h2>Impor batas wilayah</h2>
         <p>Perbarui geometri kelurahan dari sumber BPS</p>
     </div>
-    <form method="post" action="/admin/wilayah/impor" enctype="multipart/form-data" data-impor data-maks="<?= ImporGeoJson::UKURAN_MAKS ?>">
+    <form method="post" action="/admin/wilayah/impor" enctype="multipart/form-data" data-unggah data-maks="<?= ImporGeoJson::UKURAN_MAKS ?>">
         <?= csrfInput() ?>
         <?= render('components/unggah', ['judul' => 'Seret berkas GeoJSON ke sini', 'keterangan' => 'Format .geojson, maksimal 10 MB',
             'nama' => 'geojson', 'terima' => '.geojson,.json']) ?>
