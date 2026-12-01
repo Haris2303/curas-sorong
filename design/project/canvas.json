@@ -1,0 +1,253 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-01T04:40:00Z"
+ },
+ "title": "Desain UI WebGIS Kerawanan Begal (CURAS) Kota Sorong",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Peta publik",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Pencarian.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Pencarian kelurahan",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TidakDitemukan.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Pencarian tidak ditemukan",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FilterTinggi.dc.html": {
+   "x": 0,
+   "y": 1020,
+   "w": 1440,
+   "h": 1000,
+   "title": "Filter kategori Tinggi",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "BelumAdaHasil.dc.html": {
+   "x": 1520,
+   "y": 1020,
+   "w": 1440,
+   "h": 900,
+   "title": "Belum ada hasil",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Tentang.dc.html": {
+   "x": 3040,
+   "y": 1020,
+   "w": 1440,
+   "h": 1100,
+   "title": "Tentang",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Mobile.dc.html": {
+   "x": 0,
+   "y": 2240,
+   "w": 390,
+   "h": 844,
+   "title": "Ponsel: peta"
+  },
+  "MobilePencarian.dc.html": {
+   "x": 470,
+   "y": 2240,
+   "w": 390,
+   "h": 844,
+   "title": "Ponsel: pencarian"
+  },
+  "Login.dc.html": {
+   "x": 0,
+   "y": 3400,
+   "w": 1440,
+   "h": 820,
+   "title": "Login Admin",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "LoginGagal.dc.html": {
+   "x": 1520,
+   "y": 3400,
+   "w": 1440,
+   "h": 820,
+   "title": "Login gagal",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Dashboard.dc.html": {
+   "x": 3040,
+   "y": 3400,
+   "w": 1440,
+   "h": 1900,
+   "title": "Dashboard",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "KelolaData.dc.html": {
+   "x": 0,
+   "y": 5420,
+   "w": 1440,
+   "h": 960,
+   "title": "Data kasus CURAS",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "KelolaHapus.dc.html": {
+   "x": 1520,
+   "y": 5420,
+   "w": 1440,
+   "h": 960,
+   "title": "Konfirmasi hapus",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "DataWilayah.dc.html": {
+   "x": 3040,
+   "y": 5420,
+   "w": 1440,
+   "h": 960,
+   "title": "Data wilayah",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ProsesSiap.dc.html": {
+   "x": 0,
+   "y": 6500,
+   "w": 1440,
+   "h": 1000,
+   "title": "Proses: siap",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ProsesKonfirmasi.dc.html": {
+   "x": 1520,
+   "y": 6500,
+   "w": 1440,
+   "h": 1000,
+   "title": "Proses: konfirmasi",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ProsesBerjalan.dc.html": {
+   "x": 3040,
+   "y": 6500,
+   "w": 1440,
+   "h": 1000,
+   "title": "Proses: berjalan",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ProsesBerhasil.dc.html": {
+   "x": 0,
+   "y": 7620,
+   "w": 1440,
+   "h": 1000,
+   "title": "Proses: berhasil",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ProsesGagal.dc.html": {
+   "x": 1520,
+   "y": 7620,
+   "w": 1440,
+   "h": 1000,
+   "title": "Proses: gagal",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Hasil.dc.html": {
+   "x": 3040,
+   "y": 7620,
+   "w": 1440,
+   "h": 1500,
+   "title": "Hasil dan evaluasi",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Komponen.dc.html": {
+   "x": 0,
+   "y": 9360,
+   "w": 1440,
+   "h": 1700,
+   "title": "Komponen",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Pencarian.dc.html",
+  "TidakDitemukan.dc.html",
+  "FilterTinggi.dc.html",
+  "BelumAdaHasil.dc.html",
+  "Tentang.dc.html",
+  "Mobile.dc.html",
+  "MobilePencarian.dc.html",
+  "Login.dc.html",
+  "LoginGagal.dc.html",
+  "Dashboard.dc.html",
+  "KelolaData.dc.html",
+  "KelolaHapus.dc.html",
+  "DataWilayah.dc.html",
+  "ProsesSiap.dc.html",
+  "ProsesKonfirmasi.dc.html",
+  "ProsesBerjalan.dc.html",
+  "ProsesBerhasil.dc.html",
+  "ProsesGagal.dc.html",
+  "Hasil.dc.html",
+  "Komponen.dc.html"
+ ],
+ "notes": {
+  "judul": {
+   "x": 0,
+   "y": -280,
+   "text": "Atlas Kerawanan Sorong: desain UI",
+   "kind": "title1",
+   "maxW": 4480
+  },
+  "masy": {
+   "x": 0,
+   "y": -120,
+   "text": "Peran Masyarakat (publik, tanpa login)",
+   "kind": "title1",
+   "maxW": 4480
+  },
+  "admin": {
+   "x": 0,
+   "y": 3240,
+   "text": "Peran Admin (pengelola data)",
+   "kind": "title1",
+   "maxW": 4480
+  },
+  "komp": {
+   "x": 0,
+   "y": 9200,
+   "text": "Komponen",
+   "kind": "title1",
+   "maxW": 4480
+  }
+ },
+ "designSystems": []
+}
