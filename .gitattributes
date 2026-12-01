@@ -1,0 +1,3 @@
+# Aset pihak ketiga disimpan apa adanya agar hash Leaflet tetap cocok
+public/assets/vendor/** -text
+*.woff2 binary
