@@ -8,7 +8,7 @@ Centang `[x]` hanya jika kriteria "Selesai bila" terpenuhi. Detail teknis: `docs
 - [x] Inisialisasi repo, struktur folder bagian 3, `.env.example`, `.gitignore`, README cara menjalankan di XAMPP.
 - [x] `schema.sql` dan `seed.sql`, skrip `database/reset.php`. **Selesai bila**: satu perintah membuat DB berisi 41 kelurahan dan rekap contoh dengan total 40/37/31/21.
 - [x] `Router`, `Database`, layout dasar, error page 404/500 bergaya desain.
-- [ ] Aset: Leaflet lokal, font lokal, `tokens.css` dari `DESIGN.md`. **Selesai bila**: semua warna dan font hanya lewat variabel CSS.
+- [x] Aset: Leaflet lokal, font lokal, `tokens.css` dari `DESIGN.md`. **Selesai bila**: semua warna dan font hanya lewat variabel CSS.
 
 ### Fase 1. Komponen UI
 - [ ] CSS komponen: tombol (primer, sekunder, bahaya, nonaktif), chip, badge kategori dan status, input + keadaan galat, kartu, tabel, pager.

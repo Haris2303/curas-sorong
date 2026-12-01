@@ -2,7 +2,7 @@
 
 Pemetaan tingkat kerawanan begal (CURAS) per kelurahan di Kota Sorong dengan algoritma K-Means Clustering. Dibuat dengan PHP tanpa framework, MySQL/MariaDB, dan Leaflet.
 
-> Status: tahap fondasi (Fase 0). Database, router, dan halaman galat sudah ada, halaman aplikasi belum, sehingga halaman utama masih menampilkan 404. Progres ada di `TODO.md`.
+> Status: fondasi selesai. Database, router, halaman galat, dan aset lokal sudah ada, halaman aplikasi belum, sehingga halaman utama masih menampilkan 404. Progres ada di `TODO.md`.
 
 ## Kebutuhan
 
@@ -94,6 +94,18 @@ Jika perintah `php` tidak dikenal, pakai `C:\xampp\php\php.exe` atau tambahkan `
 4. Buka <http://localhost:8080/health>, harus menjawab `OK`.
 
 Jika proyek disimpan di folder lain, ganti kedua path di atas. `FallbackResource` meneruskan semua alamat seperti `/admin/login` ke `index.php`.
+
+## Aset lokal
+
+Aplikasi tidak memakai CDN sehingga tampilan tetap jalan tanpa internet.
+
+| Aset | Lokasi | Lisensi |
+|---|---|---|
+| Leaflet 1.9.4 | `public/assets/vendor/leaflet/` | BSD 2-Clause (`LICENSE`) |
+| Roboto 400, 500, 700 | `public/assets/fonts/` | SIL OFL 1.1 (`LICENSE-roboto.txt`) |
+| Roboto Mono 400 | `public/assets/fonts/` | SIL OFL 1.1 (`LICENSE-roboto-mono.txt`) |
+
+Semua warna, font, spasi, radius, dan bayangan didefinisikan di `public/assets/css/tokens.css`. File CSS lain hanya boleh memakai variabelnya untuk warna dan font; `composer test` menolak nilai yang ditulis langsung.
 
 ## Struktur folder
 
