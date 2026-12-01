@@ -4,29 +4,17 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 require_once __DIR__ . '/../app/bootstrap.php';
+require_once __DIR__ . '/BacaHtml.php';
 
 class KomponenTest extends TestCase
 {
+    use BacaHtml;
+
     private const JAHAT = '<script>"x"</script>';
 
     private function dom(string $view, array $data): DOMXPath
     {
-        $dokumen = new DOMDocument();
-        libxml_use_internal_errors(true);
-        $dokumen->loadHTML('<?xml encoding="utf-8">' . render("components/$view", $data));
-        libxml_clear_errors();
-
-        return new DOMXPath($dokumen);
-    }
-
-    private function jumlah(DOMXPath $dom, string $xpath): int
-    {
-        return $dom->query($xpath)->length;
-    }
-
-    private function teks(DOMXPath $dom, string $xpath): string
-    {
-        return trim($dom->query($xpath)->item(0)?->textContent ?? '');
+        return $this->parse(render("components/$view", $data));
     }
 
     private function dialog(array $data = []): DOMXPath
