@@ -12,7 +12,7 @@ File lain (baca HANYA bagian yang dibutuhkan fase berjalan, jangan baca semuanya
 1. Buka `TODO.md`, ambil butir fase N yang belum dicentang. Baca bagian `docs/SPEC.md` dan artboard yang terkait saja (pakai grep/offset, jangan membaca file utuh).
 2. Logika dan backend: tulis tes dulu (TDD), lalu implementasi. UI: pakai skill `frontend-design`, samakan dengan artboard terkait, pakai variabel CSS dari token.
 3. Jalankan tes dan periksa kriteria "Selesai bila". Perbaiki sampai lulus.
-4. Tulis catatan task (lihat "Catatan per task"), centang butir di `TODO.md`, commit dengan pesan `fase N: <ringkas>`.
+4. Tulis catatan task (lihat "Catatan per task"), centang butir di `TODO.md`, lalu commit sesuai aturan bagian "Commit".
 5. Berhenti. Laporkan maksimal 3 baris (selesai, tes, catatan). Jangan mulai fase berikutnya tanpa diminta.
 
 Hemat token: jawaban singkat, jangan ulangi isi file, jangan jelaskan ulang rencana, jangan membaca ulang file yang baru ditulis. Jika menemukan ambiguitas yang mengubah hasil, tanya satu pertanyaan, selain itu ambil keputusan paling wajar dan catat di `docs/KEPUTUSAN.md` (satu baris).
@@ -41,6 +41,17 @@ Setiap task selesai, buat `docs/catatan/<no-task>-<slug>.md` (contoh `5.2-kmeans
 - **Keputusan**: hal yang dipilih dan alasannya, jika ada.
 - **Untuk skripsi**: bagian Bab III atau IV yang bisa memakai catatan ini, jika relevan.
 Jangan menyalin kode ke catatan. Catatan ini bahan Bab IV, jadi tulis apa adanya.
+
+## Commit
+Pakai Conventional Commits: `<tipe>(<lingkup>): <ringkasan>`.
+
+- Tipe: `feat` (fitur baru), `fix` (perbaikan bug), `refactor` (ubah struktur tanpa ubah perilaku), `perf` (performa), `test` (tes), `docs` (dokumentasi dan catatan), `style` (CSS atau format tanpa ubah logika), `chore` (setup, konfigurasi, dependensi, aset), `build` (skrip build atau deploy).
+- Lingkup: area singkat huruf kecil, misalnya `auth`, `wilayah`, `kasus`, `kmeans`, `proses`, `peta`, `ui`, `db`.
+- Ringkasan: bahasa Indonesia, huruf kecil, kalimat perintah, maksimal 72 karakter, tanpa titik di akhir. Contoh: `feat(kmeans): tambah inisialisasi k-means++ dengan seed`.
+- Satu commit satu perubahan yang utuh. Jangan menggabungkan fitur dan perbaikan yang tidak berhubungan. Boleh beberapa commit per task, tapi catatan task (`docs`) di commit tersendiri.
+- Perubahan yang merusak kompatibilitas: tambahkan `!` setelah lingkup (`feat(db)!: ...`) dan jelaskan di badan commit.
+- Badan commit hanya jika perlu (alasan, bukan isi kode), dipisah satu baris kosong.
+- Jangan commit `.env`, kredensial, atau berkas hasil build. Jangan menambah baris "Co-Authored-By" kecuali diminta.
 
 ## 1. Aturan kerja
 
