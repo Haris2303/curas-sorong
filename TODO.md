@@ -61,7 +61,7 @@ Centang `[x]` hanya jika kriteria "Selesai bila" terpenuhi. Detail teknis: `docs
 ### Fase 9. Kualitas, aksesibilitas, performa
 - [ ] Kontras teks >= 4,5:1, fokus terlihat, tombol dan tautan asli (bukan div), `aria-label` pada kontrol ikon, peta punya alternatif teks (daftar kelurahan).
 - [ ] Peta publik termuat < 3 detik di koneksi biasa (sederhanakan geometri jika perlu, gzip GeoJSON).
-- [ ] Tinjau ulang setiap artboard berdampingan dengan halaman nyata pada lebar 1440 dan 390, perbaiki selisih.
+- [ ] Tinjau ulang setiap halaman pada lebar 1440 dan 390: isi dan susunan sesuai artboard, gaya sesuai `DESIGN.md`, perbaiki selisih.
 - [ ] **Selesai bila**: tidak ada selisih visual berarti dan audit Lighthouse aksesibilitas >= 90.
 
 ### Fase 10. Pengujian skripsi

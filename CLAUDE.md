@@ -1,16 +1,16 @@
 # CLAUDE.md: WebGIS Kerawanan Begal (CURAS) Kota Sorong
 
 Skripsi: "Rancang Bangun WebGIS Pemetaan Tingkat Kerawanan Begal (CURAS) per Kelurahan di Kota Sorong Menggunakan Algoritma K-Means Clustering" (Marciano Sawael, UM Sorong).
-Tujuan: aplikasi web yang tampilannya 100% mengikuti desain (`design/project/*.dc.html`, token di `DESIGN.md`) dengan fungsi benar sesuai skripsi.
+Tujuan: aplikasi web dengan isi dan susunan mengikuti artboard (`design/project/*.dc.html`), gaya mengikuti `DESIGN.md` (Atlas Kaca, acuan `design/v2/atlas-kaca.html`), dan fungsi benar sesuai skripsi.
 
 File lain (baca HANYA bagian yang dibutuhkan fase berjalan, jangan baca semuanya):
 - `TODO.md`: todolist per fase dengan kriteria "Selesai bila". Sumber kebenaran progres.
 - `docs/SPEC.md`: skema DB, spesifikasi K-Means, rute-ke-artboard, keamanan, Black Box, definisi selesai.
-- `DESIGN.md`: token visual. `design/project/`: artboard referensi (read-only).
+- `DESIGN.md`: token dan gaya visual. `design/v2/`: acuan gaya. `design/project/`: artboard acuan isi dan susunan (read-only).
 
 ## Alur kerja per fase (berlaku untuk setiap perintah "Kerjakan Fase N")
 1. Buka `TODO.md`, ambil butir fase N yang belum dicentang. Baca bagian `docs/SPEC.md` dan artboard yang terkait saja (pakai grep/offset, jangan membaca file utuh).
-2. Logika dan backend: tulis tes dulu (TDD), lalu implementasi. UI: pakai skill `frontend-design`, samakan dengan artboard terkait, pakai variabel CSS dari token.
+2. Logika dan backend: tulis tes dulu (TDD), lalu implementasi. UI: pakai skill `frontend-design`, isi dan susunan mengikuti artboard terkait, gaya mengikuti `DESIGN.md`, pakai variabel CSS dari token.
 3. Jalankan tes dan periksa kriteria "Selesai bila". Perbaiki sampai lulus.
 4. Tulis catatan task (lihat "Catatan per task"), centang butir di `TODO.md`, lalu commit sesuai aturan bagian "Commit".
 5. Berhenti. Laporkan maksimal 3 baris (selesai, tes, catatan). Jangan mulai fase berikutnya tanpa diminta.
@@ -57,7 +57,7 @@ Pakai Conventional Commits: `<tipe>(<lingkup>): <ringkasan>`.
 
 1. Bahasa antarmuka: Indonesia. Kode, nama tabel, dan komentar boleh Inggris atau Indonesia, tapi konsisten (pakai nama di bagian 4).
 2. Jangan menambah fitur di luar dokumen ini. Fitur laporan publik sudah diputuskan TIDAK ada.
-3. Desain adalah sumber kebenaran visual. Warna, font, radius, jarak, dan teks mengikuti `DESIGN.md` dan artboard di `design/project/*.dc.html`. Buka file artboard sebagai referensi markup dan teks.
+3. `DESIGN.md` dan `design/v2/atlas-kaca.html` adalah sumber kebenaran gaya (warna, font, radius, jarak, permukaan). Isi, teks, susunan, dan keadaan halaman mengikuti artboard di `design/project/*.dc.html`. Bila gayanya berbeda, `DESIGN.md` yang menang. Navbar dan sidebar menyatu dengan tepi layar, tidak melayang.
 4. Semua angka di desain adalah data ilustrasi (nama "Kelurahan Contoh NN"). Aplikasi harus membaca data nyata dari basis data. Hanya total kasus per tahun yang nyata: 2023 = 40, 2024 = 37, 2025 = 31, 2026 berjalan = 21, total 129.
 5. Setiap kali selesai satu fase, jalankan pengujian fase itu, centang todolist, dan commit dengan pesan jelas.
 6. Jangan pernah menyimpan identitas korban atau pelaku. Data hanya agregat per kelurahan per tahun.

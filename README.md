@@ -101,6 +101,10 @@ Jika proyek disimpan di folder lain, ganti kedua path di atas. `FallbackResource
 
 Isi `APP_ENV=dev` di `.env`, jalankan aplikasi, lalu buka <http://localhost:8000/_komponen> untuk melihat semua komponen antarmuka. Selain mode `dev` alamat ini menghasilkan 404.
 
+## Tampilan
+
+Gaya antarmuka (Atlas Kaca) dijelaskan di `DESIGN.md`; pratinjau acuannya ada di `design/v2/atlas-kaca.html`, dengan angka dan peta ilustrasi.
+
 ## Aset lokal
 
 Aplikasi tidak memakai CDN sehingga tampilan tetap jalan tanpa internet.

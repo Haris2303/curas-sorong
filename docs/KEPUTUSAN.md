@@ -28,3 +28,6 @@
 - 2.2: Tinggi minimum 820px di artboard tidak dipaksakan; kedua panel mengisi tinggi layar.
 - 2.2: Tidak ada artboard login ponsel; di bawah 640px peta ilustrasi disembunyikan agar form cepat terjangkau.
 - 2.2: Username tidak difokus otomatis agar tampilan awal sama dengan artboard.
+- Desain: gaya diganti menjadi Atlas Kaca atas permintaan pemilik proyek; keputusan gaya yang lebih lama (mengikuti piksel artboard, hover, bayangan, tombol pil, header ponsel menyatu dengan pencarian terpisah garis) tidak berlaku lagi.
+- Desain: navbar publik, sidebar admin, dan bar admin ponsel menyatu dengan tepi layar, bukan panel melayang.
+- Desain: halaman login menampilkan jumlah kelurahan, distrik, dan total kasus dari database.

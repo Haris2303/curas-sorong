@@ -183,7 +183,7 @@ Tambahan (disarankan): hapus data dengan konfirmasi, batal hapus, impor GeoJSON 
 
 ## 10. Definisi selesai (100%)
 
-- [ ] Seluruh 21 artboard punya padanan halaman atau keadaan nyata dan mirip secara visual.
+- [ ] Seluruh 21 artboard punya padanan halaman atau keadaan nyata dengan isi yang sama dan gaya sesuai `DESIGN.md`.
 - [ ] Semua fungsi pada tabel rute bekerja dengan data nyata dari MySQL.
 - [ ] Hasil K-Means dapat direproduksi (seed 42) dan cocok dengan perhitungan manual contoh.
 - [ ] Peta publik hanya memakai hasil proses aktif; kegagalan proses tidak merusak peta.
