@@ -31,6 +31,16 @@ function render(string $view, array $data = []): string
     return ob_get_clean();
 }
 
+function ikon(string $nama, int $ukuran = 20): string
+{
+    return render('components/ikon', compact('nama', 'ukuran'));
+}
+
+function ikonJenis(string $jenis): string
+{
+    return ['info' => 'info', 'sukses' => 'centang', 'peringatan' => 'peringatan', 'galat' => 'peringatan'][$jenis];
+}
+
 function halaman(string $view, array $data, int $status = 200): Response
 {
     $data['isi'] = render($view, $data);

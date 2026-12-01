@@ -80,22 +80,6 @@ a {
     text-align: center;
 }
 
-.galat-ikon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: var(--surface);
-    color: var(--text-secondary);
-}
-
-.galat-500 .galat-ikon {
-    background: color-mix(in srgb, var(--error) 10%, var(--background));
-    color: var(--error);
-}
-
 .galat-kode {
     font: var(--type-label);
     letter-spacing: var(--tracking-label);
