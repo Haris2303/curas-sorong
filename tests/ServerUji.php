@@ -28,11 +28,12 @@ trait ServerUji
         );
 
         for ($coba = 0; $coba < 50; $coba++) {
+            // di Windows, menyambung ke port yang belum siap memakan sekitar dua detik
+            usleep(150_000);
             if ($tes = @fsockopen('tcp://' . $alamat)) {
                 fclose($tes);
                 return "http://$alamat";
             }
-            usleep(100_000);
         }
         $this->fail('Server uji tidak mau jalan');
     }
