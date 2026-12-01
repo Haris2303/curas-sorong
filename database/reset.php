@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/../app/config.php';
+require_once __DIR__ . '/../app/Database.php';
 
 function jalankanSql(PDO $pdo, string $file): void
 {
@@ -12,12 +12,7 @@ function jalankanSql(PDO $pdo, string $file): void
 
 function resetDatabase(array $cfg): PDO
 {
-    $pdo = new PDO(
-        "mysql:host={$cfg['DB_HOST']};port={$cfg['DB_PORT']};charset=utf8mb4",
-        $cfg['DB_USER'],
-        $cfg['DB_PASS'],
-        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
-    );
+    $pdo = Database::buka($cfg, false);
 
     // nama database tidak bisa dijadikan parameter prepared statement
     $db = $cfg['DB_NAME'];
