@@ -8,7 +8,7 @@ export function bukaDialog(id) {
 }
 
 function jebakFokus(e) {
-    const dialog = document.querySelector('dialog[open]');
+    const dialog = document.querySelector('dialog:modal');
     if (e.key !== 'Tab' || !dialog) {
         return;
     }

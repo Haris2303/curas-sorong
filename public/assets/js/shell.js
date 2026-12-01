@@ -17,7 +17,7 @@ document.querySelector('[data-menu-tutup]').addEventListener('click', () => atur
 
 // Esc milik dialog didahulukan bila dialog sedang terbuka
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && menuTerbuka() && !document.querySelector('dialog[open]')) {
+    if (e.key === 'Escape' && menuTerbuka() && !document.querySelector('dialog:modal')) {
         aturMenu(false);
     }
 });
