@@ -20,3 +20,7 @@
 - 1.3: Tombol Keluar mengirim POST ke `/admin/logout`; token CSRF ditambahkan saat autentikasi dibuat.
 - 1.4: `/_komponen` memuat isi artboard `Komponen` lalu bagian tambahan "Komponen lain" (chip, input, KPI, tabel, pager) yang tidak ada di artboard.
 - 1.4: Contoh dialog di `/_komponen` tampil di alur halaman dan dibuat `inert`; perilaku modal dicoba lewat tombol Keluar di shell admin.
+- 2.1: Pemeriksaan login dan token CSRF dilakukan terpusat di router, sehingga semua alamat `/admin/*` dan semua POST otomatis terlindungi.
+- 2.1: Sesi hanya dibuat untuk area admin dan POST, jadi pengunjung peta publik tidak mendapat cookie.
+- 2.1: Token CSRF yang salah dijawab halaman galat 403.
+- 2.1: Dashboard masih berisi keadaan kosong; kalimat tentang kunci akun di alert gagal ditambahkan saat kunci akun dibuat.

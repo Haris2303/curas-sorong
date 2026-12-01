@@ -2,7 +2,7 @@
 
 Pemetaan tingkat kerawanan begal (CURAS) per kelurahan di Kota Sorong dengan algoritma K-Means Clustering. Dibuat dengan PHP tanpa framework, MySQL/MariaDB, dan Leaflet.
 
-> Status: fondasi dan komponen antarmuka selesai. Database, router, aset lokal, komponen, dan layout sudah ada, halaman aplikasi belum, sehingga halaman utama masih menampilkan 404. Progres ada di `TODO.md`.
+> Status: fondasi, komponen antarmuka, dan login admin sudah ada. Halaman data, proses, dan peta belum dibuat, sehingga halaman utama masih menampilkan 404. Progres ada di `TODO.md`.
 
 ## Kebutuhan
 
@@ -32,6 +32,8 @@ Pemetaan tingkat kerawanan begal (CURAS) per kelurahan di Kota Sorong dengan alg
    Perintah ini **menghapus** database `DB_NAME` lalu membuatnya ulang, jadi jangan dijalankan setelah data asli dimasukkan. Hasilnya 1 admin, 41 kelurahan di 10 distrik, dan rekap contoh dengan total kasus 40 (2023), 37 (2024), 31 (2025), dan 21 (2026, 10 bulan). Nama kelurahan dan sebaran kasus adalah data ilustrasi.
 
 ## Akun admin
+
+Masuk lewat <http://localhost:8000/admin/login>.
 
 | Username | Kata sandi sementara |
 |---|---|
