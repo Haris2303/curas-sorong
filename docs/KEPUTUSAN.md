@@ -24,3 +24,7 @@
 - 2.1: Sesi hanya dibuat untuk area admin dan POST, jadi pengunjung peta publik tidak mendapat cookie.
 - 2.1: Token CSRF yang salah dijawab halaman galat 403.
 - 2.1: Dashboard masih berisi keadaan kosong; kalimat tentang kunci akun di alert gagal ditambahkan saat kunci akun dibuat.
+- 2.2: Peta di panel login adalah gambar ilustrasi dari artboard (SVG diwarnai lewat variabel CSS), bukan data dari database.
+- 2.2: Tinggi minimum 820px di artboard tidak dipaksakan; kedua panel mengisi tinggi layar.
+- 2.2: Tidak ada artboard login ponsel; di bawah 640px peta ilustrasi disembunyikan agar form cepat terjangkau.
+- 2.2: Username tidak difokus otomatis agar tampilan awal sama dengan artboard.
