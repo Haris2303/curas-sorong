@@ -28,6 +28,7 @@ class AuthController
     {
         return halaman('admin/login', [
             'judul' => 'Login Admin',
+            'css' => ['login'],
             'username' => $username,
             'gagal' => $gagal,
         ], 200, 'polos');

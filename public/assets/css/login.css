@@ -1,0 +1,141 @@
+.login {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+}
+
+.login-panel {
+    display: flex;
+    flex: 1 1 480px;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-6);
+    padding: var(--space-7);
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.merek-terang .merek-ikon {
+    background: var(--on-primary);
+    color: var(--primary);
+}
+
+.login-pengantar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: 520px;
+}
+
+.login-pengantar h2 {
+    margin: 0;
+    font: var(--type-display);
+}
+
+.login-pengantar p {
+    margin: 0;
+    font: var(--type-body-large);
+    color: var(--on-primary-muted);
+}
+
+.login-peta {
+    max-width: 520px;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--background);
+}
+
+.peta-ilustrasi {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.peta-ilustrasi polygon {
+    stroke: var(--map-outline);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+}
+
+.peta-latar {
+    fill: var(--map-background);
+}
+
+.peta-rendah {
+    fill: var(--rendah);
+}
+
+.peta-sedang {
+    fill: var(--sedang);
+}
+
+.peta-tinggi {
+    fill: var(--tinggi);
+}
+
+.peta-ilustrasi .peta-sorot {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 4;
+}
+
+.login-sisi {
+    display: flex;
+    flex: 1 1 440px;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-6);
+}
+
+.login-kartu {
+    width: 100%;
+    max-width: 400px;
+    gap: 20px;
+    padding: var(--space-6);
+}
+
+.login-judul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.login-judul h1 {
+    margin: 0;
+    font: var(--type-page-title);
+}
+
+.login-judul p {
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+.login-kembali {
+    color: var(--primary);
+    font: var(--type-button);
+    text-align: center;
+}
+
+/* tidak ada artboard ponsel: peta disembunyikan agar form cepat terjangkau */
+@media (max-width: 639px) {
+    .login {
+        flex-direction: column;
+        flex-wrap: nowrap;
+    }
+
+    .login-panel {
+        flex: none;
+        gap: var(--space-4);
+        padding: var(--space-5) var(--space-4);
+    }
+
+    .login-peta {
+        display: none;
+    }
+
+    .login-sisi {
+        flex: 1;
+        align-items: flex-start;
+        padding: var(--space-5) var(--space-4);
+    }
+}

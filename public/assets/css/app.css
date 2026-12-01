@@ -57,34 +57,3 @@ a {
     max-width: 420px;
     color: var(--text-secondary);
 }
-
-.masuk {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    justify-content: center;
-    padding: var(--space-6) var(--space-4);
-}
-
-.masuk-kartu {
-    width: 100%;
-    max-width: 400px;
-    gap: 20px;
-    padding: var(--space-6);
-}
-
-.masuk-kartu h1 {
-    margin: 0;
-    font: var(--type-page-title);
-}
-
-.masuk-kartu p {
-    margin: var(--space-1) 0 0;
-    color: var(--text-secondary);
-}
-
-.masuk-kembali {
-    color: var(--primary);
-    font: var(--type-button);
-    text-align: center;
-}
