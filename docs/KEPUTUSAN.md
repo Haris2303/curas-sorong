@@ -11,3 +11,6 @@
 - 0.4: CSS bawaan Leaflet dikecualikan dari larangan warna literal karena berkas pihak ketiga tidak diubah.
 - 1.1: Bila artboard berbeda dari `DESIGN.md`, dipakai artboard: input 44px (bukan 40), baris tabel 52px (48px hanya di dashboard), titik chip 10px (bukan 8).
 - 1.1: Hover chip dan tombol bahaya tidak ada di desain, dibuat satu tingkat lebih gelap dari warna dasarnya.
+- 1.2: Dialog memakai elemen `<dialog>` bawaan ditambah jebakan Tab; klik latar tidak menutup dialog.
+- 1.2: Radius dialog 16px dan bayangannya mengikuti artboard, bukan 12px dan elevasi 3 dari `DESIGN.md`.
+- 1.2: Toast sukses dan info tertutup sendiri setelah 6 detik (ditunda bila disorot atau difokus); peringatan dan galat menunggu ditutup.
