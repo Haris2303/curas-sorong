@@ -345,6 +345,11 @@
     padding: var(--space-4) 22px;
 }
 
+.kartu-kepala .cari {
+    flex: 1 1 240px;
+    max-width: 320px;
+}
+
 .kpi {
     display: flex;
     flex-direction: column;

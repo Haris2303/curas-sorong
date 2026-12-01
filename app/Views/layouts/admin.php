@@ -43,6 +43,11 @@ $daftarMenu = [
         'aksi' => '/admin/logout',
     ]) ?>
     <?= render('components/dialog-sesi') ?>
+    <?php if ($toast = ambilToast()): ?>
+        <div class="toast-area">
+            <?= render('components/toast', $toast) ?>
+        </div>
+    <?php endif ?>
     <script type="module" src="/assets/js/shell.js"></script>
 </body>
 </html>

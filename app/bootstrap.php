@@ -17,12 +17,42 @@ function e(?string $teks): string
     return htmlspecialchars($teks ?? '', ENT_QUOTES, 'UTF-8');
 }
 
-// isian POST selain teks dianggap kosong
-function input(string $nama): string
+// isian selain teks dianggap kosong
+function teksDari(array $sumber, string $nama): string
 {
-    $nilai = $_POST[$nama] ?? '';
+    $nilai = $sumber[$nama] ?? '';
 
     return is_string($nilai) ? $nilai : '';
+}
+
+function input(string $nama): string
+{
+    return teksDari($_POST, $nama);
+}
+
+function kueri(string $nama): string
+{
+    return teksDari($_GET, $nama);
+}
+
+// membuang spasi berlebih dan karakter yang bukan UTF-8
+function rapikan(string $teks): string
+{
+    return trim(preg_replace('/\s+/u', ' ', mb_scrub($teks, 'UTF-8')));
+}
+
+function simpanToast(string $judul, string $pesan): void
+{
+    $_SESSION['toast'] = ['jenis' => 'sukses', 'judul' => $judul, 'pesan' => $pesan];
+}
+
+// toast hanya tampil sekali
+function ambilToast(): ?array
+{
+    $toast = $_SESSION['toast'] ?? null;
+    unset($_SESSION['toast']);
+
+    return $toast;
 }
 
 function csrfInput(): string
