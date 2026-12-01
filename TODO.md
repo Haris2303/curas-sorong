@@ -17,9 +17,9 @@ Centang `[x]` hanya jika kriteria "Selesai bila" terpenuhi. Detail teknis: `docs
 - [x] **Selesai bila**: halaman `/_komponen` (hanya mode dev) terlihat sama dengan artboard `Komponen`.
 
 ### Fase 2. Autentikasi admin
-- [ ] Login, logout, guard rute `/admin/*`, CSRF, kunci akun.
-- [ ] Halaman `Login` dan `LoginGagal` persis desain; dialog konfirmasi Keluar; dialog "Sesi berakhir" setelah 30 menit tidak aktif.
-- [ ] **Selesai bila**: skenario Black Box 1 dan 2 (bagian 9) lulus.
+- [x] Login, logout, guard rute `/admin/*`, CSRF, kunci akun.
+- [x] Halaman `Login` dan `LoginGagal` persis desain; dialog konfirmasi Keluar; dialog "Sesi berakhir" setelah 30 menit tidak aktif.
+- [x] **Selesai bila**: skenario Black Box 1 dan 2 (bagian 9) lulus.
 
 ### Fase 3. Data wilayah
 - [ ] Daftar kelurahan, tambah/ubah/hapus, pencarian, pager.
