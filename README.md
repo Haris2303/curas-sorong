@@ -2,7 +2,7 @@
 
 Pemetaan tingkat kerawanan begal (CURAS) per kelurahan di Kota Sorong dengan algoritma K-Means Clustering. Dibuat dengan PHP tanpa framework, MySQL/MariaDB, dan Leaflet.
 
-> Status: login admin dan halaman Data Wilayah sudah ada. Impor batas wilayah, data kasus, proses K-Means, dan peta publik belum dibuat, sehingga halaman utama masih menampilkan 404. Progres ada di `TODO.md`.
+> Status: login admin dan halaman Data Wilayah (termasuk impor batas wilayah) sudah ada. Data kasus, proses K-Means, dan peta publik belum dibuat, sehingga halaman utama masih menampilkan 404. Progres ada di `TODO.md`.
 
 ## Kebutuhan
 
@@ -56,6 +56,18 @@ Setelah 5 kali gagal login, akun dikunci 15 menit. Untuk membuka kunci lebih cep
 ```sql
 UPDATE admin SET failed_attempts = 0, locked_until = NULL WHERE username = 'admin';
 ```
+
+## Impor batas wilayah
+
+Buka menu Data Wilayah, lalu seret atau pilih berkas pada panel "Impor batas wilayah".
+
+- Berkas `.geojson` atau `.json` berisi `FeatureCollection`, maksimal 10 MB.
+- Geometri hanya `Polygon` atau `MultiPolygon` dalam derajat (WGS 84). Satu fitur yang salah menolak seluruh berkas.
+- Nama kelurahan dibaca dari properti `WADMKD`, `nmdesa`, `kelurahan`, `nama_kelurahan`, `desa`, `nama`, `name`, atau `NAMOBJ`, dan harus sama dengan data wilayah.
+- Properti `distrik`, `WADMKC`, `nmkec`, atau `kecamatan` hanya dipakai bila ada nama kelurahan yang kembar.
+- Pengaturan PHP `upload_max_filesize` dan `post_max_size` harus minimal 12M.
+
+Untuk mencoba, unggah `database/contoh-batas-wilayah.geojson`. Isinya 41 poligon ilustrasi yang cocok dengan data contoh, **bukan** batas wilayah asli dari BPS.
 
 ## Pengujian
 

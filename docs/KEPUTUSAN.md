@@ -40,3 +40,8 @@
 - 3.1: Pencarian hanya pada nama kelurahan dan dijalankan dengan Enter; 8 baris per halaman seperti artboard.
 - 3.1: Menghapus kelurahan ikut menghapus rekap kasus dan hasil pengelompokannya sesuai skema, dan dialog menyebutkannya.
 - 3.1: Keterangan "data ilustrasi" di artboard tidak ditampilkan karena isi tabel dibaca dari basis data.
+- 3.2: Satu fitur dengan geometri atau koordinat yang salah menolak seluruh berkas; nama yang tidak cocok hanya dilewati dan dilaporkan.
+- 3.2: Nama dicocokkan tanpa membedakan huruf besar, spasi ganda, dan awalan "Kelurahan", "Distrik", atau "Kecamatan"; kolom `geojson_key` belum dipakai.
+- 3.2: Beberapa fitur untuk kelurahan yang sama digabung menjadi satu MultiPolygon; impor ulang mengganti batas lama.
+- 3.2: Batas disimpan hanya di `geometry_json`; berkas `public/geojson/kelurahan.geojson` belum dibuat karena peta publik belum ada.
+- 3.2: Berkas dikirim otomatis begitu dipilih atau diseret, tanpa tombol unggah terpisah, sesuai artboard.

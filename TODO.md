@@ -23,7 +23,7 @@ Centang `[x]` hanya jika kriteria "Selesai bila" terpenuhi. Detail teknis: `docs
 
 ### Fase 3. Data wilayah
 - [x] Daftar kelurahan, tambah/ubah/hapus, pencarian, pager.
-- [ ] Impor GeoJSON dengan validasi bagian 7, pencocokan nama, laporan "n berhasil, m tidak cocok".
+- [x] Impor GeoJSON dengan validasi bagian 7, pencocokan nama, laporan "n berhasil, m tidak cocok".
 - [x] Badge status geometri dan alert jumlah tanpa batas.
 - [ ] **Selesai bila**: setelah impor, 41 kelurahan berstatus Lengkap dan poligon tampil di peta.
 
