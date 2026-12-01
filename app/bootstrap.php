@@ -1,0 +1,50 @@
+<?php
+
+require_once __DIR__ . '/config.php';
+
+spl_autoload_register(function (string $kelas): void {
+    foreach (['', 'Controllers/', 'Models/', 'Services/'] as $folder) {
+        $file = __DIR__ . "/$folder$kelas.php";
+        if (is_file($file)) {
+            require_once $file;
+            return;
+        }
+    }
+});
+
+function e(?string $teks): string
+{
+    return htmlspecialchars($teks ?? '', ENT_QUOTES, 'UTF-8');
+}
+
+function render(string $view, array $data = []): string
+{
+    extract($data, EXTR_SKIP);
+    ob_start();
+    try {
+        require __DIR__ . "/Views/$view.php";
+    } catch (Throwable $galat) {
+        ob_end_clean();
+        throw $galat;
+    }
+
+    return ob_get_clean();
+}
+
+function halaman(string $view, array $data, int $status = 200): Response
+{
+    $data['isi'] = render($view, $data);
+
+    return new Response(render('layouts/utama', $data), $status);
+}
+
+function halamanGalat(int $kode): Response
+{
+    $teks = [
+        404 => ['Halaman tidak ditemukan', 'Alamat yang dibuka tidak ada atau sudah dipindahkan.'],
+        500 => ['Terjadi kesalahan', 'Server tidak dapat memproses permintaan. Coba lagi beberapa saat lagi.'],
+    ];
+    [$judul, $pesan] = $teks[$kode];
+
+    return halaman('components/galat', compact('kode', 'judul', 'pesan'), $kode);
+}
