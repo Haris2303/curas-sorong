@@ -98,6 +98,36 @@ class RouterTest extends TestCase
         $this->assertSame($level, ob_get_level());
     }
 
+    public function testPenjagaBisaMenghentikanPermintaan(): void
+    {
+        $dilihat = [];
+        $router = new Router(function (string $metode, string $path) use (&$dilihat): ?Response {
+            $dilihat[] = "$metode $path";
+            return $path === '/tutup' ? new Response('ditahan', 403) : null;
+        });
+        $router->get('/tutup', fn () => new Response('rahasia'));
+        $router->get('/buka', fn () => new Response('boleh'));
+
+        $this->assertSame('ditahan', $router->jalankan('HEAD', '//%74utup/?a=1')->isi);
+        $this->assertSame('boleh', $router->jalankan('GET', '/buka')->isi);
+        $this->assertSame(['GET /tutup', 'GET /buka'], $dilihat);
+    }
+
+    public function testPenjagaYangGagalMenghasilkan500(): void
+    {
+        $router = new Router(fn () => throw new RuntimeException('sesi rusak'));
+
+        $this->assertSame(500, $router->jalankan('GET', '/')->status);
+    }
+
+    public function testAlihkan(): void
+    {
+        $respons = Response::alihkan('/admin');
+
+        $this->assertSame(303, $respons->status);
+        $this->assertSame(['Location' => '/admin'], $respons->header);
+    }
+
     public function testEscapeHtml(): void
     {
         $this->assertSame('&lt;b a=&quot;1&quot;&gt;&#039;&amp;', e('<b a="1">\'&'));

@@ -5,6 +5,7 @@ $tampil ??= false;
 ?>
 <dialog class="dialog<?= empty($lebar) ? '' : ' dialog-lebar' ?>" id="<?= e($id) ?>" role="dialog" <?= $tampil ? 'open' : 'aria-modal="true"' ?> aria-labelledby="<?= e($id) ?>-judul" aria-describedby="<?= e($id) ?>-pesan">
     <form class="dialog-isi" method="<?= $aksi ? 'post' : 'dialog' ?>"<?= $aksi ? ' action="' . e($aksi) . '"' : '' ?>>
+        <?= $aksi ? csrfInput() : '' ?>
         <?php foreach ($isian ?? [] as $nama => $nilai): ?>
             <input type="hidden" name="<?= e($nama) ?>" value="<?= e((string) $nilai) ?>">
         <?php endforeach ?>

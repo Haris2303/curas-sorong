@@ -38,9 +38,19 @@ trait ServerUji
         $this->fail('Server uji tidak mau jalan');
     }
 
-    private function minta(string $url): array
+    // data berisi array berarti permintaan POST; pengalihan tidak diikuti
+    private function minta(string $url, ?array $data = null, ?string $cookie = null): array
     {
-        $isi = file_get_contents($url, false, stream_context_create(['http' => ['ignore_errors' => true]]));
+        $http = ['ignore_errors' => true, 'follow_location' => 0, 'header' => []];
+        if ($cookie !== null) {
+            $http['header'][] = "Cookie: $cookie";
+        }
+        if ($data !== null) {
+            $http['method'] = 'POST';
+            $http['header'][] = 'Content-Type: application/x-www-form-urlencoded';
+            $http['content'] = http_build_query($data);
+        }
+        $isi = file_get_contents($url, false, stream_context_create(['http' => $http]));
         preg_match('/\d{3}/', substr($http_response_header[0], 8), $status);
 
         return [(int) $status[0], $isi, implode("\n", $http_response_header)];

@@ -17,6 +17,19 @@ function e(?string $teks): string
     return htmlspecialchars($teks ?? '', ENT_QUOTES, 'UTF-8');
 }
 
+// isian POST selain teks dianggap kosong
+function input(string $nama): string
+{
+    $nilai = $_POST[$nama] ?? '';
+
+    return is_string($nilai) ? $nilai : '';
+}
+
+function csrfInput(): string
+{
+    return '<input type="hidden" name="_token" value="' . e(Auth::token()) . '">';
+}
+
 function render(string $view, array $data = []): string
 {
     extract($data, EXTR_SKIP);
@@ -51,6 +64,7 @@ function halaman(string $view, array $data, int $status = 200, string $layout = 
 function halamanGalat(int $kode): Response
 {
     $teks = [
+        403 => ['Permintaan ditolak', 'Formulir sudah tidak berlaku. Muat ulang halaman sebelumnya lalu coba lagi.'],
         404 => ['Halaman tidak ditemukan', 'Alamat yang dibuka tidak ada atau sudah dipindahkan.'],
         500 => ['Terjadi kesalahan', 'Server tidak dapat memproses permintaan. Coba lagi beberapa saat lagi.'],
     ];

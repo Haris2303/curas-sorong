@@ -48,7 +48,7 @@ class HealthTest extends TestCase
     {
         $url = $this->jalankanServer([]);
 
-        [$status, $isi, $header] = $this->minta("$url/admin/tidak-ada");
+        [$status, $isi, $header] = $this->minta("$url/halaman/tidak-ada");
 
         $this->assertSame(404, $status);
         $this->assertStringContainsString('Halaman tidak ditemukan', $isi);

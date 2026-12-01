@@ -5,8 +5,12 @@ require __DIR__ . '/../app/bootstrap.php';
 // galat PHP hanya dicatat ke log, tidak ditampilkan ke pengunjung
 ini_set('display_errors', '0');
 
-$router = new Router();
+$router = new Router([Auth::class, 'periksa']);
 $router->get('/health', [new PublicController(), 'health']);
+$router->get('/admin', [new DashboardController(), 'index']);
+$router->get('/admin/login', [new AuthController(), 'formLogin']);
+$router->post('/admin/login', [new AuthController(), 'login']);
+$router->post('/admin/logout', [new AuthController(), 'logout']);
 if (config()['APP_ENV'] === 'dev') {
     $router->get('/_komponen', fn () => halaman('public/komponen', ['judul' => 'Komponen', 'css' => ['dev']], 200, 'polos'));
 }

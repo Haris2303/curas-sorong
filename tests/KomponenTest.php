@@ -63,6 +63,7 @@ class KomponenTest extends TestCase
         $dom = $this->dialog(['gaya' => 'bahaya']);
 
         $this->assertSame(1, $this->jumlah($dom, "//form[@method='dialog']"));
+        $this->assertSame(0, $this->jumlah($dom, "//input[@name='_token']"));
         $this->assertSame('Batal', $this->teks($dom, "//button[@type='button'][@data-dialog-tutup][@autofocus]"));
         $this->assertSame('Hapus data', $this->teks($dom, "//button[@value='ya'][contains(@class,'tombol-bahaya')]"));
     }
@@ -74,6 +75,7 @@ class KomponenTest extends TestCase
         $this->assertSame(1, $this->jumlah($dom, "//form[@method='post'][@action='/admin/kasus/hapus']"));
         $this->assertSame(1, $this->jumlah($dom, "//input[@type='hidden'][@name='id'][@value='5']"));
         $this->assertSame('a"b', $dom->query("//input[@name='csrf']")->item(0)->getAttribute('value'));
+        $this->assertSame(Auth::token(), $dom->query("//input[@name='_token']")->item(0)->getAttribute('value'));
     }
 
     public function testDialogTautanTanpaBatal(): void

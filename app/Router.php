@@ -4,6 +4,10 @@ class Router
 {
     private array $rute = [];
 
+    public function __construct(private $penjaga = null)
+    {
+    }
+
     public function get(string $path, callable $aksi): void
     {
         $this->rute['GET'][$path] = $aksi;
@@ -21,7 +25,8 @@ class Router
         $aksi = $this->rute[$metode][$path] ?? null;
 
         try {
-            return $aksi ? $aksi() : halamanGalat(404);
+            $ditahan = $this->penjaga ? ($this->penjaga)($metode, $path) : null;
+            return $ditahan ?? ($aksi ? $aksi() : halamanGalat(404));
         } catch (Throwable $galat) {
             error_log((string) $galat);
             return halamanGalat(500);
