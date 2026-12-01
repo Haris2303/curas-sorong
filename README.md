@@ -2,7 +2,7 @@
 
 Pemetaan tingkat kerawanan begal (CURAS) per kelurahan di Kota Sorong dengan algoritma K-Means Clustering. Dibuat dengan PHP tanpa framework, MySQL/MariaDB, dan Leaflet.
 
-> Status: tahap fondasi (Fase 0). Struktur folder dan database sudah ada, halaman aplikasi belum. Progres ada di `TODO.md`.
+> Status: tahap fondasi (Fase 0). Database, router, dan halaman galat sudah ada, halaman aplikasi belum, sehingga halaman utama masih menampilkan 404. Progres ada di `TODO.md`.
 
 ## Kebutuhan
 
@@ -70,7 +70,7 @@ Dari folder proyek:
 php -S localhost:8000 -t public
 ```
 
-Buka <http://localhost:8000>. Halaman baru tampil setelah `public/index.php` dibuat (task 0.3).
+Buka <http://localhost:8000/health>. Jawaban `OK` berarti aplikasi terhubung ke database. Jawaban `Database tidak terhubung` berarti MySQL belum jalan atau isi `.env` salah.
 
 Jika perintah `php` tidak dikenal, pakai `C:\xampp\php\php.exe` atau tambahkan `C:\xampp\php` ke PATH.
 
@@ -91,7 +91,7 @@ Jika perintah `php` tidak dikenal, pakai `C:\xampp\php\php.exe` atau tambahkan `
    ```
 
 3. Jalankan (atau restart) Apache dan MySQL dari XAMPP Control Panel.
-4. Buka <http://localhost:8080>.
+4. Buka <http://localhost:8080/health>, harus menjawab `OK`.
 
 Jika proyek disimpan di folder lain, ganti kedua path di atas. `FallbackResource` meneruskan semua alamat seperti `/admin/login` ke `index.php`.
 
