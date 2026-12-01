@@ -31,6 +31,15 @@ class Rekap
         ]);
     }
 
+    // false bila rekapnya memang tidak ada
+    public static function hapus(int $kelurahanId, int $tahun): bool
+    {
+        $query = Database::koneksi()->prepare('DELETE FROM rekap_curas WHERE kelurahan_id = ? AND tahun = ?');
+        $query->execute([$kelurahanId, $tahun]);
+
+        return $query->rowCount() === 1;
+    }
+
     // hasil: [kelurahan_id][tahun] => baris rekap
     public static function untukKelurahan(array $id): array
     {

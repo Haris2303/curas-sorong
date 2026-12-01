@@ -141,6 +141,34 @@ form.addEventListener('submit', (e) => {
     }
 });
 
+const dialogHapus = document.getElementById('hapus-rekap');
+const tahunHapus = dialogHapus.querySelector('select');
+let rekapDihapus = {};
+let namaDihapus = '';
+
+function tulisPesanHapus() {
+    const th = tahunHapus.value;
+    dialogHapus.querySelector('p').textContent = `Data kasus ${namaDihapus} tahun ${th} (${rekapDihapus[th].k} kasus) akan dihapus permanen. `
+        + 'Hasil clustering yang ada tidak berubah sampai K-Means dijalankan ulang.';
+}
+
+// dijalankan sebelum dialog dibuka oleh komponen.js
+document.querySelectorAll('[data-dialog-buka="hapus-rekap"]').forEach((tombol) => {
+    tombol.addEventListener('click', () => {
+        const saring = form.dataset.saring;
+        rekapDihapus = JSON.parse(tombol.dataset.rekap);
+        namaDihapus = tombol.dataset.nama;
+        dialogHapus.querySelector('[name="kelurahan_id"]').value = tombol.dataset.id;
+        tahunHapus.replaceChildren(...Object.keys(rekapDihapus).map((th) => new Option(th, th)));
+        tahunHapus.value = saring || Object.keys(rekapDihapus).at(-1);
+        // saat tabel disaring, tahunnya sudah pasti
+        tahunHapus.closest('label').hidden = saring !== '';
+        tulisPesanHapus();
+    });
+});
+
+tahunHapus.addEventListener('change', tulisPesanHapus);
+
 // panel yang dikembalikan server karena isiannya ditolak
 if (!panel.hidden) {
     if (form.action.endsWith('/ubah')) {

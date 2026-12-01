@@ -38,7 +38,7 @@ class KasusTest extends TestCase
 
     private function baris(DOMXPath $dom, string $nama): array
     {
-        return $this->semuaTeks($dom, "//table//tbody/tr[td[1]='$nama']/td[not(button)]");
+        return $this->semuaTeks($dom, "//table//tbody/tr[td[1]='$nama']/td[not(.//button)]");
     }
 
     public function testHalamanSesuaiDesain(): void

@@ -42,6 +42,18 @@ class KasusController
         return $this->simpan($wilayah, $data, 'diperbarui');
     }
 
+    public function hapus(): Response
+    {
+        $wilayah = $this->wilayahDipilih();
+        $tahun = input('tahun');
+        if (!$wilayah || !ctype_digit($tahun) || !Rekap::hapus($wilayah['id'], (int) $tahun)) {
+            return halamanGalat(404);
+        }
+        simpanToast('Data kasus dihapus', "{$wilayah['nama']} · $tahun");
+
+        return $this->kembali();
+    }
+
     private function wilayahDipilih(): ?array
     {
         $id = input('kelurahan_id');
@@ -63,12 +75,17 @@ class KasusController
         return (int) date('Y');
     }
 
-    // kembali ke pencarian, saringan tahun, dan halaman yang sedang dibuka
     private function simpan(array $wilayah, array $data, string $aksi): Response
     {
         Rekap::simpan($wilayah['id'], $data);
         simpanToast('Data berhasil disimpan', "Rekap {$wilayah['nama']} tahun {$data['tahun']} telah $aksi.");
 
+        return $this->kembali();
+    }
+
+    // kembali ke pencarian, saringan tahun, dan halaman yang sedang dibuka
+    private function kembali(): Response
+    {
         return Response::alihkan(alamat('/admin/kasus', [
             'q' => rapikan(input('q')),
             'tahun' => (int) input('saring') ?: '',

@@ -48,7 +48,10 @@ $posisi = ['q' => $cari, 'saring' => $tahun, 'hal' => $hal];
                             <?php endforeach ?>
                             <?php $isiRekap = array_map(fn ($r) => ['k' => $r['jumlah_kasus'], 'b' => $r['bulan_data']], $rekap[$wilayah['id']] ?? []) ?>
                             <td class="angka">
-                                <button type="button" class="tombol-ikon" data-panel-buka="ubah" data-id="<?= (int) $wilayah['id'] ?>" data-nama="<?= e($wilayah['nama']) ?>" data-rekap="<?= e(json_encode((object) $isiRekap)) ?>" aria-label="Ubah data <?= e($wilayah['nama']) ?>"><?= ikon('ubah', 18) ?></button>
+                                <span class="tabel-aksi">
+                                    <button type="button" class="tombol-ikon" data-panel-buka="ubah" data-id="<?= (int) $wilayah['id'] ?>" data-nama="<?= e($wilayah['nama']) ?>" data-rekap="<?= e(json_encode((object) $isiRekap)) ?>" aria-label="Ubah data <?= e($wilayah['nama']) ?>"><?= ikon('ubah', 18) ?></button>
+                                    <button type="button" class="tombol-ikon" data-dialog-buka="hapus-rekap" data-id="<?= (int) $wilayah['id'] ?>" data-nama="<?= e($wilayah['nama']) ?>" data-rekap="<?= e(json_encode((object) $isiRekap)) ?>" aria-label="Hapus data <?= e($wilayah['nama']) ?>"<?= array_intersect_key($isiRekap, $kolom) ? '' : ' disabled' ?>><?= ikon('hapus', 18) ?></button>
+                                </span>
                             </td>
                         </tr>
                     <?php endforeach ?>
@@ -62,4 +65,10 @@ $posisi = ['q' => $cari, 'saring' => $tahun, 'hal' => $hal];
 </section>
 <?= render('components/panel-rekap', compact('form', 'tahunKini', 'pilihan', 'posisi')) ?>
 </div>
+<?= render('components/dialog', [
+    'id' => 'hapus-rekap', 'jenis' => 'galat', 'judul' => 'Hapus data kasus ini?',
+    'pesan' => 'Data kasus yang dipilih akan dihapus permanen. Hasil clustering yang ada tidak berubah sampai K-Means dijalankan ulang.',
+    'label' => 'Hapus data', 'gaya' => 'bahaya', 'aksi' => '/admin/kasus/hapus', 'isian' => ['kelurahan_id' => ''] + $posisi,
+    'badan' => '<label class="field">Tahun<select class="input" name="tahun"></select></label>',
+]) ?>
 <script type="module" src="/assets/js/rekap.js"></script>
