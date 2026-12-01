@@ -2,6 +2,34 @@
 
 class Rekap
 {
+    // tahun => bulan data paling sedikit; kurang dari 12 berarti tahunnya masih berjalan
+    public static function daftarTahun(): array
+    {
+        return Database::koneksi()->query(
+            'SELECT tahun, MIN(bulan_data) FROM rekap_curas GROUP BY tahun ORDER BY tahun'
+        )->fetchAll(PDO::FETCH_KEY_PAIR);
+    }
+
+    // hasil: [kelurahan_id][tahun] => baris rekap
+    public static function untukKelurahan(array $id): array
+    {
+        if (!$id) {
+            return [];
+        }
+        $tanda = implode(',', array_fill(0, count($id), '?'));
+        $query = Database::koneksi()->prepare(
+            "SELECT kelurahan_id, tahun, jumlah_kasus, bulan_data FROM rekap_curas WHERE kelurahan_id IN ($tanda)"
+        );
+        $query->execute($id);
+
+        $hasil = [];
+        foreach ($query as $baris) {
+            $hasil[$baris['kelurahan_id']][$baris['tahun']] = $baris;
+        }
+
+        return $hasil;
+    }
+
     public static function ringkasan(): array
     {
         return Database::koneksi()->query(

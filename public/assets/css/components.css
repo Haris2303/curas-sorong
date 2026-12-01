@@ -136,7 +136,8 @@
     background: var(--surface);
 }
 
-.chip[aria-pressed="true"] {
+.chip[aria-pressed="true"],
+.chip[aria-current="true"] {
     background: var(--text-primary);
     color: var(--background);
 }
@@ -348,6 +349,16 @@
 .kartu-kepala .cari {
     flex: 1 1 240px;
     max-width: 320px;
+}
+
+/* di dalam kartu, grup chip tidak memakai efek kaca lagi */
+.kartu-kepala .chip-grup {
+    align-self: center;
+    border: 0;
+    background: var(--surface);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
 }
 
 .kpi {
