@@ -54,3 +54,5 @@
 - 4.2: Jumlah kasus dibatasi 100000 per kelurahan per tahun untuk menangkap salah ketik.
 - 4.2: Perkiraan X4 hanya dihitung untuk tahun berjalan; tahun berjalan mengikuti zona waktu Asia/Jayapura.
 - 4.2: Aturan validasi ditulis di `ValidasiRekap.php` (penentu) dan di `rekap.js` (galat langsung) dengan pesan yang sama.
+- 4.3: Yang dihapus selalu satu tahun milik satu kelurahan; saat tabel tidak disaring, tahunnya dipilih di dalam dialog (tahun terbaru terpilih).
+- 4.3: Tombol hapus dinonaktifkan bila baris tidak punya data pada tahun yang tampil.
