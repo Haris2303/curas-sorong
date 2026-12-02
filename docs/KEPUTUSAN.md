@@ -63,3 +63,4 @@
 - 5: Kelas Min-Max dinamai `MinMaxNormalizer` karena `Normalizer` bentrok dengan kelas bawaan ekstensi intl; `Annualizer` menolak bulan_data di luar 1-12.
 - 5: Tabel 3.7 proposal menukar label baris D dan E (nilainya milik kelurahan lain); tes mengikuti teks dan Tabel 3.6. Pusat awal K-Means++ diundi berbobot, jadi tes Tabel 3.5-3.8 memberi pusat awal langsung; seed 42 dikunci terpisah (C, B, E).
 - 5: Cluster kosong diisi titik terjauh dari pusatnya sendiri, hanya dari cluster beranggota lebih dari satu; iterasi berhenti saat label tidak berubah atau 300.
+- 5: Elbow memakai seed yang sama untuk semua K dan berhenti di jumlah data bila kurang dari 6; kategori dari KMeans hanya diisi untuk K = 3 (selain itu null).
