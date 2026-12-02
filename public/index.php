@@ -7,6 +7,7 @@ ini_set('display_errors', '0');
 
 $router = new Router([Auth::class, 'periksa']);
 $router->get('/', [new PublicController(), 'beranda']);
+$router->get('/tentang', [new PublicController(), 'tentang']);
 $router->get('/api/cari', [new PublicController(), 'apiCari']);
 $router->get('/api/peta', [new PublicController(), 'apiPeta']);
 $router->get('/health', [new PublicController(), 'health']);

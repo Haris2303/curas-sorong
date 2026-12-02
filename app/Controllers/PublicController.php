@@ -16,17 +16,33 @@ class PublicController
 
     public function beranda(): Response
     {
-        $r = Rekap::ringkasan();
-
         return halaman('public/peta', [
             'contohCari' => Peta::contoh(),
-            'rentang' => $r['awal'] ? $r['awal'] . '–' . $r['akhir'] : 'yang tersedia',
+            'rentang' => $this->rentangTahun('–', 'yang tersedia'),
             'judul' => 'Peta Kerawanan',
             'menu' => '/',
             'css' => ['/assets/vendor/leaflet/leaflet.css', 'peta'],
             'skrip' => ['/assets/vendor/leaflet/leaflet.js'],
             'modul' => ['/assets/js/cari.js', '/assets/js/peta.js'],
         ]);
+    }
+
+    public function tentang(): Response
+    {
+        return halaman('public/tentang', [
+            'contohCari' => Peta::contoh(),
+            'rentang' => $this->rentangTahun(' sampai ', 'yang tersedia'),
+            'judul' => 'Tentang',
+            'menu' => '/tentang',
+            'css' => ['tentang'],
+        ]);
+    }
+
+    private function rentangTahun(string $pemisah, string $kosong): string
+    {
+        $r = Rekap::ringkasan();
+
+        return $r['awal'] ? $r['awal'] . $pemisah . $r['akhir'] : $kosong;
     }
 
     public function apiPeta(): Response
