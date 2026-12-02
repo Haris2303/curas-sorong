@@ -23,7 +23,7 @@ function tampilkanBerjalan() {
     document.querySelectorAll('[data-sembunyi-saat-jalan]').forEach((el) => { el.hidden = true; });
     document.querySelectorAll('[data-saat-jalan]').forEach((el) => { el.hidden = false; });
     const mulai = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-    document.getElementById('mulai-proses').textContent = `Mulai ${mulai}, estimasi selesai kurang dari satu menit`;
+    document.getElementById('mulai-proses').textContent = `Mulai ${mulai} · estimasi selesai kurang dari satu menit`;
     tandai(1, 'berjalan');
 }
 

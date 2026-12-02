@@ -63,6 +63,14 @@ function tampilkanBelumAdaHasil() {
     document.querySelectorAll('#legenda .legenda-baris').forEach((baris) => {
         baris.hidden = baris.id !== 'legenda-kosong';
     });
+    document.querySelectorAll('#legenda .legenda-judul, #legenda .legenda-catatan').forEach((el) => {
+        el.hidden = true;
+    });
+    document.querySelector('#panel').hidden = true;
+    document.querySelector('#ringkasan-kosong').hidden = false;
+    document.querySelectorAll('#ringkasan [data-ringkasan]').forEach((baris) => {
+        baris.hidden = true;
+    });
 }
 
 function lepasPilihan() {

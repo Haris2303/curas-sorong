@@ -149,6 +149,12 @@
     font: var(--type-body-strong);
 }
 
+.panel-kosong-judul {
+    display: block;
+    margin-bottom: 6px;
+    font: var(--type-title-small);
+}
+
 .panel-hint {
     margin: 0;
     color: var(--text-secondary);
@@ -221,7 +227,7 @@
 }
 
 .kasus-berjalan {
-    background: var(--sea-1);
+    background: var(--chart-bar-muted);
 }
 
 .kasus-tahun {

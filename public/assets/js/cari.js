@@ -10,6 +10,14 @@ const jumlah = document.querySelector('#cari-jumlah');
 const ikonPin = document.querySelector('#cari-ikon-pin');
 const tombolTutup = document.querySelector('.cari-tutup');
 const PONSEL = matchMedia('(max-width: 639px)');
+const placeholderPenuh = input.placeholder;
+
+function aturPlaceholder() {
+    input.placeholder = PONSEL.matches ? 'Cari kelurahan' : placeholderPenuh;
+}
+
+aturPlaceholder();
+PONSEL.addEventListener('change', aturPlaceholder);
 
 let opsi = [];
 let aktif = -1;

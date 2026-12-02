@@ -99,7 +99,8 @@ class BerandaPetaTest extends TestCase
         [$dom] = $this->buka();
 
         $this->assertSame('Kelurahan terpilih', $this->teks($dom, "//aside//section[@id='panel']/span[@class='panel-label']"));
-        $this->assertStringContainsString('Klik', $this->teks($dom, "//p[@id='panel-kosong']"));
+        $this->assertSame('Belum ada yang dipilih', $this->teks($dom, "//div[@id='panel-kosong']/b"));
+        $this->assertStringContainsString('klik area pada peta', $this->teks($dom, "//div[@id='panel-kosong']/p"));
         $this->assertTrue($dom->query("//div[@id='panel-isi']")->item(0)->hasAttribute('hidden'));
         foreach (['panel-nama', 'panel-distrik', 'panel-badge', 'panel-bar', 'panel-catatan'] as $id) {
             $this->assertSame(1, $this->jumlah($dom, "//div[@id='panel-isi']//*[@id='$id']"), $id);

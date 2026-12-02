@@ -35,7 +35,10 @@
     <span class="sheet-pegangan" aria-hidden="true"></span>
     <section class="kartu panel-kartu" id="panel" aria-live="polite">
         <span class="panel-label">Kelurahan terpilih</span>
-        <p id="panel-kosong" class="panel-hint">Klik salah satu kelurahan pada peta untuk melihat tingkat kerawanan dan jumlah kasus per tahun.</p>
+        <div id="panel-kosong">
+            <b class="panel-kosong-judul">Belum ada yang dipilih</b>
+            <p class="panel-hint">Cari nama kelurahan atau klik area pada peta untuk melihat tingkat kerawanan dan jumlah kasus per tahun.</p>
+        </div>
         <div id="panel-isi" class="panel-isi" hidden>
             <div class="panel-judul">
                 <h2 id="panel-nama"></h2>
@@ -63,6 +66,7 @@
     </section>
     <section class="kartu panel-kartu" id="ringkasan">
         <span class="panel-sub" id="ringkasan-judul">Ringkasan kelurahan</span>
+        <p class="panel-hint" id="ringkasan-kosong" hidden>Ringkasan muncul setelah hasil pengelompokan tersedia.</p>
         <?php foreach (['tinggi' => 'Tinggi', 'sedang' => 'Sedang', 'rendah' => 'Rendah'] as $kelas => $nama): ?>
             <div class="sil-baris kat-baris" data-ringkasan="<?= e($nama) ?>">
                 <div>

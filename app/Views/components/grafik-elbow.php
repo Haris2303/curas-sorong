@@ -20,5 +20,5 @@ $terpilih = array_values(array_filter($titik, fn ($t) => $t['k'] === $kTerpilih)
         <text class="elbow-label" x="<?= $terpilih['x'] + 26 ?>" y="<?= $terpilih['y'] - 16 ?>">K = <?= (int) $kTerpilih ?></text>
     <?php endif ?>
     <text class="judul-x" x="272" y="272">Jumlah cluster (K)</text>
-    <text x="12" y="30">WCSS</text>
+    <text class="judul-y" x="12" y="30">WCSS</text>
 </svg>

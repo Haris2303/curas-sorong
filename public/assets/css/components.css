@@ -942,9 +942,23 @@
 
 .parameter {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    grid-template-columns: repeat(4, 1fr);
     gap: var(--space-3);
     margin: 0;
+}
+
+.parameter > div:nth-child(n + 5) {
+    grid-column: span 2;
+}
+
+@media (max-width: 639px) {
+    .parameter {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .parameter > div:nth-child(n + 5) {
+        grid-column: auto;
+    }
 }
 
 .parameter > div {
@@ -1164,19 +1178,29 @@
     text-anchor: middle;
 }
 
+@media (max-width: 639px) {
+    .grafik .sumbu-nilai,
+    .grafik .sumbu-k,
+    .grafik .judul-x,
+    .grafik .judul-y,
+    .grafik .elbow-label {
+        font-size: 18px;
+    }
+}
+
 .grafik .garis-tick {
     stroke: var(--border);
 }
 
 .grafik .elbow-garis {
     fill: none;
-    stroke: var(--primary);
+    stroke: var(--secondary);
     stroke-width: 2.5;
     stroke-linejoin: round;
 }
 
 .grafik .titik-elbow {
-    fill: var(--primary);
+    fill: var(--secondary);
 }
 
 .grafik .elbow-terpilih,
@@ -1184,6 +1208,10 @@
     fill: var(--background);
     stroke: var(--primary);
     stroke-width: 3;
+}
+
+.grafik .elbow-terpilih {
+    stroke: var(--secondary);
 }
 
 .grafik .jalur-sil {
@@ -1297,7 +1325,7 @@
 }
 
 .grafik .bar-berjalan {
-    fill: var(--sea-1);
+    fill: var(--chart-bar-muted);
 }
 
 .grafik .bar-nilai {
