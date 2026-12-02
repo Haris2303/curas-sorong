@@ -34,7 +34,7 @@ class ClusteringPipeline
         }
     }
 
-    private static function ambilData(PDO $pdo): array
+    public static function ambilData(PDO $pdo): array
     {
         $kelurahan = $pdo->query(
             'SELECT id, nama, geometry_json IS NOT NULL AS ada_batas FROM kelurahan ORDER BY id'
@@ -52,7 +52,7 @@ class ClusteringPipeline
         return ['kelurahan' => $kelurahan, 'rekap' => $rekap];
     }
 
-    private static function periksaData(array $data): array
+    public static function periksaData(array $data): array
     {
         $galat = [];
         $jumlah = count($data['kelurahan']);
@@ -109,7 +109,7 @@ class ClusteringPipeline
         return count($nama) > 3 ? "$tampil, dan lainnya" : $tampil;
     }
 
-    private static function hitung(array $data, int $seed): array
+    public static function hitung(array $data, int $seed, int $k = self::K): array
     {
         $mentah = [];
         foreach ($data['kelurahan'] as $id => $kel) {
@@ -124,7 +124,7 @@ class ClusteringPipeline
 
         $id = array_keys($mentah);
         $norm = MinMaxNormalizer::minMax(array_values($mentah));
-        $km = KMeans::jalankan($norm, self::K, $seed);
+        $km = KMeans::jalankan($norm, $k, $seed);
 
         return [
             'id' => $id,
