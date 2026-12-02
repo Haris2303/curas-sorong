@@ -47,8 +47,8 @@ Centang `[x]` hanya jika kriteria "Selesai bila" terpenuhi. Detail teknis: `docs
 
 ### Fase 7. Hasil dan Dashboard admin
 - [x] Halaman `Hasil`: KPI, Elbow SVG dari `elbow_json`, Silhouette per cluster, centroid, tabel per kelurahan dengan filter kategori, peta kecil.
-- [ ] `Dashboard`: KPI, banner proses terakhir, bar tahunan, pratinjau peta, tabel ringkas, tombol Jalankan K-Means.
-- [ ] **Selesai bila**: semua angka berasal dari basis data dan berubah saat proses dijalankan ulang.
+- [x] `Dashboard`: KPI, banner proses terakhir, bar tahunan, pratinjau peta, tabel ringkas, tombol Jalankan K-Means.
+- [x] **Selesai bila**: semua angka berasal dari basis data dan berubah saat proses dijalankan ulang.
 
 ### Fase 8. Peta publik
 - [ ] Leaflet choropleth dari `/api/peta`, warna kategori sesuai token, garis putih antar poligon, legenda dengan jumlah, kontrol zoom, label kelurahan terpilih.
