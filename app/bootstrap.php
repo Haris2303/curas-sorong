@@ -59,6 +59,12 @@ function formatWaktu(string $waktu): string
     return date('d', $t) . ' ' . $bulan[(int) date('n', $t) - 1] . date(' Y, H.i', $t);
 }
 
+// 1234.5 menjadi "1.234,50"
+function angkaId(float $nilai, int $desimal = 2): string
+{
+    return number_format($nilai, $desimal, ',', '.');
+}
+
 function tahunKini(): int
 {
     return (int) date('Y');

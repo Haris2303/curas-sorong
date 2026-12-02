@@ -1098,3 +1098,160 @@
     color: var(--error);
     font: var(--type-body-strong);
 }
+
+/* halaman hasil dan evaluasi */
+.hasil {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.baris-kartu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+}
+
+.baris-kartu > section {
+    flex: 1 1 360px;
+    min-width: 0;
+}
+
+.kartu-kepala h2 {
+    margin: 0;
+    margin-right: auto;
+    font: var(--type-title-medium);
+}
+
+.grafik {
+    width: 100%;
+    height: auto;
+}
+
+.grafik text {
+    fill: var(--text-secondary);
+    font: var(--type-meta);
+}
+
+.grafik .elbow-label {
+    fill: var(--primary);
+    font: var(--type-body-strong);
+    text-anchor: middle;
+}
+
+.grafik .sumbu-nilai {
+    text-anchor: end;
+}
+
+.grafik .sumbu-k,
+.grafik .judul-x {
+    text-anchor: middle;
+}
+
+.grafik .garis-tick {
+    stroke: var(--border);
+}
+
+.grafik .elbow-garis {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+}
+
+.grafik .titik-elbow {
+    fill: var(--primary);
+}
+
+.grafik .elbow-terpilih,
+.grafik .penanda-sil {
+    fill: var(--background);
+    stroke: var(--primary);
+    stroke-width: 3;
+}
+
+.grafik .jalur-sil {
+    fill: var(--surface);
+}
+
+.grafik .isi-sil {
+    fill: var(--primary);
+}
+
+.sil-daftar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.sil-baris {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sil-baris > div:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sil-baris b {
+    font: var(--type-body-strong);
+    font-variant-numeric: tabular-nums;
+}
+
+.bar {
+    display: block;
+    width: 100%;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--surface);
+}
+
+.bar-isi-tinggi {
+    fill: var(--tinggi);
+}
+
+.bar-isi-sedang {
+    fill: var(--sedang);
+}
+
+.bar-isi-rendah {
+    fill: var(--rendah);
+}
+
+.peta-hasil {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+}
+
+.peta-laut {
+    fill: var(--sea-3);
+    fill-opacity: 0.35;
+}
+
+.wilayah {
+    stroke: var(--background);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    fill-rule: evenodd;
+}
+
+.wilayah-tinggi {
+    fill: var(--tinggi);
+}
+
+.wilayah-sedang {
+    fill: var(--sedang);
+}
+
+.wilayah-rendah {
+    fill: var(--rendah);
+}
+
+.catatan-peta {
+    color: var(--text-secondary);
+    font: var(--type-meta);
+}

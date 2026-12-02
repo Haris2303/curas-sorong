@@ -28,6 +28,7 @@ $router->post('/admin/wilayah/impor', [new WilayahController(), 'impor']);
 $router->get('/admin/proses', [new ProsesController(), 'index']);
 $router->post('/admin/proses/jalankan', [new ProsesController(), 'jalankan']);
 $router->get('/admin/proses/status', [new ProsesController(), 'status']);
+$router->get('/admin/hasil', [new HasilController(), 'index']);
 if (config()['APP_ENV'] === 'dev') {
     $router->get('/_komponen', fn () => halaman('public/komponen', ['judul' => 'Komponen', 'css' => ['dev']], 200, 'polos'));
 }

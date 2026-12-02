@@ -17,7 +17,7 @@ $kelasStatus = ['berhasil' => 'berhasil', 'gagal' => 'gagal', 'berjalan' => 'inf
                         <tr>
                             <td class="utama"><?= e(formatWaktu($proses['mulai'])) ?></td>
                             <td class="angka"><?= (int) $proses['k'] ?></td>
-                            <td class="angka"><?= $proses['silhouette'] === null ? '–' : e(number_format((float) $proses['silhouette'], 2, ',', '.')) ?></td>
+                            <td class="angka"><?= $proses['silhouette'] === null ? '–' : e(angkaId((float) $proses['silhouette'])) ?></td>
                             <td><span class="badge badge-<?= e($kelasStatus[$proses['status']]) ?>"><?= e($namaStatus[$proses['status']]) ?></span></td>
                         </tr>
                     <?php endforeach ?>

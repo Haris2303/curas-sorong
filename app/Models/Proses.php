@@ -35,8 +35,21 @@ class Proses
 
     public static function aktif(): ?array
     {
-        $baris = Database::koneksi()->query('SELECT id, mulai FROM proses_clustering WHERE is_aktif = 1 LIMIT 1')->fetch();
+        $baris = Database::koneksi()->query(
+            'SELECT id, k, seed, silhouette, wcss, iterasi, elbow_json, centroid_json, silhouette_cluster_json, mulai
+             FROM proses_clustering WHERE is_aktif = 1 LIMIT 1'
+        )->fetch();
 
         return $baris ?: null;
+    }
+
+    // centroid dengan kategori, Tinggi lebih dulu
+    public static function centroid(array $proses): array
+    {
+        $centroid = json_decode($proses['centroid_json'], true);
+        $urutan = array_flip(['Tinggi', 'Sedang', 'Rendah']);
+        usort($centroid, fn ($a, $b) => $urutan[$a['kategori']] <=> $urutan[$b['kategori']]);
+
+        return $centroid;
     }
 }

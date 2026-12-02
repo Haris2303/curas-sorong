@@ -51,9 +51,7 @@ class ProsesController
 
     private function berhasil(array $proses): Response
     {
-        $centroid = json_decode($proses['centroid_json'], true);
-        $urutan = array_flip(['Tinggi', 'Sedang', 'Rendah']);
-        usort($centroid, fn ($a, $b) => $urutan[$a['kategori']] <=> $urutan[$b['kategori']]);
+        $centroid = Proses::centroid($proses);
 
         return $this->halamanProses('admin/proses-berhasil', [
             'proses' => $proses,
