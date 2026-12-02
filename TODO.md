@@ -67,7 +67,7 @@ Centang `[x]` hanya jika kriteria "Selesai bila" terpenuhi. Detail teknis: `docs
 
 ### Fase 10. Pengujian skripsi
 - [x] Jalankan seluruh skenario Black Box (bagian 9) dan isi hasil di `docs/blackbox.md` (tabel: skenario, input, hasil diharapkan, hasil aktual, status).
-- [ ] Siapkan kuesioner SUS 10 butir dan lembar hitung skor (rumus di proposal bagian 2.4.11) di `docs/sus-kuesioner.md`.
+- [x] Siapkan kuesioner SUS 10 butir dan lembar hitung skor (rumus di proposal bagian 2.4.11) di `docs/sus-kuesioner.md`.
 - [ ] Tangkapan layar tiap halaman untuk Bab IV.
 - [ ] README final: instalasi, akun admin, urutan pemakaian.
 - [ ] **Selesai bila**: seluruh skenario Black Box berstatus Valid dan aplikasi bisa dipasang dari nol mengikuti README.

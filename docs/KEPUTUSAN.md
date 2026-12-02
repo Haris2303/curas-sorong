@@ -80,3 +80,4 @@
 - 8: Di ponsel (< 640 px) tautan Tentang tetap tampil di header (artboard `Mobile` hanya memuat Masuk Admin, tetapi tanpa tautan itu halaman Tentang tidak terjangkau); nama merek diperkecil dan boleh dua baris. Ringkasan dan catatan tentang tidak ada di bottom sheet. Pencarian layar penuh diberi tombol tutup (X) yang tidak ada di artboard.
 - Tinjau visual: tahap "Iterasi 4 dari maksimum 300" pada keadaan proses berjalan tidak ditampilkan karena iterasi tidak dicatat ke database (proses selesai dalam hitungan detik); langkah tetap tampil lewat daftar tahap.
 - Tinjau visual: teks bantuan pencarian kosong memakai "ketik sebagian nama kelurahan" (bukan "nomor") karena nama kelurahan nyata tidak bernomor; selisih gaya dari Atlas Kaca (kaca, peta penuh layar, badge tint) disengaja sesuai DESIGN.md.
+- SUS: skor rata-rata dibulatkan ke bilangan bulat terdekat sebelum dicocokkan dengan Tabel 2.5 proposal (rentang tabel bilangan bulat, ada celah mis. 49,5).
