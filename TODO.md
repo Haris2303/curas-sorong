@@ -55,7 +55,7 @@ Centang `[x]` hanya jika kriteria "Selesai bila" terpenuhi. Detail teknis: `docs
 - [x] Klik poligon membuka panel (nama, distrik, kategori, bar kasus per tahun dengan catatan 2026 annualisasi).
 - [x] Pencarian dengan dropdown, keadaan tidak ditemukan; navigasi keyboard (panah, Enter, Esc).
 - [x] Filter chip dengan peredupan dan daftar kategori. Keadaan `BelumAdaHasil`.
-- [ ] Halaman Tentang.
+- [x] Halaman Tentang.
 - [ ] Responsif ponsel (bottom sheet, chip bisa digulir) sesuai `Mobile`/`MobilePencarian`.
 - [ ] **Selesai bila**: skenario Black Box 3, 4, 9, 10 lulus pada Chrome desktop dan ponsel (lebar 390 px).
 
