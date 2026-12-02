@@ -35,7 +35,7 @@ Centang `[x]` hanya jika kriteria "Selesai bila" terpenuhi. Detail teknis: `docs
 - [ ] **Selesai bila**: skenario Black Box 5 dan 6 lulus dan total per tahun di dashboard sama dengan data.
 
 ### Fase 5. Mesin K-Means
-- [ ] `Annualizer`, `Normalizer`, `KMeans` (K-Means++), `Elbow`, `Silhouette`, `ClusteringPipeline` sesuai bagian 5.
+- [x] `Annualizer`, `Normalizer`, `KMeans` (K-Means++), `Elbow`, `Silhouette`, `ClusteringPipeline` sesuai bagian 5.
 - [ ] PHPUnit: semua uji unit bagian 5 hijau.
 - [ ] Skrip CLI `php bin/cluster.php --k=3 --seed=42` untuk memeriksa hasil tanpa UI.
 - [ ] **Selesai bila**: angka hasil CLI cocok dengan perhitungan manual contoh di proposal, dan dua kali jalan menghasilkan keluaran identik.
