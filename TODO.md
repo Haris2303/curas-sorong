@@ -51,7 +51,7 @@ Centang `[x]` hanya jika kriteria "Selesai bila" terpenuhi. Detail teknis: `docs
 - [x] **Selesai bila**: semua angka berasal dari basis data dan berubah saat proses dijalankan ulang.
 
 ### Fase 8. Peta publik
-- [ ] Leaflet choropleth dari `/api/peta`, warna kategori sesuai token, garis putih antar poligon, legenda dengan jumlah, kontrol zoom, label kelurahan terpilih.
+- [x] Leaflet choropleth dari `/api/peta`, warna kategori sesuai token, garis putih antar poligon, legenda dengan jumlah, kontrol zoom, label kelurahan terpilih.
 - [ ] Klik poligon membuka panel (nama, distrik, kategori, bar kasus per tahun dengan catatan 2026 annualisasi).
 - [ ] Pencarian dengan dropdown, keadaan tidak ditemukan; navigasi keyboard (panah, Enter, Esc).
 - [ ] Filter chip dengan peredupan dan daftar kategori. Keadaan `BelumAdaHasil`. Halaman Tentang.
