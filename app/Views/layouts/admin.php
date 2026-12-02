@@ -12,6 +12,7 @@ $daftarMenu = [
 <html lang="id">
 <?= render('layouts/kepala', compact('judul')) ?>
 <body>
+    <a class="lewati" href="#konten">Lewati ke konten utama</a>
     <div class="admin" data-sesi="<?= Auth::BATAS_SESI ?>">
         <aside class="kaca sidebar" id="sidebar">
             <?= render('components/merek') ?>
@@ -28,7 +29,7 @@ $daftarMenu = [
                 <button type="button" class="tombol-ikon" data-menu-buka aria-controls="sidebar" aria-expanded="false" aria-label="Buka menu"><?= ikon('menu') ?></button>
                 <?= render('components/merek') ?>
             </div>
-            <main class="admin-isi">
+            <main id="konten" class="admin-isi">
                 <?= render('components/kepala-halaman', ['judul' => $judul, 'keterangan' => $keterangan ?? '', 'aksi' => $aksi ?? null]) ?>
                 <?= $isi ?>
             </main>

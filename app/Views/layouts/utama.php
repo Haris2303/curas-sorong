@@ -6,6 +6,7 @@ $contoh = ($contohCari ?? null) ? ', misalnya ' . $contohCari : '';
 <html lang="id">
 <?= render('layouts/kepala', ['judul' => $judul, 'css' => $css ?? [], 'skrip' => $skrip ?? [], 'modul' => $modul ?? []]) ?>
 <body>
+    <a class="lewati" href="#konten">Lewati ke konten utama</a>
     <header class="kaca header">
         <?= render('components/merek', ['sub' => true]) ?>
         <form class="header-cari" action="/" method="get" role="search">
@@ -35,7 +36,7 @@ $contoh = ($contohCari ?? null) ? ', misalnya ' . $contohCari : '';
             <a class="tombol tombol-gelap header-masuk" href="/admin/login">Masuk Admin</a>
         </nav>
     </header>
-    <main class="konten">
+    <main class="konten" id="konten">
         <?= $isi ?>
     </main>
 </body>
