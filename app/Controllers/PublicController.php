@@ -18,6 +18,7 @@ class PublicController
     {
         return halaman('public/peta', [
             'contohCari' => Peta::contoh(),
+            'daftarKelurahan' => Peta::daftarTeks(Proses::aktif()['id'] ?? null),
             'rentang' => $this->rentangTahun('–', 'yang tersedia'),
             'judul' => 'Peta Kerawanan',
             'menu' => '/',

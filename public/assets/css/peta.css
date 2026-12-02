@@ -118,7 +118,7 @@
     position: relative;
     z-index: 0;
     flex: 999 1 520px;
-    min-height: 480px;
+    min-height: max(480px, calc(100dvh - 124px));
 }
 
 .panel-peta {
@@ -366,7 +366,7 @@
 
     .peta-halaman {
         flex: 1 1 auto;
-        min-height: 420px;
+        min-height: max(420px, calc(100dvh - 177px));
     }
 
     .peta-status {
@@ -441,4 +441,17 @@
         border-radius: 2px;
         background: var(--border-strong);
     }
+}
+
+.daftar-teks {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5) var(--space-4) var(--space-6);
+}
+
+.daftar-teks h2 {
+    margin: 0;
+    font: var(--type-panel-title);
 }

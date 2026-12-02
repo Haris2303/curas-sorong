@@ -15,6 +15,22 @@ class Peta
         return $query->fetchAll();
     }
 
+    // alternatif teks untuk peta: semua kelurahan, termasuk yang belum punya batas wilayah
+    public static function daftarTeks(?int $prosesId): array
+    {
+        $query = Database::koneksi()->prepare(
+            'SELECT k.nama, k.distrik, h.kategori, COALESCE(SUM(r.jumlah_kasus), 0) AS kasus
+             FROM kelurahan k
+             LEFT JOIN hasil_clustering h ON h.kelurahan_id = k.id AND h.proses_id = ?
+             LEFT JOIN rekap_curas r ON r.kelurahan_id = k.id
+             GROUP BY k.id, k.nama, k.distrik, h.kategori
+             ORDER BY k.nama'
+        );
+        $query->execute([$prosesId ?? 0]);
+
+        return $query->fetchAll();
+    }
+
     public static function rekap(): array
     {
         return Database::koneksi()->query(

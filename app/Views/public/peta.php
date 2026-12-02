@@ -1,4 +1,6 @@
 <div class="peta-susun">
+<h1 class="hanya-pembaca">Peta tingkat kerawanan begal (CURAS) per kelurahan di Kota Sorong</h1>
+<a class="lewati" href="#daftar-teks">Lewati peta, buka daftar kelurahan</a>
 <nav id="filter-kategori" class="chip-baris" aria-label="Filter tingkat kerawanan">
     <button type="button" class="chip" data-kategori="" aria-pressed="true">Semua<span data-chip-jumlah></span></button>
     <?php foreach (['tinggi' => 'Tinggi', 'sedang' => 'Sedang', 'rendah' => 'Rendah'] as $kelas => $nama): ?>
@@ -80,3 +82,24 @@
     </div>
 </aside>
 </div>
+<section id="daftar-teks" class="daftar-teks" aria-labelledby="daftar-teks-judul">
+    <h2 id="daftar-teks-judul">Daftar kelurahan</h2>
+    <div class="tabel-gulir" tabindex="0" role="region" aria-labelledby="daftar-teks-judul">
+        <table class="tabel">
+            <caption class="hanya-pembaca">Tingkat kerawanan dan jumlah kasus CURAS per kelurahan, urut abjad</caption>
+            <thead>
+                <tr><th scope="col">Kelurahan</th><th scope="col">Distrik</th><th scope="col">Kategori</th><th scope="col" class="angka">Jumlah kasus</th></tr>
+            </thead>
+            <tbody>
+                <?php foreach ($daftarKelurahan as $kel): ?>
+                    <tr>
+                        <th scope="row" class="utama"><?= e($kel['nama']) ?></th>
+                        <td class="redup"><?= e($kel['distrik']) ?></td>
+                        <td><?php if ($kel['kategori']): ?><span class="badge badge-<?= e(strtolower($kel['kategori'])) ?>"><?= e($kel['kategori']) ?></span><?php else: ?>Belum ada hasil<?php endif ?></td>
+                        <td class="angka"><?= (int) $kel['kasus'] ?></td>
+                    </tr>
+                <?php endforeach ?>
+            </tbody>
+        </table>
+    </div>
+</section>
