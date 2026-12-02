@@ -65,3 +65,4 @@
 - 5: Cluster kosong diisi titik terjauh dari pusatnya sendiri, hanya dari cluster beranggota lebih dari satu; iterasi berhenti saat label tidak berubah atau 300.
 - 5: Elbow memakai seed yang sama untuk semua K dan berhenti di jumlah data bila kurang dari 6; kategori dari KMeans hanya diisi untuk K = 3 (selain itu null).
 - 5: Rumus Silhouette di proposal 2.3.8 berupa gambar yang tidak terbaca; dipakai s = (b - a) / max(a, b) dari SPEC. Pasangan a = b = 0 (data kembar) diberi s = 0 agar tidak membagi nol.
+- 5: Prasyarat dan perhitungan dijalankan sebelum transaksi; transaksi hanya membungkus penyimpanan (nonaktifkan lama, simpan proses, simpan 41 hasil). Proses gagal dicatat sebagai baris status gagal di luar transaksi agar tetap tersimpan setelah rollback. Silhouette per cluster disimpan sebagai objek JSON berkunci nomor cluster.
