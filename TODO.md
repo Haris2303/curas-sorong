@@ -57,7 +57,7 @@ Centang `[x]` hanya jika kriteria "Selesai bila" terpenuhi. Detail teknis: `docs
 - [x] Filter chip dengan peredupan dan daftar kategori. Keadaan `BelumAdaHasil`.
 - [x] Halaman Tentang.
 - [x] Responsif ponsel (bottom sheet, chip bisa digulir) sesuai `Mobile`/`MobilePencarian`.
-- [ ] **Selesai bila**: skenario Black Box 3, 4, 9, 10 lulus pada Chrome desktop dan ponsel (lebar 390 px).
+- [x] **Selesai bila**: skenario Black Box 3, 4, 9, 10 lulus pada Chrome desktop dan ponsel (lebar 390 px).
 
 ### Fase 9. Kualitas, aksesibilitas, performa
 - [x] Kontras teks >= 4,5:1, fokus terlihat, tombol dan tautan asli (bukan div), `aria-label` pada kontrol ikon, peta punya alternatif teks (daftar kelurahan).
@@ -66,7 +66,7 @@ Centang `[x]` hanya jika kriteria "Selesai bila" terpenuhi. Detail teknis: `docs
 - [ ] **Selesai bila**: tidak ada selisih visual berarti dan audit Lighthouse aksesibilitas >= 90.
 
 ### Fase 10. Pengujian skripsi
-- [ ] Jalankan seluruh skenario Black Box (bagian 9) dan isi hasil di `docs/blackbox.md` (tabel: skenario, input, hasil diharapkan, hasil aktual, status).
+- [x] Jalankan seluruh skenario Black Box (bagian 9) dan isi hasil di `docs/blackbox.md` (tabel: skenario, input, hasil diharapkan, hasil aktual, status).
 - [ ] Siapkan kuesioner SUS 10 butir dan lembar hitung skor (rumus di proposal bagian 2.4.11) di `docs/sus-kuesioner.md`.
 - [ ] Tangkapan layar tiap halaman untuk Bab IV.
 - [ ] README final: instalasi, akun admin, urutan pemakaian.
