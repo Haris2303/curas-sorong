@@ -1,0 +1,1 @@
+<svg class="bar" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-isi bar-isi-<?= e(strtolower($kategori)) ?>" width="<?= round(max(0, min(100, $lebar)), 1) ?>" height="8"/></svg>

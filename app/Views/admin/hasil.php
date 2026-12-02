@@ -12,8 +12,6 @@
 <?php
 $rata = (float) $proses['silhouette'];
 $kMaks = max(array_column($elbow['titik'], 'k'));
-$xRata = round(24 + ($rata + 1) / 2 * 392, 1);
-$xNol = 220;
 ?>
 <div class="hasil" id="hasil" data-proses="<?= (int) $proses['id'] ?>">
     <?= render('components/kpi-proses', ['proses' => $proses, 'urutan' => ['k', 'silhouette', 'wcss', 'iterasi']]) ?>
@@ -38,18 +36,11 @@ $xNol = 220;
                             <span class="badge badge-<?= e(strtolower($sil['kategori'])) ?>"><?= e($sil['kategori']) ?></span>
                             <b><?= e(angkaId($sil['nilai'])) ?></b>
                         </div>
-                        <svg class="bar" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-isi bar-isi-<?= e(strtolower($sil['kategori'])) ?>" width="<?= round(max(0, $sil['nilai']) * 100, 1) ?>" height="8"/></svg>
+                        <?= render('components/bar-isi', ['kategori' => $sil['kategori'], 'lebar' => $sil['nilai'] * 100]) ?>
                     </div>
                 <?php endforeach ?>
             </div>
-            <svg class="grafik skala-sil" viewBox="0 0 440 76" role="img" aria-label="Skala Silhouette dari minus 1 sampai 1, rata-rata <?= e(angkaId($rata)) ?>">
-                <rect class="jalur-sil" x="24" y="30" width="392" height="10" rx="5"/>
-                <rect class="isi-sil" x="<?= min($xNol, $xRata) ?>" y="30" width="<?= abs($xRata - $xNol) ?>" height="10" rx="5"/>
-                <circle class="penanda-sil" cx="<?= $xRata ?>" cy="35" r="9"/>
-                <text x="24" y="64">−1</text>
-                <text x="220" y="64" text-anchor="middle">0</text>
-                <text x="416" y="64" text-anchor="end">1</text>
-            </svg>
+            <?= render('components/skala-silhouette', compact('rata')) ?>
         </section>
     </div>
 
@@ -65,24 +56,7 @@ $xNol = 220;
             <div class="kartu-judul">
                 <h2>Peta hasil</h2>
             </div>
-            <?php if ($peta): ?>
-                <svg class="peta-hasil" viewBox="0 0 <?= PetaHasil::LEBAR ?> <?= PetaHasil::TINGGI ?>" role="img" aria-label="Peta tingkat kerawanan <?= count($peta) ?> kelurahan">
-                    <rect class="peta-laut" width="<?= PetaHasil::LEBAR ?>" height="<?= PetaHasil::TINGGI ?>"/>
-                    <?php foreach ($peta as $wilayah): ?>
-                        <path class="wilayah wilayah-<?= e(strtolower($wilayah['kategori'])) ?>" d="<?= e($wilayah['d']) ?>"><title><?= e($wilayah['nama'] . ': ' . $wilayah['kategori']) ?></title></path>
-                    <?php endforeach ?>
-                </svg>
-                <?php if ($tanpaBatas > 0): ?>
-                    <small class="catatan-peta"><?= (int) $tanpaBatas ?> kelurahan belum punya batas wilayah dan tidak tampil di peta.</small>
-                <?php endif ?>
-            <?php else: ?>
-                <?= render('components/empty-state', [
-                    'ikon' => 'peta',
-                    'judul' => 'Batas wilayah belum tersedia',
-                    'pesan' => 'Unggah GeoJSON di Data Wilayah agar peta hasil tampil.',
-                    'aksi' => ['label' => 'Buka Data Wilayah', 'href' => '/admin/wilayah'],
-                ]) ?>
-            <?php endif ?>
+            <?= render('components/peta-hasil', compact('peta', 'tanpaBatas')) ?>
         </section>
     </div>
 

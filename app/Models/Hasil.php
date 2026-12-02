@@ -44,4 +44,32 @@ class Hasil
 
         return $query->fetchAll();
     }
+
+    // kategori => jumlah kelurahan
+    public static function jumlahKategori(int $prosesId): array
+    {
+        $query = Database::koneksi()->prepare(
+            'SELECT kategori, COUNT(*) FROM hasil_clustering WHERE proses_id = ? GROUP BY kategori'
+        );
+        $query->execute([$prosesId]);
+
+        return $query->fetchAll(PDO::FETCH_KEY_PAIR);
+    }
+
+    // nilai asli X1-X4, Tinggi dulu lalu skor turun
+    public static function ringkas(int $prosesId, int $jumlah): array
+    {
+        $query = Database::koneksi()->prepare(
+            "SELECT k.nama, h.x1, h.x2, h.x3, h.x4, h.cluster, h.kategori
+             FROM hasil_clustering h JOIN kelurahan k ON k.id = h.kelurahan_id
+             WHERE h.proses_id = ?
+             ORDER BY FIELD(h.kategori, 'Tinggi', 'Sedang', 'Rendah'), (h.n1 + h.n2 + h.n3 + h.n4) DESC, k.nama
+             LIMIT ?"
+        );
+        $query->bindValue(1, $prosesId, PDO::PARAM_INT);
+        $query->bindValue(2, $jumlah, PDO::PARAM_INT);
+        $query->execute();
+
+        return $query->fetchAll();
+    }
 }

@@ -85,4 +85,14 @@ class Rekap
              FROM rekap_curas'
         )->fetch();
     }
+
+    // tahun => [kasus, bulan]; bulan kurang dari 12 berarti tahun berjalan
+    public static function totalPerTahun(): array
+    {
+        $baris = Database::koneksi()->query(
+            'SELECT tahun, SUM(jumlah_kasus) AS kasus, MIN(bulan_data) AS bulan FROM rekap_curas GROUP BY tahun ORDER BY tahun'
+        )->fetchAll();
+
+        return array_column($baris, null, 'tahun');
+    }
 }
