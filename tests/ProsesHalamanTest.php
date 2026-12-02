@@ -171,4 +171,63 @@ class ProsesHalamanTest extends TestCase
         $this->assertStringNotContainsString('<b>Nakal</b>', $isi);
         $this->assertStringContainsString('&lt;b&gt;Nakal&lt;/b&gt;', $isi);
     }
+
+    public function testDialogKonfirmasiSesuaiDesain(): void
+    {
+        $dom = $this->halamanProses();
+
+        $this->assertSame('Jalankan K-Means sekarang?', $this->teks($dom, "//dialog[@id='konfirmasi']//h2"));
+        $this->assertSame(
+            'Hasil pengelompokan baru akan menggantikan hasil sebelumnya dan langsung tampil di peta publik.',
+            $this->teks($dom, "//dialog[@id='konfirmasi']//p")
+        );
+        $this->assertSame(['K = 3', 'Seed 42', 'Min-Max', '41 kelurahan'], $this->semuaTeks($dom, "//dialog[@id='konfirmasi']//ul[@class='ringkas-dialog']/li"));
+        $this->assertSame(['Batal', 'Jalankan'], $this->semuaTeks($dom, "//dialog[@id='konfirmasi']//button"));
+        $this->assertSame('ya', $dom->query("//dialog[@id='konfirmasi']//button[contains(@class, 'tombol-primer')]")->item(0)->getAttribute('value'));
+    }
+
+    public function testTombolJalankanMembukaDialog(): void
+    {
+        $dom = $this->halamanProses();
+
+        $this->assertSame('konfirmasi', $dom->query("//main//aside//button[contains(., 'Jalankan K-Means')]")->item(0)->getAttribute('data-dialog-buka'));
+    }
+
+    public function testKeadaanBerjalanTersembunyiDenganLimaLangkah(): void
+    {
+        $dom = $this->halamanProses();
+
+        $langkah = "//section[@id='langkah']";
+        $this->assertTrue($dom->query($langkah)->item(0)->hasAttribute('hidden'));
+        $this->assertSame('Proses berjalan', $this->teks($dom, "$langkah//h2"));
+        $this->assertSame(
+            ['Validasi data', 'Normalisasi Min-Max', 'Iterasi K-Means', 'Hitung Silhouette', 'Simpan hasil dan perbarui peta'],
+            $this->semuaTeks($dom, "$langkah//ol/li")
+        );
+        $this->assertSame(['menunggu'], array_unique(array_map(fn ($li) => $li->getAttribute('data-keadaan'), iterator_to_array($dom->query("$langkah//ol/li")))));
+
+        $kartu = "//main//aside//section[@id='kartu-berjalan']";
+        $this->assertTrue($dom->query($kartu)->item(0)->hasAttribute('hidden'));
+        $this->assertSame('Berjalan', $this->teks($dom, "$kartu//span[contains(@class, 'badge')]"));
+        $this->assertSame('Sedang diproses', $this->teks($dom, "$kartu//b"));
+        $this->assertSame(
+            'Jangan menutup halaman ini. Peta publik tetap menampilkan hasil sebelumnya sampai proses selesai.',
+            $this->teks($dom, "$kartu//p")
+        );
+    }
+
+    public function testHalamanMemuatIdProsesTerakhirDanSkrip(): void
+    {
+        $this->sisipProses('2026-11-30 09:42:00', 'berhasil', 0.5);
+
+        $dom = $this->halamanProses();
+
+        $this->assertSame('1', $dom->query("//div[@id='proses']")->item(0)->getAttribute('data-terakhir'));
+        $this->assertSame(1, $this->jumlah($dom, "//script[@src='/assets/js/proses.js']"));
+    }
+
+    public function testIdProsesTerakhirNolBilaKosong(): void
+    {
+        $this->assertSame('0', $this->halamanProses()->query("//div[@id='proses']")->item(0)->getAttribute('data-terakhir'));
+    }
 }

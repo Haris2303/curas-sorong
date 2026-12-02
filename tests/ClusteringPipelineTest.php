@@ -255,4 +255,86 @@ class ClusteringPipelineTest extends TestCase
 
         $this->assertSame('Jumlah bulan data 2026 valid (8 sampai 10 bulan)', $this->itemPrasyarat()[2]['teks']);
     }
+
+    public function testBerhasilMencatatLangkahLimaDanTidakAdaBerjalanTersisa(): void
+    {
+        $hasil = $this->jalankan();
+
+        $this->assertSame(5, (int) $this->nilai('SELECT langkah FROM proses_clustering WHERE id = ' . (int) $hasil['proses_id']));
+        $this->assertSame(0, (int) $this->nilai("SELECT COUNT(*) FROM proses_clustering WHERE status = 'berjalan'"));
+        $this->assertSame(1, (int) $this->nilai('SELECT COUNT(*) FROM proses_clustering'));
+    }
+
+    public function testGagalValidasiBerhentiDiLangkahSatu(): void
+    {
+        $this->pdo->exec('DELETE FROM rekap_curas');
+
+        $hasil = $this->jalankan();
+
+        $this->assertSame(1, (int) $this->nilai('SELECT langkah FROM proses_clustering WHERE id = ' . (int) $hasil['proses_id']));
+    }
+
+    public function testHitungMelaporkanLangkahDuaSampaiEmpat(): void
+    {
+        $dilapor = [];
+        ClusteringPipeline::hitung(ClusteringPipeline::ambilData($this->pdo), 42, 3, function (int $langkah) use (&$dilapor) {
+            $dilapor[] = $langkah;
+        });
+
+        $this->assertSame([2, 3, 4], $dilapor);
+    }
+
+    public function testBaruSampaiLangkahLimaBilaPenyimpananGagal(): void
+    {
+        $this->pdo->exec(
+            "CREATE TRIGGER tolak_hasil BEFORE INSERT ON hasil_clustering
+             FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'gagal uji'"
+        );
+
+        try {
+            $hasil = $this->jalankan();
+        } finally {
+            $this->pdo->exec('DROP TRIGGER tolak_hasil');
+        }
+
+        $baris = $this->pdo->query('SELECT status, langkah FROM proses_clustering WHERE id = ' . (int) $hasil['proses_id'])->fetch();
+        $this->assertSame(['gagal', 5], [$baris['status'], (int) $baris['langkah']]);
+    }
+
+    public function testProsesLainSedangBerjalanDitolak(): void
+    {
+        $lama = $this->jalankan();
+        $penahan = Database::buka(self::$cfg);
+        $penahan->query("SELECT GET_LOCK('curas_proses', 0)")->fetchColumn();
+
+        $hasil = $this->jalankan();
+
+        $this->assertSame('sibuk', $hasil['status']);
+        $this->assertSame(1, (int) $this->nilai('SELECT COUNT(*) FROM proses_clustering'));
+        $this->assertSame((int) $lama['proses_id'], (int) $this->nilai('SELECT id FROM proses_clustering WHERE is_aktif = 1'));
+    }
+
+    public function testKunciDilepasSetelahSelesai(): void
+    {
+        $this->jalankan();
+        $lain = Database::buka(self::$cfg);
+
+        $this->assertSame(1, (int) $lain->query("SELECT GET_LOCK('curas_proses', 0)")->fetchColumn());
+    }
+
+    public function testBarisBerjalanYangMacetDitandaiGagal(): void
+    {
+        $this->pdo->exec(
+            "INSERT INTO proses_clustering (admin_id, k, seed, status, langkah, is_aktif, mulai) VALUES ({$this->adminId}, 3, 42, 'berjalan', 3, 0, '2026-01-01 00:00:00')"
+        );
+        $macet = (int) $this->pdo->lastInsertId();
+
+        $hasil = $this->jalankan();
+
+        $this->assertSame('berhasil', $hasil['status']);
+        $baris = $this->pdo->query("SELECT status, pesan_error, selesai FROM proses_clustering WHERE id = $macet")->fetch();
+        $this->assertSame('gagal', $baris['status']);
+        $this->assertStringContainsString('terhenti', $baris['pesan_error']);
+        $this->assertNotNull($baris['selesai']);
+    }
 }

@@ -12,4 +12,13 @@ class Proses
 
         return $query->fetchAll();
     }
+
+    public static function terakhir(): ?array
+    {
+        $baris = Database::koneksi()->query(
+            'SELECT id, status, langkah, pesan_error FROM proses_clustering ORDER BY id DESC LIMIT 1'
+        )->fetch();
+
+        return $baris ?: null;
+    }
 }

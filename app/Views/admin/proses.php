@@ -2,9 +2,24 @@
 $ikonStatus = ['ok' => 'centang', 'peringatan' => 'peringatan', 'galat' => 'peringatan'];
 $namaStatus = ['berhasil' => 'Berhasil', 'gagal' => 'Gagal', 'berjalan' => 'Berjalan'];
 $kelasStatus = ['berhasil' => 'berhasil', 'gagal' => 'gagal', 'berjalan' => 'info'];
+$ringkas = ['K = ' . $parameter['Jumlah cluster (K)'], 'Seed ' . $parameter['Seed acak'], $parameter['Normalisasi'], "$jumlahKelurahan kelurahan"];
 ?>
-<div class="dua-kolom">
+<div class="dua-kolom" id="proses" data-terakhir="<?= (int) $terakhir ?>">
 <div class="kolom-utama">
+    <section class="kartu" id="langkah" hidden>
+        <div class="kartu-judul">
+            <h2>Proses berjalan</h2>
+            <p id="mulai-proses">Estimasi selesai kurang dari satu menit</p>
+        </div>
+        <ol class="langkah">
+            <?php foreach ($langkah as $nama): ?>
+                <li data-keadaan="menunggu">
+                    <span class="langkah-tanda"><?= ikon('centang', 16) ?></span>
+                    <span class="langkah-nama"><?= e($nama) ?></span>
+                </li>
+            <?php endforeach ?>
+        </ol>
+    </section>
     <section class="kartu" id="prasyarat">
         <div class="kartu-judul">
             <h2>Prasyarat data</h2>
@@ -65,7 +80,7 @@ $kelasStatus = ['berhasil' => 'berhasil', 'gagal' => 'gagal', 'berjalan' => 'inf
     </section>
 </div>
 <aside>
-    <section class="kartu">
+    <section class="kartu" id="kartu-siap">
         <div class="status-proses">
             <span class="badge badge-<?= $siap ? 'berhasil' : 'gagal' ?>"><?= $siap ? 'Siap' : 'Belum siap' ?></span>
             <b><?= $siap ? 'Siap dijalankan' : 'Belum dapat dijalankan' ?></b>
@@ -73,7 +88,24 @@ $kelasStatus = ['berhasil' => 'berhasil', 'gagal' => 'gagal', 'berjalan' => 'inf
         <p><?= $siap
             ? 'Semua prasyarat terpenuhi. Proses memakan waktu sekitar satu menit dan memperbarui peta publik.'
             : 'Lengkapi data yang ditandai pada daftar prasyarat, lalu muat ulang halaman ini.' ?></p>
-        <button type="button" class="tombol tombol-primer tombol-lebar"<?= $siap ? '' : ' disabled' ?>>Jalankan K-Means</button>
+        <button type="button" class="tombol tombol-primer tombol-lebar"<?= $siap ? ' data-dialog-buka="konfirmasi"' : ' disabled' ?>><?= ikon('putar', 18) ?>Jalankan K-Means</button>
+    </section>
+    <section class="kartu" id="kartu-berjalan" hidden>
+        <div class="status-proses">
+            <span class="badge badge-info">Berjalan</span>
+            <b>Sedang diproses</b>
+        </div>
+        <p>Jangan menutup halaman ini. Peta publik tetap menampilkan hasil sebelumnya sampai proses selesai.</p>
+        <span class="memproses" role="status"><span class="putar" aria-hidden="true"></span>Memproses…</span>
     </section>
 </aside>
 </div>
+<?= render('components/dialog', [
+    'id' => 'konfirmasi',
+    'jenis' => 'info',
+    'judul' => 'Jalankan K-Means sekarang?',
+    'pesan' => 'Hasil pengelompokan baru akan menggantikan hasil sebelumnya dan langsung tampil di peta publik.',
+    'label' => 'Jalankan',
+    'badan' => '<ul class="ringkas-dialog">' . implode('', array_map(fn ($teks) => '<li>' . e($teks) . '</li>', $ringkas)) . '</ul>',
+]) ?>
+<script type="module" src="/assets/js/proses.js"></script>

@@ -48,6 +48,7 @@ CREATE TABLE proses_clustering (
   wcss DECIMAL(12,6) NULL,
   iterasi SMALLINT NULL,
   status ENUM('berjalan','berhasil','gagal') NOT NULL,
+  langkah TINYINT NOT NULL DEFAULT 0,           -- langkah terakhir yang dicapai, 1 sampai 5
   pesan_error VARCHAR(255) NULL,
   elbow_json TEXT NULL,                         -- {"1":..,"2":..,...,"6":..}
   centroid_json TEXT NULL,                      -- centroid ternormalisasi + kategori

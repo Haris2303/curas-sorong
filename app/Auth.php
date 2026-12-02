@@ -4,6 +4,9 @@ class Auth
 {
     public const BATAS_SESI = 1800;
 
+    // jalur yang dipanggil fetch dan membutuhkan balasan JSON saat sesi habis
+    private const JALUR_JSON = ['/admin/sesi', '/admin/proses/status', '/admin/proses/jalankan'];
+
     // hash tiruan agar waktu respons sama walaupun username tidak ada
     private const HASH_TIRUAN = '$2y$10$5OWVIkwixgyZ.6VnzCqvX.jpILK3oTepBywRKd50nuY.dC.cVL3x.';
 
@@ -63,7 +66,7 @@ class Auth
             self::logout();
         }
         if (!self::sudahLogin()) {
-            if ($path === '/admin/sesi') {
+            if (in_array($path, self::JALUR_JSON, true)) {
                 return Response::json(['sisa' => 0], 401);
             }
             return Response::alihkan($habis ? '/admin/login?sesi=habis' : '/admin/login');

@@ -72,9 +72,9 @@ function alamat(string $dasar, array $kueri): string
     return $dasar . ($kueri ? '?' . http_build_query($kueri) : '');
 }
 
-function simpanToast(string $judul, string $pesan): void
+function simpanToast(string $judul, string $pesan, string $jenis = 'sukses'): void
 {
-    $_SESSION['toast'] = ['jenis' => 'sukses', 'judul' => $judul, 'pesan' => $pesan];
+    $_SESSION['toast'] = ['jenis' => $jenis, 'judul' => $judul, 'pesan' => $pesan];
 }
 
 // toast hanya tampil sekali

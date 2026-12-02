@@ -4,6 +4,8 @@ class ClusteringPipeline
 {
     public const K = 3;
     public const SEED = 42;
+    public const LANGKAH = ['Validasi data', 'Normalisasi Min-Max', 'Iterasi K-Means', 'Hitung Silhouette', 'Simpan hasil dan perbarui peta'];
+    private const KUNCI = 'curas_proses';
     private const TAHUN = [2023, 2024, 2025, 2026];
 
     public static function prasyarat(PDO $pdo): array
@@ -11,10 +13,29 @@ class ClusteringPipeline
         return self::periksaData(self::ambilData($pdo));
     }
 
-    // hasil: status berhasil atau gagal; hasil aktif lama tidak berubah bila gagal
+    // hasil: status berhasil, gagal, atau sibuk; hasil aktif lama tidak berubah bila gagal
     public static function jalankan(PDO $pdo, int $adminId, int $seed = self::SEED): array
     {
-        $mulai = date('Y-m-d H:i:s');
+        if (!$pdo->query("SELECT GET_LOCK('" . self::KUNCI . "', 0)")->fetchColumn()) {
+            return ['status' => 'sibuk', 'proses_id' => 0, 'pesan' => 'Proses lain sedang berjalan.'];
+        }
+
+        try {
+            return self::jalankanTerkunci($pdo, $adminId, $seed);
+        } finally {
+            $pdo->query("SELECT RELEASE_LOCK('" . self::KUNCI . "')")->fetchColumn();
+        }
+    }
+
+    private static function jalankanTerkunci(PDO $pdo, int $adminId, int $seed): array
+    {
+        // kunci dipegang, jadi baris berjalan yang tersisa pasti macet
+        $pdo->prepare("UPDATE proses_clustering SET status = 'gagal', pesan_error = ?, selesai = ? WHERE status = 'berjalan'")
+            ->execute(['Proses terhenti sebelum selesai', date('Y-m-d H:i:s')]);
+        $pdo->prepare("INSERT INTO proses_clustering (admin_id, k, seed, status, langkah, is_aktif, mulai) VALUES (?, ?, ?, 'berjalan', 1, 0, ?)")
+            ->execute([$adminId, self::K, $seed, date('Y-m-d H:i:s')]);
+        $id = (int) $pdo->lastInsertId();
+        $tandai = fn (int $langkah) => $pdo->prepare('UPDATE proses_clustering SET langkah = ? WHERE id = ?')->execute([$langkah, $id]);
 
         try {
             $data = self::ambilData($pdo);
@@ -23,7 +44,9 @@ class ClusteringPipeline
                 throw new RuntimeException(implode('; ', $galat));
             }
 
-            $id = self::simpan($pdo, $adminId, $seed, $mulai, self::hitung($data, $seed));
+            $hasil = self::hitung($data, $seed, self::K, $tandai);
+            $tandai(5);
+            self::simpan($pdo, $id, $hasil);
 
             return ['status' => 'berhasil', 'proses_id' => $id, 'pesan' => ''];
         } catch (Throwable $e) {
@@ -31,7 +54,7 @@ class ClusteringPipeline
                 $pdo->rollBack();
             }
 
-            return self::catatGagal($pdo, $adminId, $seed, $mulai, $e->getMessage());
+            return self::catatGagal($pdo, $id, $e->getMessage());
         }
     }
 
@@ -164,8 +187,11 @@ class ClusteringPipeline
         return count($nama) > 3 ? "$tampil, dan lainnya" : $tampil;
     }
 
-    public static function hitung(array $data, int $seed, int $k = self::K): array
+    // $tandai(langkah) dipanggil di awal langkah 2, 3, dan 4
+    public static function hitung(array $data, int $seed, int $k = self::K, ?callable $tandai = null): array
     {
+        $tandai ??= fn (int $langkah) => null;
+        $tandai(2);
         $mentah = [];
         foreach ($data['kelurahan'] as $id => $kel) {
             $rekap = $data['rekap'][$id];
@@ -179,38 +205,37 @@ class ClusteringPipeline
 
         $id = array_keys($mentah);
         $norm = MinMaxNormalizer::minMax(array_values($mentah));
+        $tandai(3);
         $km = KMeans::jalankan($norm, $k, $seed);
+        $elbow = Elbow::hitung($norm, $seed);
+        $tandai(4);
 
         return [
             'id' => $id,
             'mentah' => array_values($mentah),
             'norm' => $norm,
             'km' => $km,
-            'elbow' => Elbow::hitung($norm, $seed),
+            'elbow' => $elbow,
             'sil' => Silhouette::hitung($norm, $km['label']),
         ];
     }
 
-    private static function simpan(PDO $pdo, int $adminId, int $seed, string $mulai, array $h): int
+    private static function simpan(PDO $pdo, int $prosesId, array $h): void
     {
         $pdo->beginTransaction();
 
         $pdo->exec('UPDATE proses_clustering SET is_aktif = 0 WHERE is_aktif = 1');
         $pdo->prepare(
-            "INSERT INTO proses_clustering
-             (admin_id, k, seed, silhouette, wcss, iterasi, status, elbow_json, centroid_json, silhouette_cluster_json, is_aktif, mulai, selesai)
-             VALUES (?, ?, ?, ?, ?, ?, 'berhasil', ?, ?, ?, 1, ?, ?)"
+            "UPDATE proses_clustering SET status = 'berhasil', silhouette = ?, wcss = ?, iterasi = ?, elbow_json = ?,
+             centroid_json = ?, silhouette_cluster_json = ?, is_aktif = 1, selesai = ? WHERE id = ?"
         )->execute([
-            $adminId, self::K, $seed, $h['sil']['rata'], $h['elbow'][self::K], $h['km']['iterasi'],
+            $h['sil']['rata'], $h['elbow'][self::K], $h['km']['iterasi'],
             json_encode($h['elbow']), json_encode(self::infoCentroid($h)),
-            json_encode($h['sil']['cluster'], JSON_FORCE_OBJECT), $mulai, date('Y-m-d H:i:s'),
+            json_encode($h['sil']['cluster'], JSON_FORCE_OBJECT), date('Y-m-d H:i:s'), $prosesId,
         ]);
-        $prosesId = (int) $pdo->lastInsertId();
 
         self::simpanHasil($pdo, $prosesId, $h);
         $pdo->commit();
-
-        return $prosesId;
     }
 
     private static function infoCentroid(array $h): array
@@ -247,14 +272,12 @@ class ClusteringPipeline
         )->execute($isian);
     }
 
-    private static function catatGagal(PDO $pdo, int $adminId, int $seed, string $mulai, string $pesan): array
+    private static function catatGagal(PDO $pdo, int $prosesId, string $pesan): array
     {
         $pesan = mb_substr($pesan, 0, 255);
-        $pdo->prepare(
-            "INSERT INTO proses_clustering (admin_id, k, seed, status, pesan_error, is_aktif, mulai, selesai)
-             VALUES (?, ?, ?, 'gagal', ?, 0, ?, ?)"
-        )->execute([$adminId, self::K, $seed, $pesan, $mulai, date('Y-m-d H:i:s')]);
+        $pdo->prepare("UPDATE proses_clustering SET status = 'gagal', pesan_error = ?, selesai = ? WHERE id = ?")
+            ->execute([$pesan, date('Y-m-d H:i:s'), $prosesId]);
 
-        return ['status' => 'gagal', 'proses_id' => (int) $pdo->lastInsertId(), 'pesan' => $pesan];
+        return ['status' => 'gagal', 'proses_id' => $prosesId, 'pesan' => $pesan];
     }
 }

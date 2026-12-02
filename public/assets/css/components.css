@@ -959,3 +959,108 @@
 .status-proses b {
     font: var(--type-title-small);
 }
+
+/* ringkasan di dialog konfirmasi */
+.ringkas-dialog {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ringkas-dialog li {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 11px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: var(--text-secondary);
+    font: var(--type-label);
+}
+
+/* langkah proses */
+.langkah {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.langkah li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font: var(--type-body);
+}
+
+.langkah-tanda {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 2px solid var(--border-strong);
+    border-radius: 50%;
+    color: transparent;
+}
+
+.langkah li[data-keadaan="menunggu"] .langkah-nama {
+    color: var(--text-secondary);
+}
+
+.langkah li[data-keadaan="jalan"] .langkah-tanda {
+    border-color: var(--primary);
+    border-top-color: transparent;
+    animation: putar 0.9s linear infinite;
+}
+
+.langkah li[data-keadaan="jalan"] .langkah-nama {
+    font-weight: 500;
+}
+
+.langkah li[data-keadaan="selesai"] .langkah-tanda {
+    border-color: var(--success);
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+.langkah li[data-keadaan="gagal"] .langkah-tanda {
+    border-color: var(--error);
+    background: var(--error-bg);
+}
+
+.memproses {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--text-secondary);
+    font: var(--type-body);
+}
+
+.putar {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--primary);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: putar 0.9s linear infinite;
+}
+
+@keyframes putar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .putar,
+    .langkah li[data-keadaan="jalan"] .langkah-tanda {
+        animation: none;
+    }
+}
