@@ -6,6 +6,14 @@ const panelIsi = document.querySelector('#panel-isi');
 const badge = document.querySelector('#panel-badge');
 const barKasus = document.querySelector('#panel-bar');
 const catatan = document.querySelector('#panel-catatan');
+const sheet = document.querySelector('#panel-peta');
+const daftarKategori = document.querySelector('#daftar-kategori');
+
+// di ponsel panel hanya tampil sebagai bottom sheet bila ada isi
+function aturSheet() {
+    sheet.classList.toggle('ada-pilihan', !panelIsi.hidden);
+    sheet.classList.toggle('terbuka', !panelIsi.hidden || !daftarKategori.hidden);
+}
 
 function angka(nilai, desimal = 0) {
     return nilai.toLocaleString('id-ID', { minimumFractionDigits: desimal, maximumFractionDigits: desimal });
@@ -47,11 +55,13 @@ export function tampilkanKelurahan(properti) {
 
     panelKosong.hidden = true;
     panelIsi.hidden = false;
+    aturSheet();
 }
 
 export function kosongkanPanel() {
     panelIsi.hidden = true;
     panelKosong.hidden = false;
+    aturSheet();
 }
 
 function totalKasus(properti) {
@@ -95,12 +105,14 @@ export function tampilkanDaftar(kategori, daftarProperti) {
     document.querySelector('#daftar-isi').replaceChildren(...urut.map((p, i) => buatBaris(p, i + 1)));
 
     document.querySelector('#ringkasan').hidden = true;
-    document.querySelector('#daftar-kategori').hidden = false;
+    daftarKategori.hidden = false;
+    aturSheet();
 }
 
 export function sembunyikanDaftar() {
-    document.querySelector('#daftar-kategori').hidden = true;
+    daftarKategori.hidden = true;
     document.querySelector('#ringkasan').hidden = false;
+    aturSheet();
 }
 
 export function isiRingkasan(ringkasan, adaHasil) {

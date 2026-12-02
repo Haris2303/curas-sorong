@@ -204,6 +204,26 @@ class BerandaPetaTest extends TestCase
         $this->assertSame('Belum ada data tingkat kerawanan', $this->teks($dom, "//div[@id='legenda-kosong']"));
     }
 
+    public function testPencarianPunyaTombolTutupUntukLayarPenuhPonsel(): void
+    {
+        [$dom] = $this->buka();
+
+        $tombol = $dom->query("//header//div[@class='cari-baris']/button[contains(@class, 'cari-tutup')]")->item(0);
+        $this->assertSame('button', $tombol->getAttribute('type'));
+        $this->assertSame('Tutup pencarian', $tombol->getAttribute('aria-label'));
+        $this->assertSame(1, $this->jumlah($dom, "//header//div[@class='cari-baris']/label[@class='cari']//input[@type='search']"));
+    }
+
+    public function testPanelAdalahBottomSheetDiPonsel(): void
+    {
+        [$dom] = $this->buka();
+
+        $this->assertSame(1, $this->jumlah($dom, "//aside[@id='panel-peta']/span[@class='sheet-pegangan']"));
+        $css = file_get_contents(__DIR__ . '/../public/assets/css/peta.css');
+        $this->assertStringContainsString('@media (max-width: 639px)', $css);
+        $this->assertStringContainsString('.panel-peta:not(.terbuka)', $css);
+    }
+
     public function testModulFilterAdaDanDipakaiPeta(): void
     {
         $this->assertFileExists(__DIR__ . '/../public/assets/js/filter-peta.js');

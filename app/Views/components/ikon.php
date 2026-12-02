@@ -16,6 +16,7 @@ $bentuk = [
     'pin' => '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
     'putar' => '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>',
     'tambah' => '<path d="M12 5v14M5 12h14"/>',
+    'tutup' => '<path d="M6 6l12 12M18 6 6 18"/>',
     'ubah' => '<path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/>',
 ];
 ?>

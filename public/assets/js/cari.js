@@ -8,6 +8,8 @@ const daftar = document.querySelector('#cari-daftar');
 const kosong = document.querySelector('#cari-kosong');
 const jumlah = document.querySelector('#cari-jumlah');
 const ikonPin = document.querySelector('#cari-ikon-pin');
+const tombolTutup = document.querySelector('.cari-tutup');
+const PONSEL = matchMedia('(max-width: 639px)');
 
 let opsi = [];
 let aktif = -1;
@@ -27,6 +29,16 @@ function tutup() {
     aktif = -1;
 }
 
+function masukLayarPenuh() {
+    if (PONSEL.matches) {
+        document.body.classList.add('cari-penuh');
+    }
+}
+
+function keluarLayarPenuh() {
+    document.body.classList.remove('cari-penuh');
+}
+
 function aktifkan(indeks) {
     aktif = indeks;
     daftar.querySelectorAll('[role="option"]').forEach((el, i) => {
@@ -41,6 +53,8 @@ function aktifkan(indeks) {
 function pilih(data) {
     input.value = data.nama;
     tutup();
+    keluarLayarPenuh();
+    input.blur();
     document.dispatchEvent(new CustomEvent('kelurahan:pilih', { detail: { nama: data.nama, distrik: data.distrik } }));
 }
 
@@ -112,7 +126,12 @@ input.addEventListener('input', () => {
     timer = setTimeout(() => cari(kata), JEDA);
 });
 
-input.addEventListener('focus', () => terakhir && input.value.trim() && tampilkan(terakhir));
+input.addEventListener('focus', () => {
+    masukLayarPenuh();
+    if (terakhir && input.value.trim()) {
+        tampilkan(terakhir);
+    }
+});
 
 input.addEventListener('keydown', (e) => {
     const terbuka = !panel.hidden && opsi.length > 0;
@@ -126,13 +145,20 @@ input.addEventListener('keydown', (e) => {
     } else if (e.key === 'Enter' && terbuka) {
         e.preventDefault();
         pilih(opsi[aktif >= 0 ? aktif : 0]);
-    } else if (e.key === 'Escape' && !panel.hidden) {
+    } else if (e.key === 'Escape' && (!panel.hidden || document.body.classList.contains('cari-penuh'))) {
         e.preventDefault();
         e.stopPropagation();
         tutup();
+        keluarLayarPenuh();
     }
 });
 
 input.form.addEventListener('submit', (e) => e.preventDefault());
 document.addEventListener('click', (e) => !wadah.contains(e.target) && tutup());
-wadah.addEventListener('focusout', (e) => !wadah.contains(e.relatedTarget) && tutup());
+// di layar penuh, menyentuh area kosong tidak boleh menutup pencarian
+wadah.addEventListener('focusout', (e) => !wadah.contains(e.relatedTarget) && !document.body.classList.contains('cari-penuh') && tutup());
+tombolTutup.addEventListener('click', () => {
+    tutup();
+    keluarLayarPenuh();
+    input.blur();
+});

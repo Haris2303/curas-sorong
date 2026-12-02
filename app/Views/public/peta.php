@@ -29,7 +29,8 @@
         <span class="legenda-catatan">Berdasarkan riwayat kasus <?= e($rentang) ?>, bukan prediksi kejadian.</span>
     </div>
 </section>
-<aside class="panel-peta" aria-label="Detail kelurahan">
+<aside id="panel-peta" class="panel-peta" aria-label="Detail kelurahan">
+    <span class="sheet-pegangan" aria-hidden="true"></span>
     <section class="kartu panel-kartu" id="panel" aria-live="polite">
         <span class="panel-label">Kelurahan terpilih</span>
         <p id="panel-kosong" class="panel-hint">Klik salah satu kelurahan pada peta untuk melihat tingkat kerawanan dan jumlah kasus per tahun.</p>

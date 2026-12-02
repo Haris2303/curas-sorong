@@ -10,11 +10,14 @@ $contoh = ($contohCari ?? null) ? ', misalnya ' . $contohCari : '';
         <?= render('components/merek', ['sub' => true]) ?>
         <form class="header-cari" action="/" method="get" role="search">
             <div class="cari-wadah">
-                <label class="cari">
-                    <?= ikon('cari') ?>
-                    <input type="search" name="q" value="<?= e($q ?? '') ?>" placeholder="Cari kelurahan<?= e($contoh) ?>" aria-label="Cari kelurahan" autocomplete="off"
-                        role="combobox" aria-expanded="false" aria-controls="cari-daftar" aria-autocomplete="list">
-                </label>
+                <div class="cari-baris">
+                    <label class="cari">
+                        <?= ikon('cari') ?>
+                        <input type="search" name="q" value="<?= e($q ?? '') ?>" placeholder="Cari kelurahan<?= e($contoh) ?>" aria-label="Cari kelurahan" autocomplete="off"
+                            role="combobox" aria-expanded="false" aria-controls="cari-daftar" aria-autocomplete="list">
+                    </label>
+                    <button type="button" class="tombol-ikon cari-tutup" aria-label="Tutup pencarian"><?= ikon('tutup') ?></button>
+                </div>
                 <template id="cari-ikon-pin"><?= ikon('pin') ?></template>
                 <div id="cari-panel" class="kaca cari-panel" hidden>
                     <span id="cari-jumlah" class="cari-jumlah"></span>

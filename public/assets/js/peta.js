@@ -11,6 +11,8 @@ const TANPA_HASIL = token('--tanpa-hasil');
 const GARIS = token('--background');
 const GARIS_TERPILIH = token('--text-primary');
 const OPASITAS_REDUP = 0.18;
+const PONSEL = matchMedia('(max-width: 639px)');
+const sheet = document.querySelector('#panel-peta');
 
 let peta;
 let lapisan;
@@ -51,6 +53,9 @@ function terapkanFilter(kategori, data) {
     } else {
         sembunyikanDaftar();
     }
+    if (PONSEL.matches) {
+        peta.fitBounds(lapisan.getBounds(), { paddingTopLeft: [24, 24], paddingBottomRight: [24, ruangSheet() + 24] });
+    }
 }
 
 function tampilkanBelumAdaHasil() {
@@ -70,6 +75,19 @@ function lepasPilihan() {
     kosongkanPanel();
 }
 
+// tinggi peta yang tertutup bottom sheet (hanya di ponsel)
+function ruangSheet() {
+    return PONSEL.matches ? sheet.offsetHeight : 0;
+}
+
+function geserDariSheet(layer) {
+    const terlihat = peta.getSize().y - ruangSheet();
+    const titik = peta.latLngToContainerPoint(layer.getBounds().getCenter());
+    if (ruangSheet() && titik.y > terlihat - 40) {
+        peta.panBy([0, titik.y - terlihat / 2]);
+    }
+}
+
 function pilih(layer) {
     if (layer === terpilih) {
         return;
@@ -79,6 +97,7 @@ function pilih(layer) {
     gayaTerpilih(layer);
     layer.bindTooltip(layer.feature.properties.nama, { permanent: true, direction: 'center', className: 'label-terpilih' }).openTooltip();
     tampilkanKelurahan(layer.feature.properties);
+    geserDariSheet(layer);
 }
 
 function tampilkanSebentar(pesan) {
@@ -93,7 +112,7 @@ function pilihDariCari({ nama, distrik }) {
         return;
     }
     pilih(layer);
-    peta.fitBounds(layer.getBounds(), { maxZoom: 15, padding: [80, 80] });
+    peta.fitBounds(layer.getBounds(), { maxZoom: 15, paddingTopLeft: [80, 80], paddingBottomRight: [80, Math.max(80, ruangSheet() + 24)] });
 }
 
 function bisaDiakses(layer) {
