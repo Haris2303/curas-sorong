@@ -75,3 +75,4 @@
 - 7: Banner dashboard mengikuti proses terakhir (gagal tetap tampil), sedangkan KPI, Elbow, kategori, peta, dan tabel memakai hasil aktif. KPI Variabel dihitung dari jumlah tahun pada rekap, bukan angka tetap.
 - 8: /api/peta memakai ETag dengan Cache-Control no-cache (selalu divalidasi, 304 bila sama) plus gzip, supaya hasil proses baru langsung tampil di peta publik. Peta tanpa tile (offline); poligon tanpa hasil abu-abu.
 - 8: Bar kasus pada panel kelurahan diskalakan terhadap nilai terbesar kelurahan itu (bukan global) agar bentuknya terbaca; angka selalu tampil. Poligon bisa difokus keyboard (Enter/Spasi memilih, Esc melepas).
+- 8: Pencarian hanya mencocokkan nama kelurahan (bukan distrik). Kelurahan tanpa batas wilayah tetap bisa dicari, tetapi saat dipilih peta menampilkan pesan bahwa batasnya belum tersedia.
