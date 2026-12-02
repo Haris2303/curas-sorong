@@ -46,7 +46,7 @@ Centang `[x]` hanya jika kriteria "Selesai bila" terpenuhi. Detail teknis: `docs
 - [ ] Transaksi dan rollback. **Selesai bila**: sengaja mengosongkan satu data menghasilkan `ProsesGagal` dan peta publik tidak berubah.
 
 ### Fase 7. Hasil dan Dashboard admin
-- [ ] Halaman `Hasil`: KPI, Elbow SVG dari `elbow_json`, Silhouette per cluster, centroid, tabel per kelurahan dengan filter kategori, peta kecil.
+- [x] Halaman `Hasil`: KPI, Elbow SVG dari `elbow_json`, Silhouette per cluster, centroid, tabel per kelurahan dengan filter kategori, peta kecil.
 - [ ] `Dashboard`: KPI, banner proses terakhir, bar tahunan, pratinjau peta, tabel ringkas, tombol Jalankan K-Means.
 - [ ] **Selesai bila**: semua angka berasal dari basis data dan berubah saat proses dijalankan ulang.
 
