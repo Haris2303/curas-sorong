@@ -159,6 +159,12 @@ class KMeansTest extends TestCase
         $this->assertSame(['Tinggi', 'Rendah', 'Sedang'], KMeans::kategori($pusat));
     }
 
+    public function testKategoriHanyaUntukTigaCluster(): void
+    {
+        $this->assertNull(KMeans::jalankan(self::DATA, 2, 42)['kategori']);
+        $this->assertNull(KMeans::jalankan(self::DATA, 4, 42)['kategori']);
+    }
+
     public function testKLebihBesarDariDataDitolak(): void
     {
         $this->expectException(InvalidArgumentException::class);

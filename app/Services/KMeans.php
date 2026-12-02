@@ -108,7 +108,7 @@ class KMeans
             'label' => $label,
             'pusat' => $pusat,
             'iterasi' => $iterasi,
-            'kategori' => self::kategori($pusat),
+            'kategori' => count($pusat) === 3 ? self::kategori($pusat) : null,
         ];
     }
 
