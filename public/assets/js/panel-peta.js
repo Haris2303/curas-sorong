@@ -54,6 +54,55 @@ export function kosongkanPanel() {
     panelKosong.hidden = false;
 }
 
+function totalKasus(properti) {
+    return properti.kasus.reduce((jumlah, k) => jumlah + k.jumlah, 0);
+}
+
+function buatBaris(properti, urutan) {
+    const tombol = document.createElement('button');
+    tombol.type = 'button';
+    tombol.className = 'daftar-baris';
+    tombol.addEventListener('click', () => {
+        document.dispatchEvent(new CustomEvent('kelurahan:pilih', { detail: { nama: properti.nama, distrik: properti.distrik } }));
+    });
+    const no = document.createElement('span');
+    no.className = 'daftar-no';
+    no.textContent = urutan;
+    const nama = document.createElement('span');
+    nama.className = 'daftar-nama';
+    const judul = document.createElement('span');
+    judul.textContent = properti.nama;
+    const distrik = document.createElement('small');
+    distrik.textContent = properti.distrik;
+    nama.append(judul, distrik);
+    const jumlah = document.createElement('span');
+    jumlah.className = 'daftar-kasus';
+    jumlah.textContent = `${angka(totalKasus(properti))} kasus`;
+    tombol.append(no, nama, jumlah);
+
+    const item = document.createElement('li');
+    item.append(tombol);
+
+    return item;
+}
+
+export function tampilkanDaftar(kategori, daftarProperti) {
+    const urut = daftarProperti.filter((p) => p.kategori === kategori).sort((a, b) => totalKasus(b) - totalKasus(a) || a.nama.localeCompare(b.nama, 'id'));
+
+    document.querySelector('#daftar-titik').className = `titik titik-${kategori.toLowerCase()}`;
+    document.querySelector('#daftar-judul').textContent = `Kerawanan ${kategori.toLowerCase()}`;
+    document.querySelector('#daftar-sub').textContent = `${urut.length} kelurahan`;
+    document.querySelector('#daftar-isi').replaceChildren(...urut.map((p, i) => buatBaris(p, i + 1)));
+
+    document.querySelector('#ringkasan').hidden = true;
+    document.querySelector('#daftar-kategori').hidden = false;
+}
+
+export function sembunyikanDaftar() {
+    document.querySelector('#daftar-kategori').hidden = true;
+    document.querySelector('#ringkasan').hidden = false;
+}
+
 export function isiRingkasan(ringkasan, adaHasil) {
     document.querySelector('#ringkasan-judul').textContent = `Ringkasan ${ringkasan.total} kelurahan`;
     document.querySelectorAll('[data-jumlah]').forEach((el) => {

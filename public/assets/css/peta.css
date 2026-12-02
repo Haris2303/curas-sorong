@@ -5,6 +5,115 @@
     flex-wrap: wrap;
 }
 
+.chip-baris {
+    display: flex;
+    flex: 0 0 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+}
+
+.chip-baris .chip {
+    background: var(--surface);
+}
+
+.chip-baris .chip[aria-pressed="true"] {
+    background: var(--text-primary);
+}
+
+.chip-baris .chip:disabled {
+    background: var(--surface);
+}
+
+.belum-hasil {
+    position: absolute;
+    inset: 0;
+    z-index: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-5);
+    pointer-events: none;
+}
+
+.belum-hasil-kartu {
+    max-width: 420px;
+    padding: var(--space-5);
+    pointer-events: auto;
+}
+
+.daftar-kepala {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.daftar-judul {
+    flex: 1;
+    font: var(--type-title-medium);
+}
+
+.daftar-jumlah {
+    color: var(--text-secondary);
+    font: var(--type-body);
+}
+
+.daftar-isi {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.daftar-baris {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+    min-height: 56px;
+    padding: var(--space-2) 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-primary);
+    font: var(--type-body);
+    text-align: left;
+    cursor: pointer;
+}
+
+.daftar-baris:hover {
+    background: var(--surface);
+}
+
+.daftar-baris:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+}
+
+.daftar-no {
+    width: 24px;
+    color: var(--text-secondary);
+    font: var(--type-meta);
+}
+
+.daftar-nama {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.daftar-nama small {
+    color: var(--text-secondary);
+    font: var(--type-meta);
+}
+
+.daftar-kasus {
+    font: var(--type-body-strong);
+    font-variant-numeric: tabular-nums;
+}
+
 .peta-halaman {
     position: relative;
     flex: 999 1 520px;

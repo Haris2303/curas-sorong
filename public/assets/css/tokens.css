@@ -104,6 +104,7 @@
     --info-text: #0F2A6B;
 
     /* kategori kerawanan, hanya untuk peta, legenda, dan badge */
+    --tanpa-hasil: #D9DEE7;
     --rendah: #5BBE8A;
     --rendah-text: #0B3D26;
     --rendah-tint: rgba(91, 190, 138, 0.22);

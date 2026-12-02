@@ -1,4 +1,5 @@
-import { isiRingkasan, kosongkanPanel, tampilkanKelurahan } from './panel-peta.js';
+import { isiRingkasan, kosongkanPanel, sembunyikanDaftar, tampilkanDaftar, tampilkanKelurahan } from './panel-peta.js';
+import { pasangFilter } from './filter-peta.js';
 
 const wadah = document.querySelector('#peta');
 const status = document.querySelector('#peta-status');
@@ -6,13 +7,15 @@ const gaya = getComputedStyle(document.documentElement);
 const token = (nama) => gaya.getPropertyValue(nama).trim();
 
 const WARNA = { Tinggi: token('--tinggi'), Sedang: token('--sedang'), Rendah: token('--rendah') };
-const TANPA_HASIL = token('--border-strong');
+const TANPA_HASIL = token('--tanpa-hasil');
 const GARIS = token('--background');
 const GARIS_TERPILIH = token('--text-primary');
+const OPASITAS_REDUP = 0.18;
 
 let peta;
 let lapisan;
 let terpilih = null;
+let kategoriAktif = '';
 
 function tampilkanStatus(pesan) {
     status.textContent = pesan;
@@ -21,14 +24,40 @@ function tampilkanStatus(pesan) {
 
 function gayaWilayah(fitur) {
     const kategori = fitur.properties.kategori;
+    const redup = kategoriAktif && kategori !== kategoriAktif;
     return {
         color: GARIS,
         weight: 1.5,
         lineJoin: 'round',
         fillColor: WARNA[kategori] ?? TANPA_HASIL,
-        fillOpacity: kategori ? 0.9 : 1,
+        fillOpacity: redup ? OPASITAS_REDUP : kategori ? 0.9 : 1,
         bubblingMouseEvents: false,
     };
+}
+
+function gayaTerpilih(layer) {
+    layer.setStyle({ color: GARIS_TERPILIH, weight: 3 });
+    layer.bringToFront();
+}
+
+function terapkanFilter(kategori, data) {
+    kategoriAktif = kategori;
+    lapisan.setStyle(gayaWilayah);
+    if (terpilih) {
+        gayaTerpilih(terpilih);
+    }
+    if (kategori) {
+        tampilkanDaftar(kategori, data.features.map((f) => f.properties));
+    } else {
+        sembunyikanDaftar();
+    }
+}
+
+function tampilkanBelumAdaHasil() {
+    document.querySelector('#belum-ada-hasil').hidden = false;
+    document.querySelectorAll('#legenda .legenda-baris').forEach((baris) => {
+        baris.hidden = baris.id !== 'legenda-kosong';
+    });
 }
 
 function lepasPilihan() {
@@ -47,8 +76,7 @@ function pilih(layer) {
     }
     lepasPilihan();
     terpilih = layer;
-    layer.setStyle({ color: GARIS_TERPILIH, weight: 3 });
-    layer.bringToFront();
+    gayaTerpilih(layer);
     layer.bindTooltip(layer.feature.properties.nama, { permanent: true, direction: 'center', className: 'label-terpilih' }).openTooltip();
     tampilkanKelurahan(layer.feature.properties);
 }
@@ -112,6 +140,10 @@ async function muat() {
         const data = await respons.json();
         isiRingkasan(data.ringkasan, data.ada_hasil);
         gambarPeta(data);
+        pasangFilter(data.ringkasan, data.ada_hasil, (kategori) => terapkanFilter(kategori, data));
+        if (!data.ada_hasil) {
+            tampilkanBelumAdaHasil();
+        }
     } catch {
         tampilkanStatus('Peta tidak dapat dimuat. Muat ulang halaman.');
     }

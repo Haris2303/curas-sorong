@@ -1,9 +1,24 @@
 <div class="peta-susun">
+<nav id="filter-kategori" class="chip-baris" aria-label="Filter tingkat kerawanan">
+    <button type="button" class="chip" data-kategori="" aria-pressed="true">Semua<span data-chip-jumlah></span></button>
+    <?php foreach (['tinggi' => 'Tinggi', 'sedang' => 'Sedang', 'rendah' => 'Rendah'] as $kelas => $nama): ?>
+        <button type="button" class="chip" data-kategori="<?= e($nama) ?>" aria-pressed="false"><span class="titik titik-<?= $kelas ?>"></span><?= e($nama) ?><span data-chip-jumlah></span></button>
+    <?php endforeach ?>
+</nav>
 <section class="peta-halaman" aria-label="Peta tingkat kerawanan">
     <div id="peta" class="peta" data-sumber="/api/peta" role="region" aria-label="Peta choropleth tingkat kerawanan per kelurahan"></div>
     <p id="peta-status" class="peta-status" role="status" hidden></p>
+    <div id="belum-ada-hasil" class="belum-hasil" hidden>
+        <div role="status" class="kaca belum-hasil-kartu">
+            <?= render('components/empty-state', ['ikon' => 'database', 'judul' => 'Hasil pengelompokan belum tersedia', 'pesan' => 'Pengelola belum menjalankan K-Means, jadi tingkat kerawanan belum dapat ditampilkan. Silakan kembali beberapa saat lagi.']) ?>
+        </div>
+    </div>
     <div id="legenda" class="kaca legenda">
         <span class="legenda-judul">Tingkat kerawanan</span>
+        <div id="legenda-kosong" class="legenda-baris" hidden>
+            <span class="titik titik-kosong"></span>
+            <span>Belum ada data tingkat kerawanan</span>
+        </div>
         <?php foreach (['tinggi' => 'Tinggi', 'sedang' => 'Sedang', 'rendah' => 'Rendah'] as $kelas => $nama): ?>
             <div class="legenda-baris">
                 <span class="titik titik-<?= $kelas ?>"></span>
@@ -33,6 +48,15 @@
                 <small id="panel-catatan" class="panel-catatan" hidden></small>
             </div>
         </div>
+    </section>
+    <section class="kartu panel-kartu" id="daftar-kategori" hidden>
+        <div class="daftar-kepala">
+            <span id="daftar-titik" class="titik"></span>
+            <b id="daftar-judul" class="daftar-judul"></b>
+            <span id="daftar-sub" class="daftar-jumlah"></span>
+        </div>
+        <small class="panel-catatan">Kelurahan lain diredupkan di peta. Jumlah kasus mencakup seluruh tahun data.</small>
+        <ol id="daftar-isi" class="daftar-isi"></ol>
     </section>
     <section class="kartu panel-kartu" id="ringkasan">
         <span class="panel-sub" id="ringkasan-judul">Ringkasan kelurahan</span>

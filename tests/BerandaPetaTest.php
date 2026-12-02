@@ -175,4 +175,38 @@ class BerandaPetaTest extends TestCase
         $this->assertFileExists(__DIR__ . '/../public/assets/js/cari.js');
         $this->assertStringContainsString('/api/cari', file_get_contents(__DIR__ . '/../public/assets/js/cari.js'));
     }
+
+    public function testChipFilterKategoriDiAtasPeta(): void
+    {
+        [$dom] = $this->buka();
+
+        $chip = $dom->query("//div[@class='peta-susun']/nav[@id='filter-kategori']//button");
+        $this->assertSame(
+            ['', 'Tinggi', 'Sedang', 'Rendah'],
+            array_map(fn ($el) => $el->getAttribute('data-kategori'), iterator_to_array($chip))
+        );
+        $this->assertSame('true', $chip->item(0)->getAttribute('aria-pressed'));
+        $this->assertSame('false', $chip->item(1)->getAttribute('aria-pressed'));
+        $this->assertSame(4, $this->jumlah($dom, "//nav[@id='filter-kategori']//button/span[@data-chip-jumlah]"));
+    }
+
+    public function testDaftarKategoriDanKeadaanBelumAdaHasilAwalnyaTersembunyi(): void
+    {
+        [$dom] = $this->buka();
+
+        foreach (['daftar-kategori', 'belum-ada-hasil', 'legenda-kosong'] as $id) {
+            $this->assertTrue($dom->query("//*[@id='$id']")->item(0)->hasAttribute('hidden'), $id);
+        }
+        foreach (['daftar-judul', 'daftar-sub', 'daftar-isi'] as $id) {
+            $this->assertSame(1, $this->jumlah($dom, "//section[@id='daftar-kategori']//*[@id='$id']"), $id);
+        }
+        $this->assertSame('Hasil pengelompokan belum tersedia', $this->teks($dom, "//div[@id='belum-ada-hasil']//b"));
+        $this->assertSame('Belum ada data tingkat kerawanan', $this->teks($dom, "//div[@id='legenda-kosong']"));
+    }
+
+    public function testModulFilterAdaDanDipakaiPeta(): void
+    {
+        $this->assertFileExists(__DIR__ . '/../public/assets/js/filter-peta.js');
+        $this->assertStringContainsString("from './filter-peta.js'", file_get_contents(__DIR__ . '/../public/assets/js/peta.js'));
+    }
 }
