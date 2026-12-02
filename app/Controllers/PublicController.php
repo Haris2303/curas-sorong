@@ -48,6 +48,13 @@ class PublicController
 
     public function apiPeta(): Response
     {
+        $versi = Peta::versi();
+
+        return Response::jsonCache($versi, fn () => CachePeta::ambil($versi, fn () => json_encode($this->dataPeta())));
+    }
+
+    private function dataPeta(): array
+    {
         $aktif = Proses::aktif();
         $total = Rekap::totalPerTahun();
         $tahun = array_map(
@@ -56,7 +63,7 @@ class PublicController
             $total
         );
 
-        return Response::jsonCache(PetaPublik::susun(Peta::kelurahan($aktif['id'] ?? null), Peta::rekap(), $tahun, (bool) $aktif));
+        return PetaPublik::susun(Peta::kelurahan($aktif['id'] ?? null), Peta::rekap(), $tahun, (bool) $aktif);
     }
 
     public function apiCari(): Response

@@ -239,4 +239,73 @@ class ApiPetaTest extends TestCase
 
         $this->assertContains($status, [403, 404, 405]);
     }
+
+    private function berkasCache(): array
+    {
+        return glob(__DIR__ . '/../storage/cache/peta-*') ?: [];
+    }
+
+    private function kosongkanCache(): void
+    {
+        array_map('unlink', $this->berkasCache());
+    }
+
+    public function testRespons304TidakMembangunUlangPayload(): void
+    {
+        $this->isiGeometri(5);
+        [, , $kepala] = $this->peta();
+        $etag = $this->etag($kepala);
+        $this->kosongkanCache();
+
+        [$status] = $this->peta(["If-None-Match: $etag"]);
+
+        $this->assertSame(304, $status);
+        $this->assertSame([], $this->berkasCache());
+    }
+
+    public function testPayloadDisimpanDiCacheBerkasDanDipakaiUlang(): void
+    {
+        $this->isiGeometri(5);
+        $this->kosongkanCache();
+        [, $pertama] = $this->peta();
+
+        $berkas = $this->berkasCache();
+        $this->assertCount(2, $berkas);
+        file_put_contents(array_values(preg_grep('/\.json$/', $berkas))[0], json_encode(['dari' => 'cache']));
+
+        [, $kedua] = $this->peta();
+
+        $this->assertNotSame($pertama, $kedua);
+        $this->assertSame(['dari' => 'cache'], json_decode($kedua, true));
+    }
+
+    public function testCacheDiperbaruiBilaDataBerubah(): void
+    {
+        $this->isiGeometri(5);
+        [, , $lama] = $this->peta();
+
+        $this->db()->exec('UPDATE rekap_curas SET jumlah_kasus = jumlah_kasus + 1 WHERE id = 1');
+        [, , $baru] = $this->peta();
+        $this->assertNotSame($this->etag($lama), $this->etag($baru));
+
+        $this->db()->exec("UPDATE kelurahan SET nama = 'Nama Baru' WHERE id = 1");
+        [, , $nama] = $this->peta();
+        $this->assertNotSame($this->etag($baru), $this->etag($nama));
+
+        $this->db()->exec("UPDATE kelurahan SET geometry_json = NULL WHERE id = 2");
+        [, , $geometri] = $this->peta();
+        $this->assertNotSame($this->etag($nama), $this->etag($geometri));
+        $this->assertCount(2, $this->berkasCache());
+    }
+
+    public function testGzipMemakaiBerkasCacheYangSudahDikompres(): void
+    {
+        $this->isiGeometri(41);
+        $this->peta(['Accept-Encoding: gzip']);
+
+        $gzip = array_values(preg_grep('/\.json\.gz$/', $this->berkasCache()));
+        $this->assertCount(1, $gzip);
+        [, $isi] = $this->peta(['Accept-Encoding: gzip']);
+        $this->assertSame(file_get_contents($gzip[0]), $isi);
+    }
 }

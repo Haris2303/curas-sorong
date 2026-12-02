@@ -6,7 +6,8 @@ class Response
         public readonly string $isi,
         public readonly int $status = 200,
         public readonly string $tipe = 'text/html',
-        public readonly array $header = []
+        public readonly array $header = [],
+        public readonly ?string $gzip = null
     ) {
     }
 
@@ -20,17 +21,19 @@ class Response
         return new self(json_encode($data), $status, 'application/json');
     }
 
-    // ETag dari isi; 304 bila peramban sudah punya salinan yang sama
-    public static function jsonCache(array $data): self
+    // ETag dari versi data; 304 dijawab tanpa membangun isi, $bangun mengembalikan [json, json terkompres]
+    public static function jsonCache(string $versi, callable $bangun): self
     {
-        $isi = json_encode($data);
-        $etag = '"' . md5($isi) . '"';
+        $etag = '"' . $versi . '"';
         $header = ['ETag' => $etag, 'Cache-Control' => 'public, no-cache', 'Vary' => 'Accept-Encoding'];
         $punya = array_map('trim', explode(',', $_SERVER['HTTP_IF_NONE_MATCH'] ?? ''));
+        if (in_array($etag, $punya, true)) {
+            return new self('', 304, 'application/json', $header);
+        }
 
-        return in_array($etag, $punya, true)
-            ? new self('', 304, 'application/json', $header)
-            : new self($isi, 200, 'application/json', $header);
+        [$isi, $gzip] = $bangun();
+
+        return new self($isi, 200, 'application/json', $header, $gzip);
     }
 
     public function kirim(): void
@@ -38,7 +41,7 @@ class Response
         $isi = $this->isi;
         $header = $this->header;
         if ($this->bisaDikompres()) {
-            $isi = gzencode($isi, 6);
+            $isi = $this->gzip ?? gzencode($isi, 6);
             $header['Content-Encoding'] = 'gzip';
             $header['Vary'] = 'Accept-Encoding';
         }

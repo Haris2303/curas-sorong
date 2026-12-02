@@ -15,6 +15,18 @@ class Peta
         return $query->fetchAll();
     }
 
+    // penanda keadaan data peta; berubah bila proses aktif, kelurahan, atau rekap berubah
+    public static function versi(): string
+    {
+        $baris = Database::koneksi()->query(
+            "SELECT (SELECT COALESCE(MAX(id), 0) FROM proses_clustering WHERE is_aktif = 1) AS proses,
+                    (SELECT CONCAT_WS('|', COUNT(*), COALESCE(MAX(updated_at), 0)) FROM kelurahan) AS kelurahan,
+                    (SELECT CONCAT_WS('|', COUNT(*), COALESCE(SUM(jumlah_kasus), 0), COALESCE(MAX(updated_at), 0)) FROM rekap_curas) AS rekap"
+        )->fetch();
+
+        return md5(implode('#', $baris));
+    }
+
     // alternatif teks untuk peta: semua kelurahan, termasuk yang belum punya batas wilayah
     public static function daftarTeks(?int $prosesId): array
     {

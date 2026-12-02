@@ -15,6 +15,7 @@ CREATE TABLE kelurahan (
   geojson_key VARCHAR(100) NULL,                -- properti pencocok pada GeoJSON
   geometry_json LONGTEXT NULL,                  -- Polygon/MultiPolygon, NULL = belum ada batas
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME(6) DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),  -- penanda versi cache peta
   UNIQUE KEY uq_nama_distrik (nama, distrik)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -24,7 +25,7 @@ CREATE TABLE rekap_curas (
   tahun SMALLINT NOT NULL,
   jumlah_kasus INT UNSIGNED NOT NULL,
   bulan_data TINYINT UNSIGNED NOT NULL DEFAULT 12,   -- kurang dari 12 untuk tahun berjalan
-  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  updated_at DATETIME(6) DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
   UNIQUE KEY uq_kel_tahun (kelurahan_id, tahun),
   FOREIGN KEY (kelurahan_id) REFERENCES kelurahan(id) ON DELETE CASCADE,
   CHECK (bulan_data BETWEEN 1 AND 12)
