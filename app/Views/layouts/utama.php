@@ -1,6 +1,6 @@
 <?php
 $menu ??= '';
-$contoh = isset($contohCari) ? ', misalnya ' . $contohCari : '';
+$contoh = ($contohCari ?? null) ? ', misalnya ' . $contohCari : '';
 ?>
 <!doctype html>
 <html lang="id">
@@ -9,10 +9,23 @@ $contoh = isset($contohCari) ? ', misalnya ' . $contohCari : '';
     <header class="kaca header">
         <?= render('components/merek', ['sub' => true]) ?>
         <form class="header-cari" action="/" method="get" role="search">
-            <label class="cari">
-                <?= ikon('cari') ?>
-                <input type="search" name="q" value="<?= e($q ?? '') ?>" placeholder="Cari kelurahan<?= e($contoh) ?>" aria-label="Cari kelurahan" autocomplete="off">
-            </label>
+            <div class="cari-wadah">
+                <label class="cari">
+                    <?= ikon('cari') ?>
+                    <input type="search" name="q" value="<?= e($q ?? '') ?>" placeholder="Cari kelurahan<?= e($contoh) ?>" aria-label="Cari kelurahan" autocomplete="off"
+                        role="combobox" aria-expanded="false" aria-controls="cari-daftar" aria-autocomplete="list">
+                </label>
+                <template id="cari-ikon-pin"><?= ikon('pin') ?></template>
+                <div id="cari-panel" class="kaca cari-panel" hidden>
+                    <span id="cari-jumlah" class="cari-jumlah"></span>
+                    <div id="cari-daftar" role="listbox" aria-label="Hasil pencarian kelurahan"></div>
+                    <div id="cari-kosong" class="cari-kosong" hidden>
+                        <span class="bulatan bulatan-info"><?= ikon('cari', 20) ?></span>
+                        <b>Kelurahan tidak ditemukan</b>
+                        <span class="cari-kosong-saran">Periksa penulisan, atau ketik sebagian nama kelurahan<?= $contohCari ?? null ? ', misalnya "' . e(str_replace('Kelurahan ', '', $contohCari)) . '"' : '' ?>.</span>
+                    </div>
+                </div>
+            </div>
         </form>
         <nav class="header-nav" aria-label="Utama">
             <a class="header-tautan" href="/tentang"<?= $menu === '/tentang' ? ' aria-current="page"' : '' ?>>Tentang</a>

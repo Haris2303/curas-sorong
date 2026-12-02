@@ -10,6 +10,7 @@ const TANPA_HASIL = token('--border-strong');
 const GARIS = token('--background');
 const GARIS_TERPILIH = token('--text-primary');
 
+let peta;
 let lapisan;
 let terpilih = null;
 
@@ -52,6 +53,21 @@ function pilih(layer) {
     tampilkanKelurahan(layer.feature.properties);
 }
 
+function tampilkanSebentar(pesan) {
+    tampilkanStatus(pesan);
+    setTimeout(() => status.textContent === pesan && (status.hidden = true), 4000);
+}
+
+function pilihDariCari({ nama, distrik }) {
+    const layer = lapisan?.getLayers().find((l) => l.feature.properties.nama === nama && l.feature.properties.distrik === distrik);
+    if (!layer) {
+        tampilkanSebentar('Batas wilayah kelurahan ini belum tersedia di peta.');
+        return;
+    }
+    pilih(layer);
+    peta.fitBounds(layer.getBounds(), { maxZoom: 15, padding: [80, 80] });
+}
+
 function bisaDiakses(layer) {
     const { nama, kategori } = layer.feature.properties;
     const el = layer.getElement();
@@ -67,7 +83,7 @@ function bisaDiakses(layer) {
 }
 
 function gambarPeta(data) {
-    const peta = L.map(wadah, { attributionControl: false, zoomControl: false, zoomSnap: 0.25 });
+    peta = L.map(wadah, { attributionControl: false, zoomControl: false, zoomSnap: 0.25 });
     L.control.zoom({ position: 'topright', zoomInTitle: 'Perbesar', zoomOutTitle: 'Perkecil' }).addTo(peta);
 
     lapisan = L.geoJSON(data, {
@@ -101,4 +117,5 @@ async function muat() {
     }
 }
 
+document.addEventListener('kelurahan:pilih', (e) => pilihDariCari(e.detail));
 muat();

@@ -148,4 +148,31 @@ class BerandaPetaTest extends TestCase
         $this->assertFileExists(__DIR__ . '/../public/assets/js/panel-peta.js');
         $this->assertStringContainsString("from './panel-peta.js'", file_get_contents(__DIR__ . '/../public/assets/js/peta.js'));
     }
+
+    public function testKolomCariAdalahComboboxDenganDaftarDanKeadaanKosong(): void
+    {
+        [$dom] = $this->buka();
+
+        $input = $dom->query("//header//input[@type='search']")->item(0);
+        $this->assertSame('combobox', $input->getAttribute('role'));
+        $this->assertSame('cari-daftar', $input->getAttribute('aria-controls'));
+        $this->assertSame('false', $input->getAttribute('aria-expanded'));
+        $this->assertSame('list', $input->getAttribute('aria-autocomplete'));
+        $panel = $dom->query("//header//div[@id='cari-panel']")->item(0);
+        $this->assertTrue($panel->hasAttribute('hidden'));
+        $this->assertSame('listbox', $dom->query("//div[@id='cari-panel']//div[@id='cari-daftar']")->item(0)->getAttribute('role'));
+        $this->assertSame('Kelurahan tidak ditemukan', $this->teks($dom, "//div[@id='cari-kosong']//b"));
+        $this->assertStringContainsString('"Contoh 01"', $this->teks($dom, "//div[@id='cari-kosong']//span[@class='cari-kosong-saran']"));
+        $this->assertStringContainsString('misalnya Kelurahan Contoh 01', $input->getAttribute('placeholder'));
+        $this->assertTrue($dom->query("//div[@id='cari-kosong']")->item(0)->hasAttribute('hidden'));
+    }
+
+    public function testModulCariDimuatDanMemakaiApiCari(): void
+    {
+        [, $isi] = $this->buka();
+
+        $this->assertStringContainsString('<script type="module" src="/assets/js/cari.js">', $isi);
+        $this->assertFileExists(__DIR__ . '/../public/assets/js/cari.js');
+        $this->assertStringContainsString('/api/cari', file_get_contents(__DIR__ . '/../public/assets/js/cari.js'));
+    }
 }

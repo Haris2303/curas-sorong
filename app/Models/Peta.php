@@ -21,4 +21,36 @@ class Peta
             'SELECT kelurahan_id, tahun, jumlah_kasus, bulan_data FROM rekap_curas'
         )->fetchAll();
     }
+
+    // nama memuat kata kunci; yang diawali kata kunci lebih dulu. Hasil: [daftar maksimal $batas, total yang cocok]
+    public static function cari(string $kata, ?int $prosesId, int $batas): array
+    {
+        $db = Database::koneksi();
+        $pola = '%' . addcslashes($kata, '\%_') . '%';
+        $awalan = addcslashes($kata, '\%_') . '%';
+
+        $jumlah = $db->prepare('SELECT COUNT(*) FROM kelurahan WHERE nama LIKE ?');
+        $jumlah->execute([$pola]);
+
+        $daftar = $db->prepare(
+            'SELECT k.nama, k.distrik, h.kategori
+             FROM kelurahan k LEFT JOIN hasil_clustering h ON h.kelurahan_id = k.id AND h.proses_id = ?
+             WHERE k.nama LIKE ?
+             ORDER BY (k.nama LIKE ?) DESC, k.nama
+             LIMIT ?'
+        );
+        $daftar->bindValue(1, $prosesId ?? 0, PDO::PARAM_INT);
+        $daftar->bindValue(2, $pola);
+        $daftar->bindValue(3, $awalan);
+        $daftar->bindValue(4, $batas, PDO::PARAM_INT);
+        $daftar->execute();
+
+        return [$daftar->fetchAll(), (int) $jumlah->fetchColumn()];
+    }
+
+    // satu nama kelurahan untuk contoh pada kolom cari; null bila tabel kosong
+    public static function contoh(): ?string
+    {
+        return Database::koneksi()->query('SELECT nama FROM kelurahan ORDER BY id LIMIT 1')->fetchColumn() ?: null;
+    }
 }

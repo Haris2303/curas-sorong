@@ -19,12 +19,13 @@ class PublicController
         $r = Rekap::ringkasan();
 
         return halaman('public/peta', [
+            'contohCari' => Peta::contoh(),
             'rentang' => $r['awal'] ? $r['awal'] . '–' . $r['akhir'] : 'yang tersedia',
             'judul' => 'Peta Kerawanan',
             'menu' => '/',
             'css' => ['/assets/vendor/leaflet/leaflet.css', 'peta'],
             'skrip' => ['/assets/vendor/leaflet/leaflet.js'],
-            'modul' => ['/assets/js/peta.js'],
+            'modul' => ['/assets/js/cari.js', '/assets/js/peta.js'],
         ]);
     }
 
@@ -39,5 +40,17 @@ class PublicController
         );
 
         return Response::jsonCache(PetaPublik::susun(Peta::kelurahan($aktif['id'] ?? null), Peta::rekap(), $tahun, (bool) $aktif));
+    }
+
+    public function apiCari(): Response
+    {
+        $kata = mb_substr(rapikan(kueri('q')), 0, 100);
+        if ($kata === '') {
+            return Response::json(['hasil' => [], 'total' => 0]);
+        }
+
+        [$hasil, $total] = Peta::cari($kata, Proses::aktif()['id'] ?? null, 8);
+
+        return Response::json(['hasil' => $hasil, 'total' => $total]);
     }
 }
