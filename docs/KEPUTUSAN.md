@@ -76,3 +76,4 @@
 - 8: /api/peta memakai ETag dengan Cache-Control no-cache (selalu divalidasi, 304 bila sama) plus gzip, supaya hasil proses baru langsung tampil di peta publik. Peta tanpa tile (offline); poligon tanpa hasil abu-abu.
 - 8: Bar kasus pada panel kelurahan diskalakan terhadap nilai terbesar kelurahan itu (bukan global) agar bentuknya terbaca; angka selalu tampil. Poligon bisa difokus keyboard (Enter/Spasi memilih, Esc melepas).
 - 8: Pencarian hanya mencocokkan nama kelurahan (bukan distrik). Kelurahan tanpa batas wilayah tetap bisa dicari, tetapi saat dipilih peta menampilkan pesan bahwa batasnya belum tersedia.
+- 8: Di ponsel (< 640 px) tautan Tentang disembunyikan dari header mengikuti artboard `Mobile` (hanya Masuk Admin), sehingga halaman itu hanya bisa dibuka lewat alamat. Ringkasan dan catatan tentang juga tidak ada di bottom sheet. Pencarian layar penuh diberi tombol tutup (X) yang tidak ada di artboard.

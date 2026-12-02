@@ -56,7 +56,7 @@ Centang `[x]` hanya jika kriteria "Selesai bila" terpenuhi. Detail teknis: `docs
 - [x] Pencarian dengan dropdown, keadaan tidak ditemukan; navigasi keyboard (panah, Enter, Esc).
 - [x] Filter chip dengan peredupan dan daftar kategori. Keadaan `BelumAdaHasil`.
 - [x] Halaman Tentang.
-- [ ] Responsif ponsel (bottom sheet, chip bisa digulir) sesuai `Mobile`/`MobilePencarian`.
+- [x] Responsif ponsel (bottom sheet, chip bisa digulir) sesuai `Mobile`/`MobilePencarian`.
 - [ ] **Selesai bila**: skenario Black Box 3, 4, 9, 10 lulus pada Chrome desktop dan ponsel (lebar 390 px).
 
 ### Fase 9. Kualitas, aksesibilitas, performa
