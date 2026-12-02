@@ -66,6 +66,7 @@ Buka menu Data Wilayah, lalu seret atau pilih berkas pada panel "Impor batas wil
 - Nama kelurahan dibaca dari properti `WADMKD`, `nmdesa`, `kelurahan`, `nama_kelurahan`, `desa`, `nama`, `name`, atau `NAMOBJ`, dan harus sama dengan data wilayah.
 - Properti `distrik`, `WADMKC`, `nmkec`, atau `kecamatan` hanya dipakai bila ada nama kelurahan yang kembar.
 - Pengaturan PHP `upload_max_filesize` dan `post_max_size` harus minimal 12M.
+- Titik batas disederhanakan saat impor (toleransi sekitar 5,5 m, koordinat 5 desimal) agar peta ringan. Berkas yang diimpor sebelum fitur ini tetap utuh sampai diunggah ulang.
 
 Untuk mencoba, unggah `database/contoh-kelurahan.geojson`. Isinya 41 poligon ilustrasi yang cocok dengan data contoh, **bukan** batas wilayah asli dari BPS.
 
@@ -118,13 +119,16 @@ Jika perintah `php` tidak dikenal, pakai `C:\xampp\php\php.exe` atau tambahkan `
            Require all granted
            FallbackResource /index.php
        </Directory>
+       <IfModule mod_deflate.c>
+           AddOutputFilterByType DEFLATE application/json application/geo+json application/javascript text/css
+       </IfModule>
    </VirtualHost>
    ```
 
 3. Jalankan (atau restart) Apache dan MySQL dari XAMPP Control Panel.
 4. Buka <http://localhost:8080/health>, harus menjawab `OK`.
 
-Jika proyek disimpan di folder lain, ganti kedua path di atas. `FallbackResource` meneruskan semua alamat seperti `/admin/login` ke `index.php`.
+Jika proyek disimpan di folder lain, ganti kedua path di atas. `FallbackResource` meneruskan semua alamat seperti `/admin/login` ke `index.php`. Blok `mod_deflate` mengompres JSON, JavaScript, dan CSS. Respons `/api/peta` sudah dikompres aplikasi sendiri, jadi blok ini terutama untuk berkas statis.
 
 ## Halaman komponen (mode dev)
 
@@ -152,7 +156,8 @@ Semua warna, font, spasi, radius, dan bayangan didefinisikan di `public/assets/c
 |---|---|
 | `public/` | Document root: `index.php`, aset (CSS, JS, font, Leaflet), GeoJSON |
 | `app/` | Controller, model, service (K-Means), dan view |
-| `database/` | Skema dan data awal |
+| `database/` | Skema, data awal, dan migrasi untuk database lama (`database/migrasi/`) |
+| `storage/cache/` | Cache respons `/api/peta` (dibuat otomatis, tidak di-commit, harus bisa ditulis oleh server) |
 | `tests/` | Pengujian PHPUnit |
 | `docs/` | Spesifikasi, catatan task, keputusan |
 | `design/` | Artboard acuan tampilan (hanya dibaca) |
