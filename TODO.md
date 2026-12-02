@@ -41,7 +41,7 @@ Centang `[x]` hanya jika kriteria "Selesai bila" terpenuhi. Detail teknis: `docs
 - [ ] **Selesai bila**: angka hasil CLI cocok dengan perhitungan manual contoh di proposal, dan dua kali jalan menghasilkan keluaran identik.
 
 ### Fase 6. Halaman Proses
-- [ ] Cek prasyarat otomatis, daftar riwayat, parameter read-only.
+- [x] Cek prasyarat otomatis, daftar riwayat, parameter read-only.
 - [ ] Dialog konfirmasi, jalankan pipeline, halaman berjalan (polling 5 langkah), halaman berhasil (toast, KPI, centroid), halaman gagal (alert, hasil lama tetap aktif).
 - [ ] Transaksi dan rollback. **Selesai bila**: sengaja mengosongkan satu data menghasilkan `ProsesGagal` dan peta publik tidak berubah.
 

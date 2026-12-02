@@ -67,3 +67,4 @@
 - 5: Rumus Silhouette di proposal 2.3.8 berupa gambar yang tidak terbaca; dipakai s = (b - a) / max(a, b) dari SPEC. Pasangan a = b = 0 (data kembar) diberi s = 0 agar tidak membagi nol.
 - 5: Prasyarat dan perhitungan dijalankan sebelum transaksi; transaksi hanya membungkus penyimpanan (nonaktifkan lama, simpan proses, simpan 41 hasil). Proses gagal dicatat sebagai baris status gagal di luar transaksi agar tetap tersimpan setelah rollback. Silhouette per cluster disimpan sebagai objek JSON berkunci nomor cluster.
 - 5: `bin/cluster.php` membaca database (tanpa menyimpan) atau `--sampel` untuk 5 kelurahan Tabel 3.3; cluster dicetak mulai dari 1 seperti di proposal. Seed 42 memilih pusat awal C, B, E (proposal: C, A, E untuk ilustrasi) tetapi hasil akhir sama.
+- 6: Tombol Jalankan K-Means pada keadaan siap belum punya aksi; dialog konfirmasi, jalankan, dan progres dikerjakan pada task berikutnya. Tombol dinonaktifkan bila ada prasyarat galat.
