@@ -190,4 +190,69 @@ class ClusteringPipelineTest extends TestCase
         $this->assertSame(1, (int) $this->nilai("SELECT COUNT(*) FROM proses_clustering WHERE status = 'gagal'"));
         $this->assertFalse($this->pdo->inTransaction());
     }
+
+    private function itemPrasyarat(): array
+    {
+        return ClusteringPipeline::daftarPrasyarat(ClusteringPipeline::ambilData($this->pdo));
+    }
+
+    public function testDaftarPrasyaratSeedEmpatItem(): void
+    {
+        $item = $this->itemPrasyarat();
+
+        $this->assertSame(
+            ['Data kasus 41 kelurahan lengkap', 'Tahun 2023 sampai 2026 terisi', 'Jumlah bulan data 2026 valid (10 bulan)', 'Batas wilayah 0 dari 41 tersedia'],
+            array_column($item, 'teks')
+        );
+        $this->assertSame(['ok', 'ok', 'ok', 'peringatan'], array_column($item, 'status'));
+    }
+
+    public function testDaftarPrasyaratBatasWilayahLengkapMenjadiOk(): void
+    {
+        $this->pdo->exec("UPDATE kelurahan SET geometry_json = '{}'");
+
+        $this->assertSame('ok', $this->itemPrasyarat()[3]['status']);
+        $this->assertSame('Batas wilayah 41 dari 41 tersedia', $this->itemPrasyarat()[3]['teks']);
+    }
+
+    public function testDaftarPrasyaratKelurahanTanpaTahunDitandai(): void
+    {
+        $this->pdo->exec('DELETE FROM rekap_curas WHERE kelurahan_id = 5 AND tahun IN (2024, 2026)');
+
+        $item = $this->itemPrasyarat();
+
+        $this->assertSame('galat', $item[0]['status']);
+        $this->assertStringContainsString('Kelurahan Contoh 05 (2024, 2026)', $item[0]['teks']);
+        $this->assertSame(['ok', 'ok'], [$item[1]['status'], $item[2]['status']]);
+    }
+
+    public function testDaftarPrasyaratTahunTanpaDataSamaSekali(): void
+    {
+        $this->pdo->exec('DELETE FROM rekap_curas WHERE tahun = 2026');
+
+        $item = $this->itemPrasyarat();
+
+        $this->assertSame('galat', $item[1]['status']);
+        $this->assertStringContainsString('2026', $item[1]['teks']);
+        $this->assertSame('galat', $item[2]['status']);
+    }
+
+    public function testSiapBilaTidakAdaItemGalatDanSamaDenganPeriksaData(): void
+    {
+        $data = ClusteringPipeline::ambilData($this->pdo);
+        $this->assertSame([], ClusteringPipeline::periksaData($data)['galat']);
+        $this->assertNotContains('galat', array_column(ClusteringPipeline::daftarPrasyarat($data), 'status'));
+
+        $this->pdo->exec('DELETE FROM rekap_curas WHERE kelurahan_id = 5 AND tahun = 2026');
+        $data = ClusteringPipeline::ambilData($this->pdo);
+        $this->assertNotSame([], ClusteringPipeline::periksaData($data)['galat']);
+        $this->assertContains('galat', array_column(ClusteringPipeline::daftarPrasyarat($data), 'status'));
+    }
+
+    public function testDaftarPrasyaratBulanBervariasi(): void
+    {
+        $this->pdo->exec('UPDATE rekap_curas SET bulan_data = 8 WHERE kelurahan_id = 1 AND tahun = 2026');
+
+        $this->assertSame('Jumlah bulan data 2026 valid (8 sampai 10 bulan)', $this->itemPrasyarat()[2]['teks']);
+    }
 }

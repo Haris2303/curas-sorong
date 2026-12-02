@@ -882,3 +882,80 @@
 .unggah span {
     font: var(--type-meta);
 }
+
+/* halaman proses */
+.dua-kolom > .kolom-utama {
+    display: flex;
+    flex: 999 1 560px;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+}
+
+.prasyarat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.prasyarat li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    font: var(--type-body);
+}
+
+.prasyarat li > svg {
+    flex: none;
+}
+
+.prasyarat li[data-status="ok"] > svg {
+    color: var(--success);
+}
+
+.prasyarat li[data-status="peringatan"] > svg {
+    color: var(--warning);
+}
+
+.prasyarat li[data-status="galat"] > svg {
+    color: var(--error);
+}
+
+.parameter {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: var(--space-3);
+    margin: 0;
+}
+
+.parameter > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+}
+
+.parameter dt {
+    color: var(--text-secondary);
+    font: var(--type-meta);
+}
+
+.parameter dd {
+    margin: 0;
+    font: var(--type-title-small);
+}
+
+.status-proses {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.status-proses b {
+    font: var(--type-title-small);
+}

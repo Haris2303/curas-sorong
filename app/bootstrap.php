@@ -50,6 +50,15 @@ function batasHalaman(int $hal, int $total, int $perHal): int
     return max(1, min($hal, (int) ceil($total / $perHal)));
 }
 
+// "2026-12-01 13:10:00" menjadi "01 Des 2026, 13.10"
+function formatWaktu(string $waktu): string
+{
+    $bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    $t = strtotime($waktu);
+
+    return date('d', $t) . ' ' . $bulan[(int) date('n', $t) - 1] . date(' Y, H.i', $t);
+}
+
 function tahunKini(): int
 {
     return (int) date('Y');

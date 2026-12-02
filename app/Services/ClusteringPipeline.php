@@ -3,6 +3,7 @@
 class ClusteringPipeline
 {
     public const K = 3;
+    public const SEED = 42;
     private const TAHUN = [2023, 2024, 2025, 2026];
 
     public static function prasyarat(PDO $pdo): array
@@ -11,7 +12,7 @@ class ClusteringPipeline
     }
 
     // hasil: status berhasil atau gagal; hasil aktif lama tidak berubah bila gagal
-    public static function jalankan(PDO $pdo, int $adminId, int $seed = 42): array
+    public static function jalankan(PDO $pdo, int $adminId, int $seed = self::SEED): array
     {
         $mulai = date('Y-m-d H:i:s');
 
@@ -55,51 +56,105 @@ class ClusteringPipeline
     public static function periksaData(array $data): array
     {
         $galat = [];
-        $jumlah = count($data['kelurahan']);
-
-        if ($jumlah < self::K) {
-            $galat[] = "Kelurahan hanya $jumlah, K-Means dengan K = " . self::K . ' butuh minimal ' . self::K . '.';
-        }
-
-        foreach (self::TAHUN as $tahun) {
-            $kurang = [];
-            foreach ($data['kelurahan'] as $id => $kel) {
-                if (!isset($data['rekap'][$id][$tahun])) {
-                    $kurang[] = $kel['nama'];
-                }
-            }
-            if ($kurang) {
-                $galat[] = "Data tahun $tahun belum ada untuk " . count($kurang) . ' kelurahan (' . self::ringkasNama($kurang) . ').';
+        $peringatan = [];
+        foreach (self::daftarPrasyarat($data) as $item) {
+            if ($item['status'] === 'galat') {
+                $galat[] = $item['teks'];
+            } elseif ($item['status'] === 'peringatan') {
+                $peringatan[] = $item['teks'] . '. Kelurahan tanpa batas tampil abu-abu di peta.';
             }
         }
-
-        $galat = array_merge($galat, self::periksaNilai($data));
-
-        $tanpaBatas = count(array_filter($data['kelurahan'], fn ($kel) => !$kel['ada_batas']));
-        $peringatan = $tanpaBatas > 0
-            ? ["$tanpaBatas kelurahan belum punya batas wilayah dan tampil abu-abu di peta."]
-            : [];
 
         return ['galat' => $galat, 'peringatan' => $peringatan];
     }
 
-    private static function periksaNilai(array $data): array
+    // empat butir prasyarat; status: ok, peringatan (tidak menghalangi), atau galat
+    public static function daftarPrasyarat(array $data): array
     {
-        $tahunBerjalan = max(self::TAHUN);
-        $negatif = false;
-        $bulanSalah = false;
+        return [
+            self::itemKelurahan($data),
+            self::itemTahun($data),
+            self::itemBulan($data),
+            self::itemBatas($data),
+        ];
+    }
 
-        foreach ($data['rekap'] as $perTahun) {
-            foreach ($perTahun as $tahun => $baris) {
-                $negatif = $negatif || $baris['jumlah_kasus'] < 0;
-                $bulanSalah = $bulanSalah || ($tahun === $tahunBerjalan && ($baris['bulan_data'] < 1 || $baris['bulan_data'] > 12));
+    private static function itemKelurahan(array $data): array
+    {
+        $jumlah = count($data['kelurahan']);
+        $kurang = [];
+        foreach ($data['kelurahan'] as $id => $kel) {
+            $hilang = array_values(array_filter(self::TAHUN, fn ($tahun) => !isset($data['rekap'][$id][$tahun])));
+            if ($hilang) {
+                $kurang[] = $kel['nama'] . ' (' . implode(', ', $hilang) . ')';
             }
         }
 
-        return array_filter([
-            $negatif ? 'Ada jumlah kasus bernilai negatif.' : null,
-            $bulanSalah ? "Bulan data tahun $tahunBerjalan harus 1 sampai 12." : null,
+        $galat = [];
+        if ($jumlah < self::K) {
+            $galat[] = "Kelurahan hanya $jumlah, K-Means dengan K = " . self::K . ' butuh minimal ' . self::K;
+        }
+        if ($kurang) {
+            $galat[] = 'Data belum lengkap untuk ' . count($kurang) . ' kelurahan: ' . self::ringkasNama($kurang);
+        }
+
+        return self::item($galat, "Data kasus $jumlah kelurahan lengkap");
+    }
+
+    private static function itemTahun(array $data): array
+    {
+        $terisi = [];
+        foreach ($data['rekap'] as $perTahun) {
+            $terisi += array_fill_keys(array_keys($perTahun), true);
+        }
+        $kosong = array_values(array_filter(self::TAHUN, fn ($tahun) => !isset($terisi[$tahun])));
+
+        return self::item(
+            $kosong ? ['Belum ada data tahun ' . implode(', ', $kosong)] : [],
+            'Tahun ' . min(self::TAHUN) . ' sampai ' . max(self::TAHUN) . ' terisi'
+        );
+    }
+
+    private static function itemBulan(array $data): array
+    {
+        $tahun = max(self::TAHUN);
+        $bulan = [];
+        $negatif = false;
+        foreach ($data['rekap'] as $perTahun) {
+            foreach ($perTahun as $t => $baris) {
+                $negatif = $negatif || $baris['jumlah_kasus'] < 0;
+                if ($t === $tahun) {
+                    $bulan[] = $baris['bulan_data'];
+                }
+            }
+        }
+
+        $galat = array_filter([
+            $bulan ? null : "Bulan data $tahun belum ada",
+            $bulan && (min($bulan) < 1 || max($bulan) > 12) ? "Bulan data $tahun harus 1 sampai 12" : null,
+            $negatif ? 'Ada jumlah kasus bernilai negatif' : null,
         ]);
+        $rentang = $bulan && min($bulan) !== max($bulan) ? min($bulan) . ' sampai ' . max($bulan) : ($bulan ? min($bulan) : '');
+
+        return self::item($galat, "Jumlah bulan data $tahun valid ($rentang bulan)");
+    }
+
+    private static function itemBatas(array $data): array
+    {
+        $jumlah = count($data['kelurahan']);
+        $ada = count(array_filter($data['kelurahan'], fn ($kel) => $kel['ada_batas']));
+
+        return [
+            'status' => $ada < $jumlah ? 'peringatan' : 'ok',
+            'teks' => "Batas wilayah $ada dari $jumlah tersedia",
+        ];
+    }
+
+    private static function item(array $galat, string $teksOk): array
+    {
+        return $galat
+            ? ['status' => 'galat', 'teks' => implode('. ', $galat)]
+            : ['status' => 'ok', 'teks' => $teksOk];
     }
 
     private static function ringkasNama(array $nama): string
