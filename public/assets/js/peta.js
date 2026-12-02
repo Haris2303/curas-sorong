@@ -1,3 +1,5 @@
+import { isiRingkasan, kosongkanPanel, tampilkanKelurahan } from './panel-peta.js';
+
 const wadah = document.querySelector('#peta');
 const status = document.querySelector('#peta-status');
 const gaya = getComputedStyle(document.documentElement);
@@ -6,16 +8,14 @@ const token = (nama) => gaya.getPropertyValue(nama).trim();
 const WARNA = { Tinggi: token('--tinggi'), Sedang: token('--sedang'), Rendah: token('--rendah') };
 const TANPA_HASIL = token('--border-strong');
 const GARIS = token('--background');
+const GARIS_TERPILIH = token('--text-primary');
+
+let lapisan;
+let terpilih = null;
 
 function tampilkanStatus(pesan) {
     status.textContent = pesan;
     status.hidden = false;
-}
-
-function isiLegenda(ringkasan, adaHasil) {
-    document.querySelectorAll('[data-jumlah]').forEach((el) => {
-        el.textContent = adaHasil ? ringkasan[el.dataset.jumlah] : '–';
-    });
 }
 
 function gayaWilayah(fitur) {
@@ -26,20 +26,65 @@ function gayaWilayah(fitur) {
         lineJoin: 'round',
         fillColor: WARNA[kategori] ?? TANPA_HASIL,
         fillOpacity: kategori ? 0.9 : 1,
+        bubblingMouseEvents: false,
     };
+}
+
+function lepasPilihan() {
+    if (!terpilih) {
+        return;
+    }
+    terpilih.unbindTooltip();
+    lapisan.resetStyle(terpilih);
+    terpilih = null;
+    kosongkanPanel();
+}
+
+function pilih(layer) {
+    if (layer === terpilih) {
+        return;
+    }
+    lepasPilihan();
+    terpilih = layer;
+    layer.setStyle({ color: GARIS_TERPILIH, weight: 3 });
+    layer.bringToFront();
+    layer.bindTooltip(layer.feature.properties.nama, { permanent: true, direction: 'center', className: 'label-terpilih' }).openTooltip();
+    tampilkanKelurahan(layer.feature.properties);
+}
+
+function bisaDiakses(layer) {
+    const { nama, kategori } = layer.feature.properties;
+    const el = layer.getElement();
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', `${nama}, kerawanan ${kategori ? kategori.toLowerCase() : 'belum ada hasil'}`);
+    el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            pilih(layer);
+        }
+    });
 }
 
 function gambarPeta(data) {
     const peta = L.map(wadah, { attributionControl: false, zoomControl: false, zoomSnap: 0.25 });
-    L.control.zoom({ position: 'bottomright', zoomInTitle: 'Perbesar', zoomOutTitle: 'Perkecil' }).addTo(peta);
+    L.control.zoom({ position: 'topright', zoomInTitle: 'Perbesar', zoomOutTitle: 'Perkecil' }).addTo(peta);
 
-    const lapisan = L.geoJSON(data, { style: gayaWilayah }).addTo(peta);
+    lapisan = L.geoJSON(data, {
+        style: gayaWilayah,
+        onEachFeature: (fitur, layer) => layer.on('click', () => pilih(layer)),
+    }).addTo(peta);
+    peta.on('click', lepasPilihan);
+    document.addEventListener('keydown', (e) => e.key === 'Escape' && lepasPilihan());
+
     if (data.features.length) {
         peta.fitBounds(lapisan.getBounds(), { padding: [24, 24] });
     } else {
         peta.setView([-0.88, 131.26], 12);
         tampilkanStatus('Batas wilayah belum tersedia.');
     }
+    // elemen SVG baru ada setelah peta punya posisi
+    lapisan.eachLayer(bisaDiakses);
 }
 
 async function muat() {
@@ -49,7 +94,7 @@ async function muat() {
             throw new Error(respons.status);
         }
         const data = await respons.json();
-        isiLegenda(data.ringkasan, data.ada_hasil);
+        isiRingkasan(data.ringkasan, data.ada_hasil);
         gambarPeta(data);
     } catch {
         tampilkanStatus('Peta tidak dapat dimuat. Muat ulang halaman.');

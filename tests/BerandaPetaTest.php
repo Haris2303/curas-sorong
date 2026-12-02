@@ -93,4 +93,59 @@ class BerandaPetaTest extends TestCase
         $this->assertSame('/admin/login', $dom->query("//header//a[contains(@class, 'header-masuk')]")->item(0)->getAttribute('href'));
         $this->assertSame(1, $this->jumlah($dom, "//header//input[@type='search']"));
     }
+
+    public function testPanelKelurahanTerpilihAwalnyaKosong(): void
+    {
+        [$dom] = $this->buka();
+
+        $this->assertSame('Kelurahan terpilih', $this->teks($dom, "//aside//section[@id='panel']/span[@class='panel-label']"));
+        $this->assertStringContainsString('Klik', $this->teks($dom, "//p[@id='panel-kosong']"));
+        $this->assertTrue($dom->query("//div[@id='panel-isi']")->item(0)->hasAttribute('hidden'));
+        foreach (['panel-nama', 'panel-distrik', 'panel-badge', 'panel-bar', 'panel-catatan'] as $id) {
+            $this->assertSame(1, $this->jumlah($dom, "//div[@id='panel-isi']//*[@id='$id']"), $id);
+        }
+        $this->assertSame('polite', $dom->query("//section[@id='panel']")->item(0)->getAttribute('aria-live'));
+    }
+
+    public function testPanelBerisiJudulBarKasus(): void
+    {
+        [$dom] = $this->buka();
+
+        $this->assertSame('Jumlah kasus CURAS per tahun', $this->teks($dom, "//div[@id='panel-isi']//span[@class='panel-sub']"));
+        $this->assertSame('Tingkat kerawanan', $this->teks($dom, "//div[@class='panel-kategori']/span[last()]"));
+    }
+
+    public function testRingkasanTigaKategoriDenganBar(): void
+    {
+        [$dom] = $this->buka();
+
+        $this->assertSame(1, $this->jumlah($dom, "//section[@id='ringkasan']//span[@id='ringkasan-judul']"));
+        $this->assertSame(
+            ['Tinggi', 'Sedang', 'Rendah'],
+            array_map(fn ($el) => $el->getAttribute('data-ringkasan'), iterator_to_array($dom->query("//section[@id='ringkasan']//div[@data-ringkasan]")))
+        );
+        $this->assertSame(3, $this->jumlah($dom, "//section[@id='ringkasan']//rect[contains(@class, 'bar-isi')]"));
+        $this->assertSame(3, $this->jumlah($dom, "//section[@id='ringkasan']//b[@data-teks-jumlah]"));
+    }
+
+    public function testCatatanTentangTampil(): void
+    {
+        [$dom] = $this->buka();
+
+        $this->assertStringContainsString('tidak memprediksi kejadian', $this->teks($dom, "//aside//div[@id='tentang']"));
+    }
+
+    public function testPetaDanPanelDalamSatuHalaman(): void
+    {
+        [$dom] = $this->buka();
+
+        $this->assertSame(1, $this->jumlah($dom, "//div[@class='peta-susun']/section[@aria-label='Peta tingkat kerawanan']"));
+        $this->assertSame(1, $this->jumlah($dom, "//div[@class='peta-susun']/aside"));
+    }
+
+    public function testModulPanelAda(): void
+    {
+        $this->assertFileExists(__DIR__ . '/../public/assets/js/panel-peta.js');
+        $this->assertStringContainsString("from './panel-peta.js'", file_get_contents(__DIR__ . '/../public/assets/js/peta.js'));
+    }
 }
