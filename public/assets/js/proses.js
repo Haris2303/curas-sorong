@@ -20,8 +20,8 @@ function tandai(sekarang, status) {
 }
 
 function tampilkanBerjalan() {
-    ['prasyarat', 'riwayat', 'kartu-siap'].forEach((id) => { document.getElementById(id).hidden = true; });
-    ['langkah', 'kartu-berjalan'].forEach((id) => { document.getElementById(id).hidden = false; });
+    document.querySelectorAll('[data-sembunyi-saat-jalan]').forEach((el) => { el.hidden = true; });
+    document.querySelectorAll('[data-saat-jalan]').forEach((el) => { el.hidden = false; });
     const mulai = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
     document.getElementById('mulai-proses').textContent = `Mulai ${mulai}, estimasi selesai kurang dari satu menit`;
     tandai(1, 'berjalan');
@@ -48,11 +48,14 @@ async function mulai() {
     tampilkanBerjalan();
     pantau();
     const _token = document.querySelector('input[name="_token"]').value;
+    let tujuan = location.pathname;
     try {
-        await fetch('/admin/proses/jalankan', { method: 'POST', body: new URLSearchParams({ _token }) });
+        const respons = await fetch('/admin/proses/jalankan', { method: 'POST', body: new URLSearchParams({ _token }) });
+        const { proses_id } = await respons.json();
+        tujuan += proses_id ? `?proses=${proses_id}` : '';
     } finally {
         berjalan = false;
-        location.reload();
+        location.assign(tujuan);
     }
 }
 

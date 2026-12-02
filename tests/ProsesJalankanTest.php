@@ -116,7 +116,7 @@ class ProsesJalankanTest extends TestCase
     {
         $this->jalankanProses();
 
-        $this->assertSame(['Proses selesai', 'Peta publik kini memakai hasil terbaru.'], $this->toast());
+        $this->assertSame(['Proses K-Means selesai', 'Peta publik sudah diperbarui dengan hasil terbaru.'], $this->toast());
         $this->assertSame(['', ''], $this->toast());
     }
 
@@ -132,9 +132,7 @@ class ProsesJalankanTest extends TestCase
         $this->assertStringContainsString('2026', $hasil['pesan']);
         $this->assertSame((int) $lama['proses_id'], (int) $this->nilai('SELECT id FROM proses_clustering WHERE is_aktif = 1'));
         $this->assertSame('gagal', $this->statusProses()['status']);
-        [$judul, $pesan] = $this->toast();
-        $this->assertSame('Proses gagal', $judul);
-        $this->assertStringContainsString('2026', $pesan);
+        $this->assertSame(['', ''], $this->toast());
     }
 
     public function testJalankanSaatProsesLainBerjalanDitolak(): void

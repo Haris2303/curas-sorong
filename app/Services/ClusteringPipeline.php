@@ -5,6 +5,7 @@ class ClusteringPipeline
     public const K = 3;
     public const SEED = 42;
     public const LANGKAH = ['Validasi data', 'Normalisasi Min-Max', 'Iterasi K-Means', 'Hitung Silhouette', 'Simpan hasil dan perbarui peta'];
+    public const LANGKAH_SINGKAT = ['validasi data', 'normalisasi', 'iterasi', 'silhouette', 'penyimpanan'];
     private const KUNCI = 'curas_proses';
     private const TAHUN = [2023, 2024, 2025, 2026];
 

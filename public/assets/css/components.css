@@ -1064,3 +1064,37 @@
         animation: none;
     }
 }
+
+/* hasil proses */
+.kpi-baris {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: var(--space-4);
+}
+
+.aksi-kartu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.aksi-kartu .tombol {
+    justify-content: center;
+}
+
+.langkah-isi {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.langkah-isi small {
+    color: var(--text-secondary);
+    font: var(--type-meta);
+}
+
+.langkah li[data-keadaan="gagal"] .langkah-tanda::after {
+    content: "!";
+    color: var(--error);
+    font: var(--type-body-strong);
+}
