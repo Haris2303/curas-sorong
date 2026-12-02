@@ -42,7 +42,7 @@ Centang `[x]` hanya jika kriteria "Selesai bila" terpenuhi. Detail teknis: `docs
 
 ### Fase 6. Halaman Proses
 - [x] Cek prasyarat otomatis, daftar riwayat, parameter read-only.
-- [ ] Dialog konfirmasi, jalankan pipeline, halaman berjalan (polling 5 langkah), halaman berhasil (toast, KPI, centroid), halaman gagal (alert, hasil lama tetap aktif).
+- [x] Dialog konfirmasi, jalankan pipeline, halaman berjalan (polling 5 langkah), halaman berhasil (toast, KPI, centroid), halaman gagal (alert, hasil lama tetap aktif).
 - [ ] Transaksi dan rollback. **Selesai bila**: sengaja mengosongkan satu data menghasilkan `ProsesGagal` dan peta publik tidak berubah.
 
 ### Fase 7. Hasil dan Dashboard admin
