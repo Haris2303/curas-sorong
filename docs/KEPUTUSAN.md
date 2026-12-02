@@ -60,3 +60,4 @@
 - 4.4: Baris dengan kelurahan dan tahun yang sudah ada mengganti data lama dan ditandai di pratinjau; baris kembar dalam satu berkas hanya yang pertama dipakai.
 - 4.4: Pratinjau disimpan di sesi (hanya empat kolom), diperiksa ulang saat disimpan, dan hanya bisa disimpan sekali.
 - 4.4: Batas berkas 1 MB dan 2000 baris; data disimpan dengan satu perintah `REPLACE` agar semua baris masuk sekaligus.
+- 5: Kelas Min-Max dinamai `MinMaxNormalizer` karena `Normalizer` bentrok dengan kelas bawaan ekstensi intl; `Annualizer` menolak bulan_data di luar 1-12.
