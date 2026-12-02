@@ -333,6 +333,8 @@
 .cari:focus-within {
     border-color: var(--primary);
     background: var(--field);
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
 }
 
 .cari svg {
@@ -438,7 +440,15 @@
     font-variant-numeric: tabular-nums;
 }
 
-.tabel tbody tr:last-child td {
+.tabel tbody th {
+    height: 54px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-primary);
+    font: var(--type-table);
+}
+
+.tabel tbody tr:last-child td,
+.tabel tbody tr:last-child th {
     border-bottom: 0;
 }
 

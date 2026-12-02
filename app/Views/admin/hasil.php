@@ -71,7 +71,7 @@ $kMaks = max(array_column($elbow['titik'], 'k'));
             </nav>
         </div>
         <?php if ($baris): ?>
-            <div class="tabel-gulir">
+            <div class="tabel-gulir" tabindex="0" role="region" aria-label="Tabel hasil per kelurahan">
                 <table class="tabel">
                     <thead>
                         <tr><th>Kelurahan</th><th>Distrik</th><th>Cluster</th><th class="angka">Skor normal</th><th>Kategori</th></tr>

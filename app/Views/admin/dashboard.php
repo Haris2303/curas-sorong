@@ -135,7 +135,7 @@ $tahunBulan = $tahunAkhir && $berjalan ? [$tahunAkhir => true] : [];
         </div>
         <?php if ($aktif && $baris): ?>
             <?php $judulX = fn (int $n) => 'X' . $n . (count($tahun) === 4 ? ' · ' . $tahun[$n - 1] . ($n === 4 && $berjalan ? '*' : '') : ''); ?>
-            <div class="tabel-gulir">
+            <div class="tabel-gulir" tabindex="0" role="region" aria-label="Tabel ringkas hasil per kelurahan">
                 <table class="tabel">
                     <thead>
                         <tr>

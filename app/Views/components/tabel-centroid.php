@@ -1,4 +1,4 @@
-<div class="tabel-gulir">
+<div class="tabel-gulir" tabindex="0" role="region" aria-label="Tabel centroid per cluster">
     <table class="tabel">
         <thead>
             <tr><th>Cluster</th><th class="angka">X1</th><th class="angka">X2</th><th class="angka">X3</th><th class="angka">X4</th><th>Kategori</th><th class="angka">Kelurahan</th></tr>

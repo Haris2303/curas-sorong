@@ -7,7 +7,7 @@ $kelasStatus = ['berhasil' => 'berhasil', 'gagal' => 'gagal', 'berjalan' => 'inf
         <h2>Riwayat proses</h2>
     </div>
     <?php if ($riwayat): ?>
-        <div class="tabel-gulir">
+        <div class="tabel-gulir" tabindex="0" role="region" aria-label="Riwayat proses K-Means">
             <table class="tabel">
                 <thead>
                     <tr><th>Waktu</th><th class="angka">K</th><th class="angka">Silhouette</th><th>Status</th></tr>

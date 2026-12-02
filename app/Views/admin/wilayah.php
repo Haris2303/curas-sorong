@@ -31,7 +31,7 @@ $idUbah = ($form['dialog'] ?? '') === 'ubah' ? $form['data']['id'] : '';
         <?= render('components/cari-tabel', ['aksi' => '/admin/wilayah', 'cari' => $cari]) ?>
     </div>
     <?php if ($baris): ?>
-        <div class="tabel-gulir">
+        <div class="tabel-gulir" tabindex="0" role="region" aria-label="Tabel data wilayah">
             <table class="tabel">
                 <thead>
                     <tr><th>Kelurahan</th><th>Distrik</th><th>Kode</th><th>Geometri</th><th class="angka">Aksi</th></tr>

@@ -19,7 +19,7 @@ $posisi = ['q' => $cari, 'saring' => $tahun, 'hal' => $hal];
     <?php elseif (!$baris): ?>
         <?= render('components/tanpa-hasil', ['href' => '/admin/kasus']) ?>
     <?php else: ?>
-        <div class="tabel-gulir">
+        <div class="tabel-gulir" tabindex="0" role="region" aria-label="Tabel data kasus CURAS">
             <table class="tabel">
                 <thead>
                     <tr>

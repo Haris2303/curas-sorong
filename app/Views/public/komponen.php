@@ -143,7 +143,7 @@ $badge = [
             <div class="kartu-kepala">
                 <label class="cari"><?= ikon('cari') ?><input placeholder="Cari kelurahan" aria-label="Cari kelurahan di tabel contoh"></label>
             </div>
-            <div class="tabel-gulir">
+            <div class="tabel-gulir" tabindex="0" role="region" aria-label="Contoh tabel">
                 <table class="tabel">
                     <thead>
                         <tr><th>Kelurahan</th><th>Distrik</th><th class="angka">2023</th><th>Kode</th><th>Geometri</th><th class="angka">Aksi</th></tr>

@@ -22,7 +22,7 @@
     <?= render('components/alert', ['jenis' => $salah ? 'peringatan' : 'info', 'judul' => "$valid baris valid, $salah baris bermasalah",
         'pesan' => 'Belum ada yang disimpan. Hanya baris valid yang akan disimpan, baris bermasalah dilewati.']) ?>
     <section class="kartu kartu-tabel">
-        <div class="tabel-gulir">
+        <div class="tabel-gulir" tabindex="0" role="region" aria-label="Pratinjau impor data kasus">
             <table class="tabel tabel-rapat">
                 <thead>
                     <tr><th class="angka">Baris</th><th>Kode</th><th>Kelurahan</th><th class="angka">Tahun</th><th class="angka">Kasus</th><th class="angka">Bulan data</th><th>Keterangan</th></tr>
