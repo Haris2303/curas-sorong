@@ -74,3 +74,4 @@
 - 7: Peta di halaman Hasil memakai SVG buatan sendiri (bukan Leaflet) dengan skala sama di kedua sumbu; kelurahan tanpa geometri tidak digambar dan dicatat di bawah peta. Bar Silhouette dibuat dengan SVG rect karena view dilarang memakai style inline. Kolom skor di tabel adalah rata-rata n1 sampai n4.
 - 7: Banner dashboard mengikuti proses terakhir (gagal tetap tampil), sedangkan KPI, Elbow, kategori, peta, dan tabel memakai hasil aktif. KPI Variabel dihitung dari jumlah tahun pada rekap, bukan angka tetap.
 - 8: /api/peta memakai ETag dengan Cache-Control no-cache (selalu divalidasi, 304 bila sama) plus gzip, supaya hasil proses baru langsung tampil di peta publik. Peta tanpa tile (offline); poligon tanpa hasil abu-abu.
+- 8: Bar kasus pada panel kelurahan diskalakan terhadap nilai terbesar kelurahan itu (bukan global) agar bentuknya terbaca; angka selalu tampil. Poligon bisa difokus keyboard (Enter/Spasi memilih, Esc melepas).
