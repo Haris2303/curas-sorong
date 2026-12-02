@@ -1,0 +1,96 @@
+<?php
+
+use PHPUnit\Framework\TestCase;
+
+require_once __DIR__ . '/AdminUji.php';
+require_once __DIR__ . '/../app/bootstrap.php';
+
+class BerandaPetaTest extends TestCase
+{
+    use AdminUji;
+
+    protected function setUp(): void
+    {
+        resetDatabase(self::$cfg);
+        $this->jalankanAplikasi();
+    }
+
+    private function buka(): array
+    {
+        [$status, $isi, $kepala] = $this->ambil('/');
+        $this->assertSame(200, $status);
+
+        return [$this->parse($isi), $isi, $kepala];
+    }
+
+    public function testBukaTanpaLoginDanTanpaCookieSesi(): void
+    {
+        [, , $kepala] = $this->buka();
+
+        $this->assertDoesNotMatchRegularExpression('/^Set-Cookie:/mi', $kepala);
+    }
+
+    public function testLeafletDimuatLokalSebelumSkripPeta(): void
+    {
+        [, $isi] = $this->buka();
+
+        $this->assertStringContainsString('href="/assets/vendor/leaflet/leaflet.css"', $isi);
+        $this->assertStringNotContainsString('unpkg.com', $isi);
+        $this->assertStringNotContainsString('cdn', strtolower($isi));
+        $this->assertLessThan(strpos($isi, '/assets/js/peta.js'), strpos($isi, '/assets/vendor/leaflet/leaflet.js'));
+        $this->assertStringContainsString('<script type="module" src="/assets/js/peta.js">', $isi);
+    }
+
+    public function testBerkasAsetAda(): void
+    {
+        foreach (['/assets/vendor/leaflet/leaflet.js', '/assets/vendor/leaflet/leaflet.css', '/assets/js/peta.js', '/assets/css/peta.css'] as $path) {
+            $this->assertFileExists(__DIR__ . '/../public' . $path);
+        }
+    }
+
+    public function testWadahPetaMenunjukSumberData(): void
+    {
+        [$dom] = $this->buka();
+
+        $peta = $dom->query("//section[@aria-label='Peta tingkat kerawanan']//div[@id='peta']")->item(0);
+        $this->assertSame('/api/peta', $peta->getAttribute('data-sumber'));
+        $this->assertNotSame('', $peta->getAttribute('aria-label'));
+    }
+
+    public function testLegendaTigaKategoriDenganTempatJumlah(): void
+    {
+        [$dom] = $this->buka();
+
+        $this->assertSame('TINGKAT KERAWANAN', strtoupper($this->teks($dom, "//div[@id='legenda']/span[@class='legenda-judul']")));
+        $this->assertSame(
+            ['Tinggi', 'Sedang', 'Rendah'],
+            array_map(fn ($el) => trim($el->textContent), iterator_to_array($dom->query("//div[@id='legenda']//span[@class='legenda-nama']")))
+        );
+        $this->assertSame(
+            ['Tinggi', 'Sedang', 'Rendah'],
+            array_map(fn ($el) => $el->getAttribute('data-jumlah'), iterator_to_array($dom->query("//div[@id='legenda']//span[@data-jumlah]")))
+        );
+    }
+
+    public function testCatatanBukanPrediksiMemakaiRentangTahunDariDatabase(): void
+    {
+        [$dom] = $this->buka();
+
+        $this->assertSame(
+            'Berdasarkan riwayat kasus 2023–2026, bukan prediksi kejadian.',
+            $this->teks($dom, "//div[@id='legenda']/span[@class='legenda-catatan']")
+        );
+
+        $this->db()->exec('DELETE FROM rekap_curas WHERE tahun = 2023');
+        [$dom] = $this->buka();
+        $this->assertStringContainsString('2024–2026', $this->teks($dom, "//div[@id='legenda']/span[@class='legenda-catatan']"));
+    }
+
+    public function testHeaderPublikAda(): void
+    {
+        [$dom] = $this->buka();
+
+        $this->assertSame('/admin/login', $dom->query("//header//a[contains(@class, 'header-masuk')]")->item(0)->getAttribute('href'));
+        $this->assertSame(1, $this->jumlah($dom, "//header//input[@type='search']"));
+    }
+}

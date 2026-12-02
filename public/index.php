@@ -6,6 +6,8 @@ require __DIR__ . '/../app/bootstrap.php';
 ini_set('display_errors', '0');
 
 $router = new Router([Auth::class, 'periksa']);
+$router->get('/', [new PublicController(), 'beranda']);
+$router->get('/api/peta', [new PublicController(), 'apiPeta']);
 $router->get('/health', [new PublicController(), 'health']);
 $router->get('/admin', [new DashboardController(), 'index']);
 $router->get('/admin/login', [new AuthController(), 'formLogin']);

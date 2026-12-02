@@ -4,7 +4,7 @@ $contoh = isset($contohCari) ? ', misalnya ' . $contohCari : '';
 ?>
 <!doctype html>
 <html lang="id">
-<?= render('layouts/kepala', compact('judul')) ?>
+<?= render('layouts/kepala', ['judul' => $judul, 'css' => $css ?? [], 'skrip' => $skrip ?? [], 'modul' => $modul ?? []]) ?>
 <body>
     <header class="kaca header">
         <?= render('components/merek', ['sub' => true]) ?>

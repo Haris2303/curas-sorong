@@ -13,4 +13,31 @@ class PublicController
 
         return new Response('OK', 200, 'text/plain');
     }
+
+    public function beranda(): Response
+    {
+        $r = Rekap::ringkasan();
+
+        return halaman('public/peta', [
+            'rentang' => $r['awal'] ? $r['awal'] . '–' . $r['akhir'] : 'yang tersedia',
+            'judul' => 'Peta Kerawanan',
+            'menu' => '/',
+            'css' => ['/assets/vendor/leaflet/leaflet.css', 'peta'],
+            'skrip' => ['/assets/vendor/leaflet/leaflet.js'],
+            'modul' => ['/assets/js/peta.js'],
+        ]);
+    }
+
+    public function apiPeta(): Response
+    {
+        $aktif = Proses::aktif();
+        $total = Rekap::totalPerTahun();
+        $tahun = array_map(
+            fn ($t, $d) => ['tahun' => (int) $t, 'bulan' => (int) $d['bulan']],
+            array_keys($total),
+            $total
+        );
+
+        return Response::jsonCache(PetaPublik::susun(Peta::kelurahan($aktif['id'] ?? null), Peta::rekap(), $tahun, (bool) $aktif));
+    }
 }
