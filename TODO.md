@@ -36,8 +36,8 @@ Centang `[x]` hanya jika kriteria "Selesai bila" terpenuhi. Detail teknis: `docs
 
 ### Fase 5. Mesin K-Means
 - [x] `Annualizer`, `Normalizer`, `KMeans` (K-Means++), `Elbow`, `Silhouette`, `ClusteringPipeline` sesuai bagian 5.
-- [ ] PHPUnit: semua uji unit bagian 5 hijau.
-- [ ] Skrip CLI `php bin/cluster.php --k=3 --seed=42` untuk memeriksa hasil tanpa UI.
+- [x] PHPUnit: semua uji unit bagian 5 hijau.
+- [x] Skrip CLI `php bin/cluster.php --k=3 --seed=42` untuk memeriksa hasil tanpa UI.
 - [ ] **Selesai bila**: angka hasil CLI cocok dengan perhitungan manual contoh di proposal, dan dua kali jalan menghasilkan keluaran identik.
 
 ### Fase 6. Halaman Proses
