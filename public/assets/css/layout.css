@@ -186,35 +186,24 @@
     background: var(--surface);
 }
 
-/* ponsel: header ringkas, pencarian layar penuh */
+/* ponsel: pencarian layar penuh */
 @media (max-width: 639px) {
-    .header {
-        gap: var(--space-2) var(--space-3);
-        min-height: 56px;
-        padding: var(--space-2) var(--space-4);
+    .header .merek-nama {
+        font-size: 14px;
+        line-height: 18px;
     }
 
-    .header .merek-sub,
-    .header-tautan:not(.header-masuk) {
-        display: none;
+    .header-nav {
+        gap: 0;
+    }
+
+    .header-tautan {
+        padding: 0 var(--space-2);
     }
 
     .header .merek {
         flex: 1;
         min-width: 0;
-    }
-
-    .header-masuk {
-        height: 44px;
-        padding: 0 var(--space-2);
-        background: transparent;
-        box-shadow: none;
-        color: var(--primary);
-    }
-
-    .header-cari {
-        flex-basis: 100%;
-        order: 3;
     }
 
     .header-cari .cari-wadah {
@@ -234,7 +223,7 @@
         flex-direction: column;
         gap: var(--space-2);
         width: 100%;
-        height: calc(100dvh - 61px);
+        height: calc(100dvh - 65px);
         padding: var(--space-3) var(--space-4);
         background: var(--background);
     }
@@ -382,8 +371,7 @@
         margin-right: auto;
     }
 
-    .header .merek-sub,
-    .header-tautan {
+    .header .merek-sub {
         display: none;
     }
 
