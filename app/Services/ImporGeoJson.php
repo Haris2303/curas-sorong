@@ -59,9 +59,13 @@ class ImporGeoJson
             $polygon[$id] = array_merge($polygon[$id] ?? [], $data['polygon']);
         }
 
-        $geometri = array_map(fn ($daftar) => json_encode(count($daftar) === 1
-            ? ['type' => 'Polygon', 'coordinates' => $daftar[0]]
-            : ['type' => 'MultiPolygon', 'coordinates' => $daftar]), $polygon);
+        $geometri = array_map(function ($daftar) {
+            $daftar = array_map([Penyederhana::class, 'polygon'], $daftar);
+
+            return json_encode(count($daftar) === 1
+                ? ['type' => 'Polygon', 'coordinates' => $daftar[0]]
+                : ['type' => 'MultiPolygon', 'coordinates' => $daftar]);
+        }, $polygon);
 
         return ['geometri' => $geometri, 'tidakCocok' => array_values(array_unique($tidakCocok))];
     }
